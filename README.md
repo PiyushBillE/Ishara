@@ -142,6 +142,22 @@ It never prints secrets. We tested it on purpose-planted violations: all 7 were 
 The call log also counts one-off development checks; all of them went through `embed()`.
 
 <!-- audit:start -->
+Audit of commit `6dddde6`: all checks passed. Output of `python scripts/audit_model_calls.py`:
+
+| Result | Check | Detail |
+|---|---|---|
+| PASS | No banned package imported | 24 Python files scanned (AST imports) |
+| PASS | requirements.txt only has allowed packages | matplotlib, numpy, pandas, python-dotenv, rapidfuzz, requests, streamlit |
+| PASS | No banned package installed in this environment | 43 packages checked |
+| PASS | Only embed.py (and the Drive lister) use an HTTP library | ishara/embed.py → Param 2 /v1/embeddings; scripts/list_drive_files.py → Google Drive metadata (files.list), not a model |
+| PASS | Model URL used only in embed.py (defined in config.py) | EMBED_URL read only by ishara/embed.py |
+| PASS | /v1/rerank and /v1/score never called | not referenced in code |
+| INFO | embed() call sites (8) | eval/run_eval.py:embed_queries (call_site=eval); ishara/index.py:build (call_site=build_index); ishara/keyideas.py:key_ideas (call_site=(passed in)); ishara/phrases.py:build (call_site=build_phrase_index); ishara/phrases.py:search_phrases (call_site=(passed in)); ishara/search.py:search (call_site=(passed in)); scripts/probe_param2.py:main (call_site=probe_param2); scripts/probe_param2.py:run (call_site=probe_param2) |
+| PASS | FAKE_EMBED and OFFLINE off (env and .env) | both off |
+| PASS | .env is git-ignored and not tracked | ok |
+| PASS | No API key in git history or tracked files | 2 keys from .env searched (full value and prefix) across 31 commits and 67 tracked files |
+| PASS | Only eval/run_eval.py names the eval query files | checked string constants (docstrings excluded) |
+| INFO | Model call log: 413 API calls, 360 OK | prewarm 127, build_index 111, search 59, calibration 42, phrase_smoke 30, probe_param2 15, t2_check 8, eval 6, app 5, keyideas 3, timeout_test 2, phrases 2, app_phrases 1, build_phrase_index 1, app_keyideas 1 |
 <!-- audit:end -->
 
 ## Data and credits
