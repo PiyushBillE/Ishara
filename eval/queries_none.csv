@@ -1,0 +1,32 @@
+query_id,query,lang,script,expected_sign_ids,author,split
+n001,अंतरिक्ष यान,hi,Deva,,claude,dev
+n002,kabootar,hi-Latn,Latn,,claude,test
+n003,फुलपाखरू,mr,Deva,,claude,test
+n004,cryptocurrency,en,Latn,,claude,dev
+n005,लोकतंत्र,hi,Deva,,claude,test
+n006,patang udana,hi-Latn,Latn,,claude,test
+n007,हत्ती,mr,Deva,,claude,dev
+n008,volcano,en,Latn,,claude,test
+n009,ज्वालामुखी,hi,Deva,,claude,test
+n010,chhipkali,hi-Latn,Latn,,claude,test
+n011,ज्वालामुखी फुटला,mr,Deva,,claude,dev
+n012,giraffe,en,Latn,,claude,test
+n013,तितली,hi,Deva,,claude,test
+n014,shatranj khelna,hi-Latn,Latn,,claude,dev
+n015,कबड्डी,mr,Deva,,claude,test
+n016,chess,en,Latn,,claude,test
+n017,शतरंज,hi,Deva,,claude,dev
+n018,billi,hi-Latn,Latn,,claude,test
+n019,वाघ,mr,Deva,,claude,test
+n020,telescope,en,Latn,,claude,test
+n021,हाथी,hi,Deva,,claude,dev
+n022,cricket ka bat,hi-Latn,Latn,,claude,test
+n023,मांजर,mr,Deva,,claude,test
+n024,quantum physics,en,Latn,,claude,dev
+n025,कुत्ता,hi,Deva,,claude,test
+n026,sher,hi-Latn,Latn,,claude,test
+n027,घोडा,mr,Deva,,claude,dev
+n028,saxophone,en,Latn,,claude,test
+n029,गिटार,hi,Deva,,claude,test
+n030,dinosaur,en,Latn,,claude,test
+n031,lizard,en,Latn,,claude,dev

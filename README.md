@@ -96,7 +96,7 @@ but **they have not been verified** by native speakers.
   - It reached 100% top-3, against 91% with no instruction.
   - Using 1024 dimensions scored the same as 2048.
 - **Confidence gate.** Below a threshold the app shows *"No confident match"*. The thresholds are tuned on the
-  dev split of the test set only.
+  dev split only (see Evaluation).
 - **Close but different.** These are signs whose anchors are, on average, very close to a result's anchors, for example left/right or headache/pain.
 - **Phrases are matched as a whole.** Each phrase has 4 anchors (its Hindi, Hinglish, Marathi and English wording) in a
   separate index (`cache/phrase_vectors.npz`), scored the same way, with its own threshold. Below it the app says
@@ -148,7 +148,7 @@ It never prints secrets. We tested it on purpose-planted violations: all 7 were 
 The call log also counts one-off development checks; all of them went through `embed()`.
 
 <!-- audit:start -->
-Audit of commit `753e9b2`: all checks passed. Output of `python scripts/audit_model_calls.py`:
+Audit of commit `6f6bf6d`: all checks passed. Output of `python scripts/audit_model_calls.py`:
 
 | Result | Check | Detail |
 |---|---|---|
@@ -161,9 +161,9 @@ Audit of commit `753e9b2`: all checks passed. Output of `python scripts/audit_mo
 | INFO | embed() call sites (8) | eval/run_eval.py:embed_queries (call_site=eval); ishara/index.py:build (call_site=build_index); ishara/keyideas.py:key_ideas (call_site=(passed in)); ishara/phrases.py:build (call_site=build_phrase_index); ishara/phrases.py:search_phrases (call_site=(passed in)); ishara/search.py:search (call_site=(passed in)); scripts/probe_param2.py:main (call_site=probe_param2); scripts/probe_param2.py:run (call_site=probe_param2) |
 | PASS | FAKE_EMBED and OFFLINE off (env and .env) | both off |
 | PASS | .env is git-ignored and not tracked | ok |
-| PASS | No API key in git history or tracked files | 2 keys from .env searched (full value and prefix) across 34 commits and 68 tracked files |
+| PASS | No API key in git history or tracked files | 2 keys from .env searched (full value and prefix) across 35 commits and 68 tracked files |
 | PASS | Only eval/run_eval.py names the eval query files | checked string constants (docstrings excluded) |
-| INFO | Model call log: 414 API calls, 361 OK | prewarm 127, build_index 111, search 59, calibration 42, phrase_smoke 30, probe_param2 15, t2_check 8, eval 6, app 5, keyideas 3, timeout_test 2, phrases 2, app_phrases 1, build_phrase_index 1, app_keyideas 1, t23_health 1 |
+| INFO | Model call log: 495 API calls, 442 OK | prewarm 132, build_index 111, eval 82, search 59, calibration 42, phrase_smoke 30, probe_param2 15, t2_check 8, app 5, keyideas 3, timeout_test 2, phrases 2, app_phrases 1, build_phrase_index 1, app_keyideas 1, t23_health 1 |
 <!-- audit:end -->
 
 ## Data and credits
@@ -182,18 +182,42 @@ Audit of commit `753e9b2`: all checks passed. Output of `python scripts/audit_mo
 
 ## Evaluation
 
-> **Pending.** The held-out test set (≥ 160 queries in Hindi, Hinglish, Marathi and English, plus ~30 no-match queries)
-> is being written by people, not by the AI that drafted the anchors. The numbers will appear here and in
-> [`eval/results.md`](eval/results.md).
+Full results are in [`eval/results.md`](eval/results.md); reproduce them with `python eval/run_eval.py`.
+> **Note:** the test queries were written by Claude Code, the same AI assistant that drafted the anchors, not by native
+> speakers. We rewrote every query that copied an anchor sentence (the leakage check now finds 0 copies in 297 queries).
+> Even so, treat these scores as optimistic; the comparison with the baselines on the same queries is the fairer signal.
 
-How it's measured (`python eval/run_eval.py`):
-- **Metrics:** top-1, top-3 and MRR for each language and script, on the **test** split. Thresholds are tuned on the **dev** split only.
-- **A fair baseline:** fuzzy string matching (RapidFuzz `token_set_ratio`) over the **same** anchor texts, plus exact label lookup, which is how
-  ISL dictionaries are searched today.
-- **Ablation:** label anchors only, versus no example anchors, versus all anchors.
-- **Abstain:** on no-match queries, how often the app wrongly shows a confident answer.
-- **Leakage check:** flags test queries that copy an anchor sentence.
-- **Also reported:** latency and error analysis.
+**Sign search, held-out test split** (143 queries; thresholds tuned on a separate 62-query dev split):
+
+| Language / script | n | Param 2 top-1 | top-3 | MRR | Fuzzy match top-1 | Exact label top-1 |
+|---|---|---|---|---|---|---|
+| Hindi (Devanagari) | 31 | **94%** | 100% | 0.97 | 68% | 3% |
+| Hinglish (Latin) | 43 | **81%** | 91% | 0.86 | 74% | 14% |
+| Marathi (Devanagari) | 29 | **93%** | 100% | 0.97 | 76% | 17% |
+| English | 40 | **85%** | 98% | 0.91 | 52% | 0% |
+| **All** | **143** | **87%** | **97%** | **0.92** | 67% | 8% |
+
+![Top-1 by language](eval/charts/top1_by_language.png)
+
+- **Against the baselines:** Param 2 is **+20 points top-1** over fuzzy string matching on the *same* anchor texts,
+  and +79 over exact label lookup, which is how ISL dictionaries are searched today. The biggest gain is English (+33),
+  where people use words the labels don't contain ("starving", "too pricey").
+- **Ablation:** label anchors only 84% top-1, no example anchors 86%, all anchors 87%. The meanings and examples help
+  most with top-3 (94% → 97%).
+- **Knowing when to say no:** on 21 no-match test queries (volcano, giraffe, तितली, हत्ती…) the app declined 90% and
+  never gave a *High* answer. Among sign queries it answers, top-1 precision is 91% (92% for *High*); it declines 18%.
+- **Phrase mode** (42 test sentences → 120 curated phrases): top-1 81%, top-3 93%, against 62% / 71% for fuzzy matching.
+  The gate is strict here: the app answers 67% of sentences, **and every one it answered was right**; it declined all
+  21 no-match queries.
+- **Thresholds** come from the dev split only: *abstain* below 0.763 (signs) and 0.759 (phrases), by Youden's J.
+  *High* stays at 0.80, stricter than the 0.763 the dev split needs for 90% precision, to keep a *Medium: check the meaning* band.
+- **Typical misses:** idioms read word by word ("my bad" → BAD, "somebody dial 100" → HUNDRED), Hinglish sound-alikes
+  ("nahana hai" = I want to bathe → NO, as in *nahi*), and close neighbours ("ताप आला आहे" = fever → HOT, with FEVER second).
+  Most misses have the right sign at rank 2–3. They are listed in the results file and were **not** fixed, so the test set stays clean.
+
+How it's measured: top-1, top-3 and MRR for each language and script on the test split; baselines over the same
+anchors (RapidFuzz `token_set_ratio`, exact label lookup); ablation; abstain rate on no-match queries; leakage check;
+latency (median 3.4 s per live query); error analysis.
 
 ## Limitations and ethics
 

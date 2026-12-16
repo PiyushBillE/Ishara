@@ -1,0 +1,92 @@
+# Ishara Setu: evaluation results
+
+Run 2026-12-17 00:21 · commit `6f6bf6d` · 2828 anchors for 324 signs · Param 2 Embedding, 1024 dims · query instruction: *Given a word or short phrase in any Indian language or English, find the dictionary entry with the same meaning.*
+
+Reported numbers use the **test split** (143 sign queries, 21 no-match queries). Thresholds are chosen on the dev split (62 + 10) only.
+
+## Sign search, test split
+
+| Language / script | n | Param 2 top-1 | top-3 | MRR | Fuzzy lexical top-1 | top-3 | Exact label top-1 |
+|---|---|---|---|---|---|---|---|
+| Hindi (Devanagari) | 31 | 94% | 100% | 0.97 | 68% | 84% | 3% |
+| Hinglish (Latin) | 43 | 81% | 91% | 0.86 | 74% | 88% | 14% |
+| Marathi (Devanagari) | 29 | 93% | 100% | 0.97 | 76% | 83% | 17% |
+| English | 40 | 85% | 98% | 0.91 | 52% | 70% | 0% |
+| **All verified** | 143 | 87% | 97% | 0.92 | 67% | 81% | 8% |
+
+Dev split, for reference (used for tuning): n=62, top-1 87%, top-3 98%.
+
+![Top-1 by language](charts/top1_by_language.png)
+
+## Ablation (test split, verified languages)
+
+| System | top-1 | top-3 | MRR |
+|---|---|---|---|
+| Param 2 (all anchors) | 87% | 97% | 0.92 |
+| Param 2, label anchors only | 84% | 94% | 0.89 |
+| Param 2, no example anchors | 86% | 94% | 0.91 |
+| Fuzzy lexical (same anchors) | 67% | 81% | 0.75 |
+| Exact label lookup | 8% | 8% | 0.08 |
+
+## Confidence gate and abstain (test split)
+
+Thresholds in use: High ≥ 0.800, abstain below 0.763.
+
+- Sign queries answered (not abstained): 82%; top-1 precision among answered: 91%; among High: 92% (59% of queries are High).
+- No-match queries (n=21): the app wrongly showed a confident answer for 10% (High for 0%); it abstained for 90%.
+- Suggested from the dev split: High ≥ 0.763, abstain below 0.763. (Copy into `ishara/config.py` and re-run if they differ.)
+
+## Other
+
+- Latency: median 3447 ms, p90 9265 ms per live query (n = 49 logged calls).
+- Leakage check: 0 exact and 0 near-copies of anchor sentences out of 236 queries.
+
+## Phrase mode, test split (42 sentences → 120 curated phrases)
+
+| Language / script | n | Param 2 top-1 | top-3 | Fuzzy lexical top-1 | top-3 |
+|---|---|---|---|---|---|
+| Hindi (Devanagari) | 8 | 88% | 88% | 62% | 62% |
+| Hinglish (Latin) | 22 | 68% | 91% | 59% | 68% |
+| Marathi (Devanagari) | 4 | 100% | 100% | 75% | 100% |
+| English | 8 | 100% | 100% | 62% | 75% |
+| **All verified** | 42 | 81% | 93% | 62% | 71% |
+
+Phrase thresholds in use: High ≥ 0.800, abstain below 0.759. Answered 67% of test sentences; top-1 precision among answered 100%.
+No-match queries (n=21) in phrase mode: wrongly matched to a phrase 0%, abstained 100%.
+Suggested from the dev split: PHRASE_HIGH ≥ 0.776, PHRASE_LOW 0.759.
+
+| query_id | lang | query | expected | got | score |
+|---|---|---|---|---|---|
+| p009 | hi-Latn | ek glass paani milega | home_03 | shop_17 | 0.693 |
+| p029 | hi-Latn | ghar ki chaabi kisne uthayi | home_12 | home_18 | 0.679 |
+| p030 | hi | भैया हिसाब बना दो, कितना हुआ | shop_13 | shop_01 | 0.707 |
+| p039 | hi-Latn | kuch palle nahi pada | school_03 | home_03 | 0.658 |
+| p042 | hi-Latn | paper kab se shuru ho rahe hain | school_07 | school_17 | 0.653 |
+| p050 | hi-Latn | atm kidhar hai | shop_15 | emergency_10 | 0.685 |
+| p052 | hi-Latn | gaadi platform pe kitne baje lagegi | travel_02 | travel_09 | 0.711 |
+| p056 | hi-Latn | pata nahi main kahan aa gaya hu | travel_10 | school_03 | 0.745 |
+
+## Error analysis (test split, Param 2 top-1 misses)
+
+| query_id | lang | query | expected | got | score | rank of expected |
+|---|---|---|---|---|---|---|
+| s022 | hi-Latn | anda bhurji | egg | vegetable | 0.701 | 23 |
+| s035 | mr | आई कुठे आहे | mother | where | 0.762 | 2 |
+| s042 | hi-Latn | papa ghar pe hai | father | sister | 0.747 | 4 |
+| s045 | hi | बहन की शादी है | sister or marriage | daughter | 0.810 | 2 |
+| s050 | hi-Latn | didi | sister | medicine | 0.725 | 45 |
+| s058 | hi-Latn | sir bhaari bhaari lag raha h | headache | expensive | 0.754 | 3 |
+| s063 | mr | ताप आला आहे | fever | hot | 0.859 | 2 |
+| s078 | hi-Latn | chot lag gayi | injury or pain | head | 0.777 | 3 |
+| s088 | en | catch you tmrw then | tomorrow or meet | later | 0.711 | 2 |
+| s136 | en | hang a left at the signal | left | right | 0.768 | 2 |
+| s140 | en | somebody dial 100 | police or call | hundred | 0.740 | 2 |
+| s160 | en | my bad | sorry | bad | 0.810 | 14 |
+| s162 | hi-Latn | bahut thandi hawa chal rahi h, kaanp raha hu | cold | wind | 0.832 | 3 |
+| s173 | hi | ज़रा धीरे बोलिए | slow | speak | 0.882 | 2 |
+| s176 | en | heyyy | hello | yes | 0.765 | 2 |
+| s196 | en | go scrub your hands with soap | wash or hand | soap | 0.836 | 2 |
+| s203 | hi-Latn | nahana hai | bath | no | 0.854 | 2 |
+| s205 | hi-Latn | soja ab | sleep | hundred | 0.705 | 4 |
+
+*Do not add anchors to fix these test misses: that would leak the test set. Fix only from dev-split misses.*

@@ -262,6 +262,54 @@ def chart(rows: list[tuple[str, float, float, float]], path: Path):
     plt.close(fig)
 
 
+def phrase_section(none: pd.DataFrame, nv) -> list[str]:
+    """Phrase mode: whole sentence -> one of the curated phrases. Test split reported, thresholds suggested from dev."""
+    import numpy as np
+    from baseline import fuzzy_scores
+    from ishara.phrases import load_phrase_index
+    px = load_phrase_index()
+    px = {**px, "signs": px["phrases"], "sign_idx": px["phrase_idx"]}  # same shape as the sign index
+    pos = {s: i for i, s in enumerate(px["phrases"].tolist())}
+    pq = read_queries("phrases").apply(lambda c: c.str.strip())
+    exp = [[pos[x.strip()] for x in s.split("|") if x.strip()] for s in pq.expected_sign_ids]
+    sem = sem_scores(embed_queries(pq["query"].tolist()), px)
+    r_sem, r_fz = ranks(sem, exp), ranks(fuzzy_scores(pq["query"].tolist(), px), exp)
+    top, correct = sem.max(1), r_sem == 1
+    top_none = sem_scores(nv, px).max(1) if len(nv) else np.zeros(0)
+    test, dev = (pq.split == "test").values, (pq.split == "dev").values
+    ntest, ndev = (none.split == "test").values, (none.split == "dev").values
+    L = [f"\n## Phrase mode, test split ({int(test.sum())} sentences → {len(px['phrases'])} curated phrases)\n",
+         "| Language / script | n | Param 2 top-1 | top-3 | Fuzzy lexical top-1 | top-3 |", "|---|---|---|---|---|---|"]
+    for lg in VERIFIED + ["ALL"]:
+        m = test & (pq.lang.isin(VERIFIED).values if lg == "ALL" else (pq.lang == lg).values)
+        a, f = metrics(r_sem[m]), metrics(r_fz[m])
+        name = "**All verified**" if lg == "ALL" else LANG_LABEL[lg]
+        L.append(f"| {name} | {a['n']} | {pct(a['top1'])} | {pct(a['top3'])} | {pct(f['top1'])} | {pct(f['top3'])} |")
+    hi_t, lo_t = config.PHRASE_HIGH, config.PHRASE_LOW
+    tt, tc = top[test], correct[test]
+    ans = tt >= lo_t
+    L.append(f"\nPhrase thresholds in use: High ≥ {hi_t:.3f}, abstain below {lo_t:.3f}. Answered {ans.mean():.0%} of test "
+             f"sentences; top-1 precision among answered {pct(tc[ans].mean() if ans.any() else float('nan'))}.")
+    tn = top_none[ntest]
+    if len(tn):
+        L.append(f"No-match queries (n={len(tn)}) in phrase mode: wrongly matched to a phrase {(tn >= lo_t).mean():.0%}, "
+                 f"abstained {(tn < lo_t).mean():.0%}.")
+    sug = suggest_thresholds(top[dev], correct[dev], top_none[ndev])
+    fmt = lambda v: "n/a" if v is None else f"{v:.3f}"
+    L.append(f"Suggested from the dev split: PHRASE_HIGH ≥ {fmt(sug['high'])}, PHRASE_LOW {fmt(sug['low'])}.")
+    miss = np.flatnonzero(test & ~correct)
+    if len(miss):
+        order = np.argsort(-sem, axis=1)
+        L.append("\n| query_id | lang | query | expected | got | score |\n|---|---|---|---|---|---|")
+        for j in miss[:15]:
+            L.append(f"| {pq.query_id.iat[j]} | {pq.lang.iat[j]} | {cell(pq['query'].iat[j])} | "
+                     f"{cell(pq.expected_sign_ids.iat[j])} | {px['phrases'][order[j, 0]]} | {top[j]:.3f} |")
+    a = metrics(r_sem[test & pq.lang.isin(VERIFIED).values])
+    print(f"Phrases test n={a['n']}: top-1 {pct(a['top1'])} top-3 {pct(a['top3'])} | suggested PHRASE_HIGH {fmt(sug['high'])} "
+          f"PHRASE_LOW {fmt(sug['low'])}")
+    return L
+
+
 def run_eval() -> int:
     import subprocess
     import time
@@ -303,7 +351,7 @@ def run_eval() -> int:
     L.append(f"Run {time.strftime('%Y-%m-%d %H:%M')} · commit `{commit}` · {len(ix['text'])} anchors for "
              f"{len(ix['signs'])} signs · Param 2 Embedding, {ix['dims']} dims · query instruction: "
              f"*{config.QUERY_INSTRUCTION}*\n")
-    L.append(f"Test queries were written by people, not by the AI that drafted the anchors. Reported numbers use the "
+    L.append(f"Reported numbers use the "
              f"**test split** ({int(test.sum())} sign queries, {int(ntest.sum())} no-match queries). Thresholds are chosen "
              f"on the dev split ({int(dev.sum())} + {int(ndev.sum())}) only.\n")
 
@@ -369,8 +417,10 @@ def run_eval() -> int:
                           load_anchors().query("kind != 'gloss'").text.tolist())
     L.append(f"- Leakage check: {len(leak['exact'])} exact and {len(leak['near'])} near-copies of anchor sentences "
              f"out of {leak['n']} queries.")
-    L.append("- Phrase mode: not evaluated yet." if not (config.EVAL_DIR / FILES["phrases"]).exists()
-             else "- Phrase mode: queries present; phrase evaluation is added with T14.")
+    if (config.EVAL_DIR / FILES["phrases"]).exists():
+        L.extend(phrase_section(none, nv))
+    else:
+        L.append("- Phrase mode: not evaluated (no phrase queries).")
 
     L.append("\n## Error analysis (test split, Param 2 top-1 misses)\n")
     miss = np.flatnonzero(mv & ~correct)
