@@ -1,0 +1,325 @@
+﻿category,sign_id,gloss_en,gloss_hi,sense_note,meaning_en
+actions,bath,bath,नहाना,,to wash the whole body
+actions,call,call,बुलाना,,to ask someone to come or to phone
+actions,close,close,बंद करना,,to make not open
+actions,come,come,आना,,to move toward
+actions,drink,drink,पीना,,to swallow liquid
+actions,eat,eat,खाना,,to put food in the mouth
+actions,finish,finish,ख़त्म करना,,to bring to an end
+actions,forget,forget,भूलना,,to not remember
+actions,give,give,देना,,to hand something to someone
+actions,go,go,जाना,,to move away
+actions,know,know,जानना,,to have information
+actions,listen,listen,सुनना,visual,to use the ears
+actions,meet,meet,मिलना,,to come together with someone
+actions,open,open,खोलना,,to make not closed
+actions,play,play,खेलना,,to take part in a game
+actions,remember,remember,याद करना,,to keep in mind
+actions,run,run,दौड़ना,,to move fast on foot
+actions,see,see,देखना,,to use the eyes
+actions,sit,sit,बैठना,,to rest on a seat
+actions,sleep,sleep,सोना,,to rest with eyes closed
+actions,speak,speak,बोलना,,to say words
+actions,stand,stand,खड़ा होना,,to be on your feet
+actions,start,start,शुरू करना,,to begin something
+actions,stop,stop,रुकना,,to not move or end
+actions,take,take,लेना,,to get or hold something
+actions,understand,understand,समझना,,to know the meaning
+actions,wait,wait,इंतज़ार करना,,to stay until something happens
+actions,walk,walk,चलना,,to move on foot
+actions,want,want,चाहना,,to wish for something
+actions,wash,wash,धोना,hands,to clean with water
+emergency,accident,accident,दुर्घटना,,sudden event causing injury
+emergency,address,address,पता,,where a person lives
+emergency,ambulance,ambulance,एंबुलेंस,,vehicle that takes patients to hospital
+emergency,careful,careful,सावधान,,paying attention to avoid harm
+emergency,danger,danger,ख़तरा,,chance of harm
+emergency,death,death,मृत्यु,,end of life
+emergency,earthquake,earthquake,भूकंप,,shaking of the ground
+emergency,emergency,emergency,आपातकाल,,serious sudden danger needing action
+emergency,fight,fight,लड़ाई,,people hitting or arguing
+emergency,fire,fire,आग,,flames that burn
+emergency,flood,flood,बाढ़,,too much water covering land
+emergency,help,help,मदद,,to assist someone in need
+emergency,lost,lost,खोया हुआ,,cannot be found
+emergency,police,police,पुलिस,,people who keep law and order
+emergency,problem,problem,समस्या,,something wrong that needs solving
+emergency,safe,safe,सुरक्षित,,free from danger
+emergency,thief,thief,चोर,example,person who steals
+family,aunt,aunt,चाची,,sister of your father or mother or uncle's wife
+family,baby,baby,शिशु,,a very young child
+family,boy,boy,लड़का,,a male child
+family,brother,brother,भाई,,a son of the same parents
+family,child,child,बच्चा,,a young boy or girl
+family,daughter,daughter,बेटी,,a female child of a parent
+family,family,family,परिवार,,parents and children living together
+family,father,father,पिता,,male parent
+family,friend,friend,दोस्त,,a person you like and trust
+family,girl,girl,लड़की,,a female child
+family,grandfather,grandfather,दादा,,father of your father or mother
+family,grandmother,grandmother,दादी,,mother of your father or mother
+family,husband,husband,पति,,the man a woman is married to
+family,man,man,आदमी,,an adult male person
+family,marriage,marriage,शादी,,ceremony where two people get married
+family,mother,mother,माँ,,female parent
+family,name,name,नाम,,what a person is called
+family,neighbour,neighbour,पड़ोसी,,person who lives next door
+family,people,people,लोग,,many persons
+family,sister,sister,बहन,,a daughter of the same parents
+family,son,son,बेटा,,a male child of a parent
+family,uncle,uncle,चाचा,,brother of your father or mother
+family,wife,wife,पत्नी,,the woman a man is married to
+family,woman,woman,औरत,,an adult female person
+feelings,afraid,afraid,डर,,feeling fear
+feelings,angry,angry,गुस्सा,,feeling strong displeasure
+feelings,bad,bad,बुरा,,not good
+feelings,bored,bored,ऊबा हुआ,,not interested and restless
+feelings,cry,cry,रोना,,to shed tears
+feelings,excited,excited,उत्साहित,,very eager and happy
+feelings,good,good,अच्छा,,of high quality or pleasing
+feelings,happy,happy,खुश,,feeling good and pleased
+feelings,hate,hate,नफ़रत,,strong dislike
+feelings,hungry,hungry,भूखा,,wanting to eat
+feelings,laugh,laugh,हँसना,,to make sounds because something is funny
+feelings,like,like,पसंद,,to enjoy or be fond of something
+feelings,lonely,lonely,अकेला,,feeling without company
+feelings,love,love,प्यार,,strong affection for someone
+feelings,proud,proud,गर्व,,pleased about an achievement
+feelings,sad,sad,दुखी,,feeling unhappy
+feelings,shy,shy,शर्मीला,,nervous with other people
+feelings,smile,smile,मुस्कुराना,,to make a happy face
+feelings,surprised,surprised,हैरान,,feeling sudden wonder
+feelings,thirsty,thirsty,प्यासा,,wanting to drink
+feelings,tired,tired,थका हुआ,,needing rest
+feelings,worried,worried,चिंतित,,anxious about a problem
+food,apple,apple,सेब,,round red or green fruit
+food,banana,banana,केला,,long yellow fruit
+food,bread,bread,ब्रेड,,baked loaf of bread
+food,breakfast,breakfast,नाश्ता,,morning meal
+food,coffee,coffee,कॉफ़ी,,hot drink made from coffee beans
+food,cook,cook,पकाना,,to prepare food with heat
+food,dinner,dinner,रात का खाना,,evening meal
+food,egg,egg,अंडा,,egg laid by a hen
+food,fish,fish,मछली,,animal that lives in water; also eaten
+food,food,food,खाना,,things we eat
+food,fruit,fruit,फल,,sweet part of a plant like apple
+food,juice,juice,जूस,,drink pressed from fruit
+food,lunch,lunch,दोपहर का खाना,,midday meal
+food,mango,mango,आम,,sweet yellow summer fruit
+food,meat,meat,मांस,,flesh of animals eaten as food
+food,milk,milk,दूध,,white drink from cows
+food,oil,oil,तेल,,cooking oil
+food,onion,onion,प्याज़,,vegetable with layers that makes eyes water
+food,potato,potato,आलू,,vegetable that grows underground
+food,rice,rice,चावल,,cooked grains eaten with dal
+food,roti,roti,रोटी,,flat Indian bread
+food,salt,salt,नमक,,white powder that makes food salty
+food,sugar,sugar,चीनी,,sweet white powder
+food,sweet,sweet,मिठाई,taste,sugary food or taste
+food,tea,tea,चाय,,hot drink made from tea leaves
+food,vegetable,vegetable,सब्ज़ी,,plants eaten as food
+food,water,water,पानी,,the liquid we drink
+health,blood,blood,खून,,red liquid in the body
+health,body,body,शरीर,,the whole physical person
+health,cough,cough,खाँसी,,forcing air out of the throat when ill
+health,diarrhoea,diarrhoea,दस्त,,loose watery stools
+health,dizzy,dizzy,चक्कर,,feeling that things are spinning
+health,doctor,doctor,डॉक्टर,,person who treats sick people
+health,ear,ear,कान,,body part we hear with
+health,eye,eye,आँख,,body part we see with
+health,fever,fever,बुख़ार,,high body temperature when ill
+health,hand,hand,हाथ,,body part at the end of the arm
+health,head,head,सिर,,top part of the body
+health,headache,headache,सिरदर्द,,pain in the head
+health,healthy,healthy,स्वस्थ,,in good physical condition
+health,heart,heart,दिल,,organ that pumps blood
+health,hospital,hospital,अस्पताल,,place where sick people are treated
+health,injection,injection,इंजेक्शन,,medicine given with a needle
+health,injury,injury,चोट,,damage to the body
+health,medicine,medicine,दवा,,something taken to get well
+health,mouth,mouth,मुँह,,body part we eat and speak with
+health,nose,nose,नाक,,body part we smell with
+health,nurse,nurse,नर्स,,person who cares for patients
+health,pain,pain,दर्द,,feeling of hurting in the body
+health,pregnant,pregnant,गर्भवती,,carrying a baby before birth
+health,sick,sick,बीमार,,not healthy
+health,stomach,stomach,पेट,,body part where food goes
+health,tablet,tablet,गोली,,small medicine you swallow
+health,teeth,teeth,दाँत,,hard white parts in the mouth
+health,vomit,vomit,उल्टी,,throwing up food from the stomach
+home,bag,bag,थैला,,container to carry things
+home,bathroom,bathroom,बाथरूम,,room for bathing
+home,bucket,bucket,बाल्टी,,container for carrying water
+home,chair,chair,कुर्सी,,seat for one person
+home,clean,clean,साफ़,,not dirty
+home,clothes,clothes,कपड़े,,things we wear
+home,cupboard,cupboard,अलमारी,,furniture with shelves and doors
+home,door,door,दरवाज़ा,,opening to enter a room
+home,electricity,electricity,बिजली,,power that runs lights and fans
+home,fan,fan,पंखा,,machine that moves air to cool
+home,house,house,घर,,building where a family lives
+home,key,key,चाबी,,thing used to open a lock
+home,kitchen,kitchen,रसोई,,room where food is cooked
+home,light,light,बत्ती,electricity,lamp or electric light
+home,mobile_phone,mobile phone,मोबाइल,,phone you carry
+home,room,room,कमरा,,space inside a house
+home,soap,soap,साबुन,,used with water for washing
+home,table,table,मेज़,,furniture with a flat top
+home,television,television,टीवी,,machine to watch programmes
+home,toilet,toilet,शौचालय,,place to pass urine or stool
+home,window,window,खिड़की,,opening in a wall to let in light
+money,atm,atm,एटीएम,,machine that gives cash
+money,bill,bill,बिल,,paper showing the amount to pay
+money,cheap,cheap,सस्ता,money,low in price
+money,coin,coin,सिक्का,,round metal money
+money,expensive,expensive,महँगा,,high in price
+money,free,free,मुफ़्त,,costing nothing
+money,how_much,how much,कितना,explanation,asking about amount or price
+money,job,job,नौकरी,,paid position of work
+money,money,money,पैसा,,coins and notes used to buy things
+money,pay,pay,भुगतान,,to give money for something
+money,price,price,क़ीमत,,amount of money something costs
+money,salary,salary,वेतन,,money paid for work each month
+money,sell,sell,बेचना,,to give something for money
+money,work,work,काम,,activity done to earn or achieve
+numbers,eight,eight,आठ,8,the number 8
+numbers,fifty,fifty,पचास,50,the number 50
+numbers,five,five,पाँच,5,the number 5
+numbers,four,four,चार,4,the number 4
+numbers,hundred,hundred,सौ,100,the number 100
+numbers,lakh,lakh,लाख,100000,one hundred thousand
+numbers,nine,nine,नौ,9,the number 9
+numbers,one,one,एक,1,the number 1
+numbers,seven,seven,सात,7,the number 7
+numbers,six,six,छह,6,the number 6
+numbers,ten,ten,दस,10,the number 10
+numbers,thousand,thousand,हज़ार,1000,the number 1000
+numbers,three,three,तीन,3,the number 3
+numbers,twenty,twenty,बीस,20,the number 20
+numbers,two,two,दो,2,the number 2
+numbers,zero,zero,शून्य,,the number 0
+places,airport,airport,हवाई अड्डा,,place where planes land
+places,bank,bank,बैंक,,place where money is kept
+places,city,city,शहर,,large town
+places,country,country,देश,,nation with its own government
+places,delhi,delhi,दिल्ली,,capital city of India
+places,garden,garden,बगीचा,,area with plants and flowers
+places,hotel,hotel,होटल,,place to stay or eat when travelling
+places,india,india,भारत,,our country
+places,market,market,बाज़ार,,place with many shops
+places,mosque,mosque,मस्जिद,,Muslim place of worship
+places,mumbai,mumbai,मुंबई,,city in Maharashtra
+places,office,office,दफ़्तर,,place where people work
+places,park,park,पार्क,,public garden
+places,police_station,police station,पुलिस थाना,,office of the police
+places,post_office,post office,डाकघर,,place to send letters
+places,river,river,नदी,,large flowing water
+places,road,road,सड़क,,way for vehicles
+places,shop,shop,दुकान,,place where things are sold
+places,station,station,स्टेशन,,place where trains stop
+places,temple,temple,मंदिर,,Hindu place of worship
+places,village,village,गाँव,,small settlement in the countryside
+questions_replies,again,again,फिर से,,one more time
+questions_replies,fast,fast,तेज़,,moving with speed
+questions_replies,good_morning,good morning,सुप्रभात,,morning greeting
+questions_replies,good_night,good night,शुभ रात्रि,,greeting before sleeping
+questions_replies,goodbye,goodbye,अलविदा,,words when leaving
+questions_replies,hello,hello,नमस्ते,,greeting when meeting
+questions_replies,how,how,कैसे,explanation,asking about a way or manner
+questions_replies,less,less,कम,,a smaller amount
+questions_replies,more,more,और,,a greater amount
+questions_replies,no,no,नहीं,,word of refusal
+questions_replies,okay,okay,ठीक है,,word of agreement or that things are fine
+questions_replies,please,please,कृपया,,polite word when asking
+questions_replies,slow,slow,धीरे,,not fast
+questions_replies,sorry,sorry,माफ़ कीजिए,,words of apology
+questions_replies,thank_you,thank you,धन्यवाद,,words of gratitude
+questions_replies,welcome,welcome,कोई बात नहीं,reply to thanks,reply to thanks; you are welcome
+questions_replies,what,what,क्या,,asking about a thing
+questions_replies,when,when,कब,for days,asking about a time
+questions_replies,where,where,कहाँ,,asking about a place
+questions_replies,which,which,कौन सा,,asking to choose one
+questions_replies,who,who,कौन,,asking about a person
+questions_replies,why,why,क्यों,,asking about a reason
+questions_replies,yes,yes,हाँ,,word of agreement
+school,answer,answer,उत्तर,,reply to a question
+school,book,book,किताब,,printed pages bound together
+school,class,class,कक्षा,,group of students taught together
+school,college,college,कॉलेज,,place of study after school
+school,computer,computer,कंप्यूटर,,electronic machine for work and study
+school,deaf,deaf,बधिर,,unable to hear
+school,exam,exam,परीक्षा,,test of knowledge
+school,holiday,holiday,छुट्टी,,day off from school or work
+school,homework,homework,गृहकार्य,,school work done at home
+school,learn,learn,सीखना,,to gain knowledge
+school,library,library,पुस्तकालय,,place to borrow books
+school,paper,paper,काग़ज़,,thin sheet to write on
+school,pen,pen,क़लम,,tool for writing with ink
+school,pencil,pencil,पेंसिल,,tool for writing with lead
+school,question,question,प्रश्न,,something asked
+school,read,read,पढ़ना,,to look at and understand words
+school,school,school,विद्यालय,,place where children learn
+school,sign_language,sign language,सांकेतिक भाषा,,language using hand signs
+school,student,student,छात्र,,person who studies
+school,study,study,पढ़ाई,,to spend time learning
+school,teach,teach,पढ़ाना,,to help someone learn
+school,teacher,teacher,शिक्षक,,person who teaches
+school,write,write,लिखना,,to put words on paper
+time,afternoon,afternoon,दोपहर,,middle part of the day
+time,birthday,birthday,जन्मदिन,,day a person was born
+time,day,day,दिन,,24 hours or daytime
+time,diwali,diwali,दिवाली,,festival of lights
+time,early,early,जल्दी,,before the usual time
+time,evening,evening,शाम,,end of the day before night
+time,festival,festival,त्योहार,,day of celebration
+time,friday,friday,शुक्रवार,,day after Thursday
+time,hour,hour,घंटा,,sixty minutes
+time,late,late,देर,,after the usual time
+time,later,later,बाद में,,at a time after now
+time,minute,minute,मिनट,explanation,sixty seconds
+time,monday,monday,सोमवार,,day after Sunday
+time,month,month,महीना,,about thirty days
+time,morning,morning,सुबह,,early part of the day
+time,night,night,रात,,time when it is dark
+time,now,now,अभी,,at this moment
+time,saturday,saturday,शनिवार,,day after Friday
+time,sunday,sunday,रविवार,,day after Saturday
+time,thursday,thursday,गुरुवार,,day after Wednesday
+time,time,time,समय,,what the clock shows
+time,today,today,आज,,this day
+time,tomorrow,tomorrow,कल,,the day after today
+time,tuesday,tuesday,मंगलवार,,day after Monday
+time,wednesday,wednesday,बुधवार,,day after Tuesday
+time,week,week,सप्ताह,,seven days
+time,year,year,साल,,twelve months
+time,yesterday,yesterday,कल,,the day before today
+transport,aeroplane,aeroplane,हवाई जहाज़,,vehicle that flies
+transport,auto_rickshaw,auto rickshaw,ऑटो,,three-wheeled taxi
+transport,bicycle,bicycle,साइकिल,,vehicle with two wheels and pedals
+transport,boat,boat,नाव,,vehicle that floats on water
+transport,bus,bus,बस,,large vehicle for many passengers
+transport,car,car,कार,,vehicle with four wheels
+transport,driver,driver,ड्राइवर,,person who drives a vehicle
+transport,left,left,बायाँ,hand,direction opposite to right
+transport,motorcycle,motorcycle,मोटरसाइकिल,,two-wheeled vehicle with an engine
+transport,petrol,petrol,पेट्रोल,,fuel for vehicles
+transport,right,right,दायाँ,,direction opposite to left
+transport,straight,straight,सीधा,,without turning
+transport,taxi,taxi,टैक्सी,,car you pay to ride in
+transport,ticket,ticket,टिकट,,paper that lets you travel
+transport,traffic,traffic,यातायात,,vehicles moving on roads
+transport,train,train,रेलगाड़ी,,vehicle that runs on rails
+weather,cloud,cloud,बादल,,white or grey mass in the sky
+weather,cold,cold,ठंडा,,low temperature
+weather,hot,hot,गर्म,,high temperature
+weather,monsoon,monsoon,मानसून,,rainy season
+weather,rain,rain,बारिश,heavy rain,water falling from clouds
+weather,sky,sky,आसमान,,space above the earth
+weather,snow,snow,बर्फ़,,frozen white flakes
+weather,storm,storm,तूफ़ान,,strong wind and rain
+weather,summer,summer,गर्मी,,hot season
+weather,sun,sun,सूरज,,star that gives daylight
+weather,umbrella,umbrella,छाता,,cover used in rain
+weather,weather,weather,मौसम,,condition of the sky and air
+weather,wind,wind,हवा,,moving air
+weather,winter,winter,सर्दी,,cold season
