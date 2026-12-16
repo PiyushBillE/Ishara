@@ -14,9 +14,13 @@ import pandas as pd
 sys.path.insert(0, str(Path(__file__).resolve().parent.parent))
 from ishara import cache, config  # noqa: E402
 from ishara.embed import EmbedError  # noqa: E402
+from ishara.keyideas import key_ideas  # noqa: E402
 from ishara.phrases import search_phrases  # noqa: E402
 from ishara.script_detect import detect_script  # noqa: E402
 from ishara.search import search  # noqa: E402
+
+
+FUNCS = {"sign": search, "phrase": search_phrases, "keyideas": key_ideas}
 
 
 def with_retries(fn, q):
@@ -32,7 +36,7 @@ def with_retries(fn, q):
 def main():
     sys.stdout.reconfigure(encoding="utf-8")
     d = pd.read_csv(config.DEMO_QUERIES_CSV, keep_default_na=False, dtype=str)
-    bad = d[(d["query"].map(detect_script) != d.script) | ~d["mode"].isin(["sign", "phrase"])]
+    bad = d[(d["query"].map(detect_script) != d.script) | ~d["mode"].isin(list(FUNCS))]
     if len(bad):
         raise SystemExit(f"demo_queries.csv: {len(bad)} rows with wrong script or mode, e.g. {bad.iloc[0].tolist()}")
     if d.duplicated(["query", "mode"]).any():
@@ -40,7 +44,12 @@ def main():
     t0, before = time.perf_counter(), cache.count()
     conf, flagged = Counter(), []
     for row in d.itertuples(index=False):
-        r = with_retries(search if row.mode == "sign" else search_phrases, row.query)
+        r = with_retries(FUNCS[row.mode], row.query)
+        if row.mode == "keyideas":
+            conf[("keyideas", f"{min(len(r), 4)}+ signs" if len(r) >= 4 else f"{len(r)} signs")] += 1
+            if len(r) < 2:
+                flagged.append(f"keyideas: '{row.query}' -> {[x['sign_id'] for x in r]}")
+            continue
         c = r[0]["confidence"] if r else "low"
         conf[(row.mode, c)] += 1
         expect_low = row.note == "no-match demo"

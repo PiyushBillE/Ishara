@@ -76,8 +76,10 @@ def _call_api(texts: list[str], kind: str, instruction: str | None, dims: int, c
     if instruction:
         body["instruction"] = instruction
     headers = {"Authorization": f"Bearer {_api_key()}", "Content-Type": "application/json"}
-    if kind == "query":
+    if kind == "query" and len(texts) == 1:  # one live user query: fail fast
         retries, read_timeout = config.QUERY_RETRIES, config.QUERY_TIMEOUT_S
+    elif kind == "query":                      # batched queries (key ideas, eval): fewer tries, longer wait
+        retries, read_timeout = config.QUERY_RETRIES, config.EMBED_TIMEOUT_S
     else:
         retries, read_timeout = config.EMBED_RETRIES, config.EMBED_TIMEOUT_S
     delay = 1.0
@@ -107,7 +109,8 @@ def _call_api(texts: list[str], kind: str, instruction: str | None, dims: int, c
     raise EmbedError(f"Embedding API failed: {last_err}")
 
 
-_api_down_until = 0.0  # circuit breaker for queries: after a failure, skip the API for API_COOLDOWN_S
+_api_down_until = 0.0  # circuit breaker for the APP's queries (call_site "app*"): after a failure, skip the API
+                       # for API_COOLDOWN_S. Scripts (eval, prewarm, build) never use it: they retry instead.
 
 
 def api_recently_down() -> bool:
@@ -140,7 +143,8 @@ def embed(texts: list[str], kind: str, call_site: str = "unknown",
     if missing:
         if config.OFFLINE:
             raise NotCached(f"{len(missing)} text(s) not in cache (OFFLINE mode).")
-        if kind == "query" and api_recently_down():
+        breaker = kind == "query" and call_site.startswith("app")
+        if breaker and api_recently_down():
             raise NotCached(f"{len(missing)} text(s) not in cache (API unreachable, cooling down).")
         new: dict[str, np.ndarray] = {}
         for i in range(0, len(missing), config.EMBED_BATCH_SIZE):
@@ -148,7 +152,7 @@ def embed(texts: list[str], kind: str, call_site: str = "unknown",
             try:
                 vecs = _call_api(batch, kind, instruction, dims, call_site)
             except EmbedError:
-                if kind == "query":
+                if breaker:
                     global _api_down_until
                     _api_down_until = time.time() + config.API_COOLDOWN_S
                 raise

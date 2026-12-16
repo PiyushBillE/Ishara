@@ -45,6 +45,12 @@ Each result shows:
 - It then steps you through that phrase's key signs, e.g. BUS → STATION → WHERE, with Previous/Next buttons or all at once.
 - The sequences are fixed in the data, never generated, and are labelled **"ISL word order not certified"**.
 
+**Key signs (beta) tab.** Type any other sentence, like `mujhe kal subah doctor ke paas jaana hai`, and get the signs
+for its key ideas in your order: TOMORROW · DOCTOR · GO.
+- The app tries every 1–3-word piece of the sentence in one batched Param 2 call.
+- It keeps the pieces that clearly match a sign. Longer pieces count slightly less, so "खिड़की बंद करो" gives WINDOW + CLOSE, not DOOR.
+- It's labelled **"key ideas only, not ISL grammar"**.
+
 Tamil, Bengali and other Indian languages may also work through Param 2's cross-lingual matching,
 but **they have not been verified** by native speakers.
 
@@ -84,7 +90,7 @@ but **they have not been verified** by native speakers.
   separate index (`cache/phrase_vectors.npz`), scored the same way, with its own threshold. Below it the app says
   *"No matching everyday phrase"*.
 - **Works when the API doesn't.** Every query vector is cached, keyed by the text, the instruction and the size.
-  - `scripts/prewarm_cache.py` saves 139 showcase queries (`data/demo_queries.csv`) in advance.
+  - `scripts/prewarm_cache.py` saves 154 showcase queries (`data/demo_queries.csv`) in advance.
   - If the Param 2 service stops answering, the app says so. It then offers those saved queries in a searchable picker, and their
     results are computed exactly as in live mode, from the saved vectors.
   - After one failed call, unsaved queries fail fast for 2 minutes instead of making users wait.
@@ -100,8 +106,9 @@ to `logs/model_calls.jsonl`: call site, kind, number of texts, dimensions, laten
 | 1 | `ishara/embed.py:embed` via `ishara/index.py:build` and `ishara/phrases.py:build` (`scripts/build_index.py`) | Build time, when anchors change | Sign anchor texts (2,826) and phrase anchor texts (480), batches of 32, no instruction | Vectors → `cache/vectors.npz`, `cache/phrase_vectors.npz` | ~104 batches for a full rebuild; only new texts afterwards |
 | 2 | `ishara/embed.py:embed` via `ishara/search.py:search` (called by `app.py`) | Each search, skipped on a cache hit | The user's normalised query, with the query instruction | 1 vector | ≤ 1 per query |
 | 2b | `ishara/embed.py:embed` via `ishara/phrases.py:search_phrases` (called by `app.py`) | Each phrase search, skipped on a cache hit | The user's normalised sentence, with the query instruction | 1 vector | ≤ 1 per query |
+| 2c | `ishara/embed.py:embed` via `ishara/keyideas.py:key_ideas` (called by `app.py`) | Each key-signs search, skipped on a cache hit | All 1–3-word spans of the sentence (≤ 27), with the query instruction, in **one** batched request | 1 vector per span | ≤ 1 per query |
 | 3 | `ishara/embed.py:embed` via `eval/run_eval.py:embed_queries` | Evaluation time | Test and no-match queries, batches of 4 | Vectors (cached) | ~50 batches per first run, 0 on re-runs |
-| 3b | `ishara/embed.py:embed` via `scripts/prewarm_cache.py` (through `search` and `search_phrases`) | Before the demo | The 139 saved showcase queries, one at a time | Vectors (cached) | ≤ 139 on the first run, 0 afterwards |
+| 3b | `ishara/embed.py:embed` via `scripts/prewarm_cache.py` (through `search` and `search_phrases`) | Before the demo | The 154 saved showcase queries (words, phrases, key-sign sentences) | Vectors (cached) | ≤ 154 on the first run, 0 afterwards |
 | 4 | `ishara/embed.py:embed` via `scripts/probe_param2.py` | Once, before building (go/no-go probe) | 35 probe queries and 40 short documents (30 labels, 10 sentences) × 3 instructions × 2 sizes | Vectors (cached) | 15 (logged) |
 
 Endpoint: Param 2 Embedding `/v1/embeddings` only. The `/v1/rerank` and `/v1/score` endpoints are never called.

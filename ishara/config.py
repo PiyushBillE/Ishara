@@ -47,6 +47,10 @@ CLOSE_MAX = 2
 PHRASE_HIGH = 0.80
 PHRASE_LOW = 0.68             # below: "No matching everyday phrase" (Claude calib: in min 0.699, out max 0.725, next 0.657)
 PHRASE_TOP_K = 3
+# Sentence -> key signs beta (T17). PROVISIONAL, from Claude's own calibration sentences.
+KEY_THRESHOLD = 0.80          # a span must match a sign at least this well to be shown
+KEY_LEN_PENALTY = 0.015       # ranking penalty per extra word in a span
+KEY_MAX_TOKENS = 10           # at most 10 words -> at most 27 spans -> one batched embed call
 
 # Modes (FAKE_EMBED is local development only, never deployed)
 FAKE_EMBED = os.getenv("FAKE_EMBED") == "1"
