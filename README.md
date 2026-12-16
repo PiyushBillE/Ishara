@@ -6,7 +6,7 @@ Live app: **https://ishara-i95y57x5phbrnjflvnltsv.streamlit.app/**
 
 <img src="docs/screenshot.jpg" alt="Ishara Setu: typing kal shows the ISL signs for yesterday and tomorrow" width="520">
 
-*Typing* `kal` *shows YESTERDAY (and TOMORROW below it), with the ISLRTC video, a confidence level and why it matched.* Try it: [`?q=kal`](https://ishara-i95y57x5phbrnjflvnltsv.streamlit.app/?q=kal)
+*One search box: typing* `kal` *shows YESTERDAY (and TOMORROW below it), with the ISLRTC video, a confidence level and why it matched.* Try it: [`?q=kal`](https://ishara-i95y57x5phbrnjflvnltsv.streamlit.app/?q=kal)
 
 <!-- DEMO VIDEO: paste the link on the next line, e.g. **Demo video (2 min):** https://... -->
 
@@ -28,6 +28,14 @@ communicating with a Deaf person, in their own language.
 
 ## Try it
 
+There is **one search box**. Type a word or a whole sentence, and the app picks the best way to show it:
+- **a word or two** → the single signs, best match first;
+- **a sentence that matches one of 120 everyday phrases** → that phrase's signs, one by one;
+- **any other sentence** → the key signs for its words, in your order.
+
+A **Show as** switch (Best match · Signs · Phrase · Key signs) lets you pick another view. The choice is made by fixed
+rules in `ishara/router.py`, not by a model.
+
 | Type this | You get |
 |---|---|
 | `पानी` (Hindi) | WATER, with DRINK as a close alternative |
@@ -37,6 +45,8 @@ communicating with a Deaf person, in their own language.
 | `doctor ko bulao` | DOCTOR |
 | `kal` | YESTERDAY and TOMORROW, both shown, because "kal" means both ([open this search](https://ishara-i95y57x5phbrnjflvnltsv.streamlit.app/?q=kal)) |
 | `photosynthesis` | *No confident match*: the app says so instead of guessing |
+| `bus stop kahan milega` | The everyday phrase *Where is the bus stop?*: BUS → STATION → WHERE |
+| `mujhe kal subah doctor ke paas jaana hai` | Key signs TOMORROW · DOCTOR · GO |
 
 Each result shows:
 - the ISLRTC video;
@@ -44,18 +54,18 @@ Each result shows:
 - **why it matched**, e.g. *your words matched the Hindi example "मुझे भूख लगी है"*;
 - up to two **close but different** signs, so you can tell YESTERDAY from TOMORROW.
 
-**Everyday phrases tab.** Type a whole sentence, like `bus stop kahan milega`, `मुझे तेज़ बुखार है` or `पोलिसांना फोन करा`.
+**Everyday phrases.** Type a whole sentence, like `bus stop kahan milega`, `मुझे तेज़ बुखार है` or `पोलिसांना फोन करा`.
 - The app matches it, as a whole, to one of **120 curated everyday phrases**. They cover home, school, the hospital, shops, travel and emergencies.
 - It then steps you through that phrase's key signs, e.g. BUS → STATION → WHERE, with Previous/Next buttons or all at once.
 - The sequences are fixed in the data, never generated, and are labelled **"ISL word order not certified"**.
 
-**Key signs (beta) tab.** Type any other sentence, like `mujhe kal subah doctor ke paas jaana hai`, and get the signs
+**Key signs (beta).** Type any other sentence, like `mujhe kal subah doctor ke paas jaana hai`, and get the signs
 for its key ideas in your order: TOMORROW · DOCTOR · GO.
 - The app tries every 1–3-word piece of the sentence in one batched Param 2 call.
 - It keeps the pieces that clearly match a sign. Longer pieces count slightly less, so "खिड़की बंद करो" gives WINDOW + CLOSE, not DOOR.
 - It's labelled **"key ideas only, not ISL grammar"**.
 
-**Explore by meaning tab.** All 324 signs, grouped by their Param 2 vectors alone (spherical k-means, k = 15, written
+**Explore by meaning (second tab).** All 324 signs, grouped by their Param 2 vectors alone (spherical k-means, k = 15, written
 in numpy). Our topic labels are not used. Each group is named after its most central signs, for example *Rain · Storm · Wind* or
 *Aunt · Sister · Son*.
 - 63% of signs land in a group whose most common hand-made topic is their own, against 18% for a random grouping.
@@ -107,12 +117,13 @@ but **they have not been verified** by native speakers.
   separate index (`cache/phrase_vectors.npz`), scored the same way, with its own threshold. Below it the app says
   *"No matching everyday phrase"*.
 - **Works when the API doesn't.** Every query vector is cached, keyed by the text, the instruction and the size.
-  - `scripts/prewarm_cache.py` saves 154 showcase queries (`data/demo_queries.csv`) in advance.
+  - `scripts/prewarm_cache.py` saves 155 showcase queries (`data/demo_queries.csv`) in advance.
   - If the Param 2 service stops answering, the app says so. It then offers those saved queries in a searchable picker, and their
     results are computed exactly as in live mode, from the saved vectors.
   - After one failed call, unsaved queries fail fast for 2 minutes instead of making users wait.
 - **Grouping without labels.** The Explore tab clusters the sign vectors (the mean of each sign's anchor vectors) with
   k-means++ plus spherical k-means in numpy (`ishara/clusters.py`, fixed seed, best of 10 restarts).
+- **One box, fixed routing.** `ishara/router.py` decides what to show: a High-confidence everyday-phrase match wins; otherwise one or two content words (filler words like *hai*, *ko*, *the* don't count) show single signs; longer text shows a Medium phrase match, else key signs. Sign and phrase search embed the same text with the same instruction, so they share one cached vector: a search costs one Param 2 call, plus one batched call only when it falls through to key signs.
 - **Nothing is generated.** Every word on screen comes from a data file or a fixed UI string.
 
 ## Every model call
@@ -123,11 +134,11 @@ to `logs/model_calls.jsonl`: call site, kind, number of texts, dimensions, laten
 | # | Where (file:function) | When | Input | Output | Approx. calls |
 |---|---|---|---|---|---|
 | 1 | `ishara/embed.py:embed` via `ishara/index.py:build` and `ishara/phrases.py:build` (`scripts/build_index.py`) | Build time, when anchors change | Sign anchor texts (2,828) and phrase anchor texts (483), batches of 32, no instruction | Vectors → `cache/vectors.npz`, `cache/phrase_vectors.npz` | ~104 batches for a full rebuild; only new texts afterwards |
-| 2 | `ishara/embed.py:embed` via `ishara/search.py:search` (called by `app.py`) | Each search, skipped on a cache hit | The user's normalised query, with the query instruction | 1 vector | ≤ 1 per query |
-| 2b | `ishara/embed.py:embed` via `ishara/phrases.py:search_phrases` (called by `app.py`) | Each phrase search, skipped on a cache hit | The user's normalised sentence, with the query instruction | 1 vector | ≤ 1 per query |
-| 2c | `ishara/embed.py:embed` via `ishara/keyideas.py:key_ideas` (called by `app.py`) | Each key-signs search, skipped on a cache hit | All 1–3-word spans of the sentence (≤ 27), with the query instruction, in **one** batched request | 1 vector per span | ≤ 1 per query |
+| 2 | `ishara/embed.py:embed` via `ishara/search.py:search` (called by `ishara/router.py:route` from `app.py`) | Each search, skipped on a cache hit | The user's normalised query, with the query instruction | 1 vector | ≤ 1 per query |
+| 2b | `ishara/embed.py:embed` via `ishara/phrases.py:search_phrases` (called by `ishara/router.py:route` from `app.py`) | Each search with more than one word, skipped on a cache hit | The same text as row 2, so the same cached vector | – | 0 extra |
+| 2c | `ishara/embed.py:embed` via `ishara/keyideas.py:key_ideas` (called by `ishara/router.py:route` from `app.py`) | Only when routing falls through to key signs (or *Show as: Key signs*), skipped on a cache hit | All 1–3-word spans of the sentence (≤ 27), with the query instruction, in **one** batched request | 1 vector per span | ≤ 1 per query |
 | 3 | `ishara/embed.py:embed` via `eval/run_eval.py:embed_queries` | Evaluation time | Test, no-match and phrase queries (297), batches of 4 | Vectors (cached) | ~75 batches per first run, 0 on re-runs |
-| 3b | `ishara/embed.py:embed` via `scripts/prewarm_cache.py` (through `search` and `search_phrases`) | Before the demo | The 154 saved showcase queries (words, phrases, key-sign sentences) | Vectors (cached) | ≤ 154 on the first run, 0 afterwards |
+| 3b | `ishara/embed.py:embed` via `scripts/prewarm_cache.py` (through `search` and `search_phrases`) | Before the demo | The 155 saved showcase queries (words, phrases, key-sign sentences), run through the search box's routing too | Vectors (cached) | ≤ ~170 on the first run, 0 afterwards |
 | 4 | `ishara/embed.py:embed` via `scripts/probe_param2.py` | Once, before building (go/no-go probe) | 35 probe queries and 40 short documents (30 labels, 10 sentences) × 3 instructions × 2 sizes | Vectors (cached) | 15 (logged) |
 
 Endpoint: Param 2 Embedding `/v1/embeddings` only. The `/v1/rerank` and `/v1/score` endpoints are never called.
@@ -153,11 +164,11 @@ It never prints secrets. We tested it on purpose-planted violations: all 7 were 
 The call log also counts one-off development checks; all of them went through `embed()`.
 
 <!-- audit:start -->
-Audit of commit `ef3eb2e`: all checks passed. Output of `python scripts/audit_model_calls.py`:
+Audit of commit `62cb411`: all checks passed. Output of `python scripts/audit_model_calls.py`:
 
 | Result | Check | Detail |
 |---|---|---|
-| PASS | No banned package imported | 24 Python files scanned (AST imports) |
+| PASS | No banned package imported | 25 Python files scanned (AST imports) |
 | PASS | requirements.txt only has allowed packages | matplotlib, numpy, pandas, python-dotenv, rapidfuzz, requests, streamlit |
 | PASS | No banned package installed in this environment | 43 packages checked |
 | PASS | Only embed.py (and the Drive lister) use an HTTP library | ishara/embed.py → Param 2 /v1/embeddings; scripts/list_drive_files.py → Google Drive metadata (files.list), not a model |
@@ -166,9 +177,9 @@ Audit of commit `ef3eb2e`: all checks passed. Output of `python scripts/audit_mo
 | INFO | embed() call sites (8) | eval/run_eval.py:embed_queries (call_site=eval); ishara/index.py:build (call_site=build_index); ishara/keyideas.py:key_ideas (call_site=(passed in)); ishara/phrases.py:build (call_site=build_phrase_index); ishara/phrases.py:search_phrases (call_site=(passed in)); ishara/search.py:search (call_site=(passed in)); scripts/probe_param2.py:main (call_site=probe_param2); scripts/probe_param2.py:run (call_site=probe_param2) |
 | PASS | FAKE_EMBED and OFFLINE off (env and .env) | both off |
 | PASS | .env is git-ignored and not tracked | ok |
-| PASS | No API key in git history or tracked files | 2 keys from .env searched (full value and prefix) across 37 commits and 73 tracked files |
+| PASS | No API key in git history or tracked files | 2 keys from .env searched (full value and prefix) across 41 commits and 74 tracked files |
 | PASS | Only eval/run_eval.py names the eval query files | checked string constants (docstrings excluded) |
-| INFO | Model call log: 495 API calls, 442 OK | prewarm 132, build_index 111, eval 82, search 59, calibration 42, phrase_smoke 30, probe_param2 15, t2_check 8, app 5, keyideas 3, timeout_test 2, phrases 2, app_phrases 1, build_phrase_index 1, app_keyideas 1, t23_health 1 |
+| INFO | Model call log: 515 API calls, 460 OK | prewarm 150, build_index 111, eval 82, search 59, calibration 42, phrase_smoke 30, probe_param2 15, t2_check 8, app 5, keyideas 3, timeout_test 2, phrases 2, app_keyideas 2, app_phrases 1, build_phrase_index 1, t23_health 1, prewarm_keyideas 1 |
 <!-- audit:end -->
 
 ## Data and credits
@@ -219,6 +230,8 @@ Full results are in [`eval/results.md`](eval/results.md); reproduce them with `p
 - **Typical misses:** idioms read word by word ("my bad" → BAD, "somebody dial 100" → HUNDRED), Hinglish sound-alikes
   ("nahana hai" = I want to bathe → NO, as in *nahi*), and close neighbours ("ताप आला आहे" = fever → HOT, with FEVER second).
   Most misses have the right sign at rank 2–3. They are listed in the results file and were **not** fixed, so the test set stays clean.
+
+Each view is evaluated on its own (signs, phrases); the search box's routing rules themselves are not separately scored.
 
 How it's measured: top-1, top-3 and MRR for each language and script on the test split; baselines over the same
 anchors (RapidFuzz `token_set_ratio`, exact label lookup); ablation; abstain rate on no-match queries; leakage check;

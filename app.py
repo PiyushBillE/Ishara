@@ -13,22 +13,18 @@ from ishara import config
 from ishara.embed import EmbedError, NotCached, api_recently_down
 from ishara.clusters import groups
 from ishara.index import load_index, load_signs
-from ishara.keyideas import key_ideas
-from ishara.phrases import load_phrase_index, search_phrases
-from ishara.search import is_confident, search
+from ishara.phrases import load_phrase_index
+from ishara.router import route
 
 st.set_page_config(page_title="Ishara Setu · ISL sign finder", page_icon="🤟", layout="centered")
 
-# Example buttons are user-style queries in several languages, so they are the same in both UI languages.
-EXAMPLES = ["पानी", "doctor ko bulao", "मुझे भूख लगी है", "पाऊस", "where is the toilet", "मदद करो"]
-PHRASE_EXAMPLES = ["bus stop kahan milega", "मुझे तेज़ बुखार है", "पोलिसांना फोन करा", "how much does this cost",
-                   "pet mein dard hai", "please close the door"]
-KEY_EXAMPLES = ["mujhe kal subah doctor ke paas jaana hai", "मेरी माँ को बुखार है और दवाई चाहिए", "मला आज शाळेत जायचं नाही",
-                "where can I buy cheap vegetables in the market", "बाहर बहुत ठंड है, खिड़की बंद करो",
-                "my brother lost his phone in the train"]
+# Example chips are user-style queries in several languages (words and sentences), the same in both UI languages.
+EXAMPLES = ["पानी", "kal", "bus stop kahan milega", "मला ताप आला आहे", "where is the toilet", "doctor ko bulao",
+            "mujhe kal subah doctor ke paas jaana hai", "photosynthesis"]
+ROUTE_MODES = ["auto", "signs", "phrase", "keys"]
 CONFIDENCE_COLOR = {"high": "green", "medium": "orange", "low": "gray"}
 UI_LANGS = {"English": "en", "हिन्दी": "hi"}
-TAB_KEYS = ["tab_find", "tab_phrases", "tab_keys", "tab_explore", "tab_about"]
+TAB_KEYS = ["tab_search", "tab_explore", "tab_about"]
 # Captions carry real content (meanings, "why this sign"): Streamlit fades them (grey at opacity 0.6, 3.9:1 on white),
 # below WCAG AA. #4B5060 is 7.9:1.
 BASE_CSS = """<style>.stApp [data-testid="stCaptionContainer"] { color: #4B5060 !important; opacity: 1 !important; }</style>"""
@@ -82,39 +78,29 @@ def warm() -> int:
 
 
 @st.cache_data(show_spinner=False, ttl=3600)
-def cached_search(q: str) -> list[dict]:
-    return search(q, call_site="app")
+def cached_route(q: str, mode: str) -> dict:
+    return route(q, mode, call_site="app")
 
 
 @st.cache_data(show_spinner=False)
-def demo_queries(mode: str) -> list[tuple[str, str]]:
+def demo_queries() -> list[tuple[str, str]]:
     d = pd.read_csv(config.DEMO_QUERIES_CSV, keep_default_na=False, dtype=str)
-    return [(r.query, r.lang) for r in d[d["mode"] == mode].itertuples(index=False)]
+    return [(r.query, r.lang) for r in d.itertuples(index=False)]
 
 
 def live_search_off() -> bool:
     return config.OFFLINE or api_recently_down()
 
 
-def saved_queries(mode: str, target: str) -> None:
+def saved_queries(target: str) -> None:
     """Banner + searchable picker of prewarmed queries. Their results come from saved vectors, computed as in live mode."""
-    opts = demo_queries(mode)
-    total = sum(len(demo_queries(m)) for m in ("sign", "phrase", "keyideas"))
+    opts = demo_queries()
+    total = len(opts)
     st.warning(T("offline_banner" if config.OFFLINE else "down_banner", total=total))
     labels = {q: f"{q}  ·  {lang_name(lang)}" for q, lang in opts}
-    st.selectbox(T("saved_label"), list(labels), index=None, key=f"pick_{mode}", format_func=labels.get,
+    st.selectbox(T("saved_label"), list(labels), index=None, key="pick_saved", format_func=labels.get,
                  placeholder=T("saved_placeholder"),
-                 on_change=lambda: st.session_state.update({target: st.session_state[f"pick_{mode}"] or ""}))
-
-
-@st.cache_data(show_spinner=False, ttl=3600)
-def cached_keyideas(q: str) -> list[dict]:
-    return key_ideas(q, call_site="app_keyideas")
-
-
-@st.cache_data(show_spinner=False, ttl=3600)
-def cached_phrases(q: str) -> list[dict]:
-    return search_phrases(q, call_site="app_phrases")
+                 on_change=lambda: st.session_state.update({target: st.session_state["pick_saved"] or ""}))
 
 
 def video(r: dict) -> None:
@@ -156,39 +142,6 @@ def examples(opts: list[str], target: str) -> None:
     def pick():
         st.session_state.update({target: st.session_state[pk] or st.session_state.get(target, ""), pk: None})
     st.pills(T("try_example"), opts, key=pk, on_change=pick)
-
-
-def find_tab() -> None:
-    st.write(T("find_intro"))
-    if "q" not in st.session_state:  # a shared link like ?q=kal opens with that search filled in
-        st.session_state.q = str(st.query_params.get("q", ""))[:100]
-    off = live_search_off()
-    if off:
-        saved_queries("sign", "q")
-    q = st.text_input(T("find_label"), key="q", placeholder=T("find_placeholder"))
-    examples(EXAMPLES, "q")
-    if not q.strip():
-        return
-    try:
-        with st.spinner(T("spinner_sign")):
-            results = cached_search(q.strip())
-    except (NotCached, EmbedError):
-        st.error(T("err_sign"))
-        if not off:
-            saved_queries("sign", "q")
-        return
-    if not results:
-        st.info(T("type_word"))
-        return
-    if not is_confident(results):
-        st.warning(T("no_confident"))
-        with st.expander(T("closest_guesses")):
-            for i, r in enumerate(results, 1):
-                result_card(i, r)
-        return
-    shown = [r for r in results if r["confidence"] != "low"]
-    for i, r in enumerate(shown, 1):
-        result_card(i, r)
 
 
 def phrase_title(r: dict) -> str:
@@ -234,40 +187,14 @@ def sign_player(seq: list[dict], p: str) -> None:
                on_click=st.session_state.update, kwargs={f"{p}_step": step + 1})
 
 
-def phrases_tab() -> None:
-    st.write(T("phr_intro"))
-    if "pq" not in st.session_state:
-        st.session_state.pq = ""
-    off = live_search_off()
-    if off:
-        saved_queries("phrase", "pq")
-    pq = st.text_input(T("your_sentence"), key="pq", placeholder=T("phr_placeholder")).strip()
-    examples(PHRASE_EXAMPLES, "pq")
-    if not pq:
-        return
-    try:
-        with st.spinner(T("spinner_phrase")):
-            results = cached_phrases(pq)
-    except (NotCached, EmbedError):
-        st.error(T("err_phrase"))
-        if not off:
-            saved_queries("phrase", "pq")
-        return
-    if not results:
-        st.info(T("type_sentence"))
-        return
-    if results[0]["confidence"] == "low":
-        st.warning(T("no_phrase"))
-        with st.expander(T("closest_phrases")):
-            for r in results:
-                st.markdown(f"- “{phrase_title(r)}” ({r['score']:.0%})")
-        return
-    candidates = [r for r in results if r["confidence"] != "low"]
-    if st.session_state.get("ph_q") != pq:  # new sentence: start at the best phrase, first sign
-        st.session_state.update(ph_q=pq, ph_pick=candidates[0]["phrase_id"], ph_step=0)
-    by_id = {r["phrase_id"]: r for r in candidates}
+def phrase_view(r: dict, q: str) -> None:
+    """The closest everyday phrases (Medium or High) as a radio, then the chosen phrase with its sign player."""
+    candidates = [x for x in r["phrases"] if x["confidence"] != "low"]
+    if st.session_state.get("ph_q") != q:  # new sentence: start at the best phrase, first sign
+        st.session_state.update(ph_q=q, ph_pick=candidates[0]["phrase_id"], ph_step=0)
+    by_id = {x["phrase_id"]: x for x in candidates}
     if len(candidates) > 1:
-        labels = {pid: f"“{phrase_title(r)}” ({r['score']:.0%})" for pid, r in by_id.items()}  # built in-run
+        labels = {pid: f"“{phrase_title(x)}” ({x['score']:.0%})" for pid, x in by_id.items()}  # built in-run
         pick = st.radio(T("closest_everyday"), list(by_id), key="ph_pick", format_func=labels.get,
                         on_change=st.session_state.update, kwargs={"ph_step": 0})
     else:
@@ -275,34 +202,68 @@ def phrases_tab() -> None:
     phrase_card(by_id.get(pick, candidates[0]))
 
 
-def keyideas_tab() -> None:
-    st.write(T("key_intro"))
-    if "kq" not in st.session_state:
-        st.session_state.kq = ""
+def keys_view(r: dict, q: str) -> None:
+    if st.session_state.get("ki_q") != q:
+        st.session_state.update(ki_q=q, ki_step=0)
+    st.info(T("key_note"))
+    st.markdown(" · ".join(f"“{k['span']}” → **{k['gloss_en'].upper()}**" for k in r["keys"]))
+    with st.container(border=True):
+        sign_player(r["keys"], "ki")
+
+
+def none_view(r: dict, mode: str) -> None:
+    st.warning(T({"phrase": "no_phrase", "keys": "no_key"}.get(mode, "no_confident")))
+    if mode == "phrase" and r["phrases"]:
+        with st.expander(T("closest_phrases")):
+            for x in r["phrases"]:
+                st.markdown(f"- “{phrase_title(x)}” ({x['score']:.0%})")
+    elif r["signs"]:
+        with st.expander(T("closest_guesses")):
+            for i, s in enumerate(r["signs"], 1):
+                result_card(i, s)
+
+
+def search_tab() -> None:
+    st.write(T("search_intro"))
+    if "q" not in st.session_state:  # a shared link like ?q=kal opens with that search filled in
+        st.session_state.q = str(st.query_params.get("q", ""))[:100]
     off = live_search_off()
     if off:
-        saved_queries("keyideas", "kq")
-    kq = st.text_input(T("your_sentence"), key="kq", placeholder=T("key_placeholder")).strip()
-    examples(KEY_EXAMPLES, "kq")
-    if not kq:
+        saved_queries("q")
+    q = st.text_input(T("find_label"), key="q", placeholder=T("search_placeholder")).strip()
+    if not q:
+        examples(EXAMPLES, "q")
         return
+    results_view(q, off)
+    st.divider()  # after a search the examples move below the results, so the results come first on a phone
+    examples(EXAMPLES, "q")
+
+
+def results_view(q: str, off: bool) -> None:
+    if st.session_state.get("route_q") != q:  # a new search starts in "Best match" mode
+        st.session_state.update(route_q=q, route_mode="auto")
+    mode_labels = {m: T(f"mode_{m}") for m in ROUTE_MODES}  # built in-run
+    mode = st.segmented_control(T("show_as"), ROUTE_MODES, key="route_mode", format_func=mode_labels.get,
+                                selection_mode="single") or "auto"
     try:
-        with st.spinner(T("spinner_key")):
-            results = cached_keyideas(kq)
+        with st.spinner(T("spinner_search")):
+            r = cached_route(q, mode)
     except (NotCached, EmbedError):
-        st.error(T("err_key"))
+        st.error(T("err_sign"))
         if not off:
-            saved_queries("keyideas", "kq")
+            saved_queries("q")
         return
-    if not results:
-        st.warning(T("no_key"))
-        return
-    if st.session_state.get("ki_q") != kq:
-        st.session_state.update(ki_q=kq, ki_step=0)
-    st.info(T("key_note"))
-    st.markdown(" · ".join(f"“{r['span']}” → **{r['gloss_en'].upper()}**" for r in results))
-    with st.container(border=True):
-        sign_player(results, "ki")
+    if r["auto"] and r["mode"] != "none":
+        st.caption(T(f"why_route_{r['mode']}"))
+    if r["mode"] == "signs":
+        for i, s in enumerate([s for s in r["signs"] if s["confidence"] != "low"], 1):
+            result_card(i, s)
+    elif r["mode"] == "phrase":
+        phrase_view(r, q)
+    elif r["mode"] == "keys":
+        keys_view(r, q)
+    else:
+        none_view(r, mode)
 
 
 def explore_tab() -> None:
@@ -349,15 +310,11 @@ def main() -> None:
     # The open tab is kept as a language-independent key, so switching language keeps you on the same tab.
     labels = {T(k): k for k in TAB_KEYS}
     tkey = f"tabs_{ui_lang()}"
-    tab_find, tab_phrases, tab_keys, tab_explore, tab_about = st.tabs(
+    tab_search, tab_explore, tab_about = st.tabs(
         list(labels), key=tkey, default=T(st.session_state.get("active_tab", TAB_KEYS[0])),
         on_change=lambda: st.session_state.update(active_tab=labels.get(st.session_state[tkey], TAB_KEYS[0])))
-    with tab_find:
-        find_tab()
-    with tab_phrases:
-        phrases_tab()
-    with tab_keys:
-        keyideas_tab()
+    with tab_search:
+        search_tab()
     with tab_explore:
         explore_tab()
     with tab_about:
