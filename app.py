@@ -244,6 +244,9 @@ def search_tab() -> None:
     if "q" not in st.session_state:  # a shared link like ?q=kal opens with that search filled in
         st.session_state.q = str(st.query_params.get("q", ""))[:100]
     off = live_search_off()
+    if st.query_params.get("debug") == "1":  # diagnostics for the builders only, never shown otherwise
+        import ishara.embed as E
+        st.code(E.debug_status())
     if off:
         saved_queries("q")
     q = st.text_input(T("find_label"), key="q", placeholder=T("search_placeholder")).strip()

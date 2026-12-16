@@ -42,6 +42,16 @@ def _api_key() -> str:
     return key
 
 
+def debug_status() -> str:
+    """One line for the ?debug=1 view: whether a key is set (never its value), the API host, breaker state, last error."""
+    try:
+        has_key = bool(_api_key())
+    except EmbedError:
+        has_key = False
+    host = config.EMBED_URL.split("/")[2]
+    return f"key set: {has_key} | host: {host} | down: {api_recently_down()} | last error: {last_api_error or '-'}"
+
+
 def _log(call_site: str, kind: str, n_texts: int, dims: int, latency_ms: float, status: str) -> None:
     config.LOGS_DIR.mkdir(parents=True, exist_ok=True)
     rec = {
@@ -102,13 +112,17 @@ def _call_api(texts: list[str], kind: str, instruction: str | None, dims: int, c
                 break  # client error: retrying won't help
         except requests.RequestException as e:
             _log(call_site, kind, len(texts), dims, (time.perf_counter() - t0) * 1000, type(e).__name__)
-            last_err = type(e).__name__
+            last_err = f"{type(e).__name__}: {str(e)[:160]}"
         if attempt < retries - 1:
             time.sleep(delay)
             delay *= 2
+    global last_api_error
+    last_api_error = f"{time.strftime('%H:%M:%S')} {call_site} n={len(texts)}: {last_err}"
+    print(f"[embed] API failed: {last_api_error}", flush=True)  # visible in the hosting logs
     raise EmbedError(f"Embedding API failed: {last_err}")
 
 
+last_api_error = ""   # last failure (status code / exception type), shown only with ?debug=1; never contains the key
 _api_down_until = 0.0  # circuit breaker for the APP's queries (call_site "app*"): after a failure, skip the API
                        # for API_COOLDOWN_S. Scripts (eval, prewarm, build) never use it: they retry instead.
 
