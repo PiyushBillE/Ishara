@@ -27,18 +27,42 @@ mujhe main mera meri mere hum tum aap uska uski usko ye yeh wo woh
 आहे आहेत होता होती मी मला माझा माझी माझे तू तुला तुझा आम्ही ते ती हे ला ना चा ची चे आणि पण
 """.split())
 TOKEN = re.compile(r"[^\s,.;:!?।॥\"'()]+")
+CLAUSE = re.compile(r"[,.;:!?।॥]+")  # pieces never cross these, so "अरेच्चा! उद्या" is not one piece
 
 
 def spans(text: str, max_tokens: int = config.KEY_MAX_TOKENS) -> list[tuple[int, int, str]]:
-    toks = TOKEN.findall(text)[:max_tokens]
-    out = []
-    for n in (1, 2, 3):
-        for i in range(len(toks) - n + 1):
-            words = toks[i:i + n]
-            if all(w in STOPWORDS for w in words):
-                continue
-            out.append((i, i + n, " ".join(words)))
+    """All 1-3-word pieces inside each clause, as (start, end, text) with token positions in the whole text."""
+    out, base = [], 0
+    for clause in CLAUSE.split(text):
+        toks = TOKEN.findall(clause)[:max(0, max_tokens - base)]
+        for n in (1, 2, 3):
+            for i in range(len(toks) - n + 1):
+                words = toks[i:i + n]
+                if all(w in STOPWORDS for w in words):
+                    continue
+                out.append((base + i, base + i + n, " ".join(words)))
+        base += len(toks)
     return out
+
+
+# Grammar words left out of the "no sign for" list only (matching is unchanged): pronouns, case markers, conjunctions.
+NOT_LISTED = set("""
+unko usko inko isko unhe use ise kyunki kyonki kyuki bahut bhi tha thi the le ne se ka ki ke ko
+उनको उसको इनको इसको उन्हें उसे इसे क्योंकि बहुत भी था थी थे ले ने से का की के को
+त्यांना त्याला तिला आणि पण खूप पण की का च ने ला
+his her their its our your my me he she they we you it because and or but so very also the a an of to in on
+""".split())
+
+
+def uncovered(sentence: str, results: list[dict]) -> tuple[list[str], bool]:
+    """Content words that got no sign (filler words don't count), and whether the sentence was cut at KEY_MAX_TOKENS."""
+    toks = TOKEN.findall(normalize(sentence))
+    used = {i for r in results for i in range(r["start"], r["end"])}
+    used_words = {toks[i] for i in used if i < len(toks)}  # a repeated word already shown is not "missing"
+    missing = [w for i, w in enumerate(toks[:config.KEY_MAX_TOKENS]) if i not in used and w not in used_words
+               and w not in STOPWORDS
+               and w.lower() not in NOT_LISTED and len(w) > 1]
+    return list(dict.fromkeys(missing)), len(toks) > config.KEY_MAX_TOKENS
 
 
 def key_ideas(sentence: str, call_site: str = "keyideas") -> list[dict]:
@@ -74,7 +98,7 @@ def key_ideas(sentence: str, call_site: str = "keyideas") -> list[dict]:
         s = signs.loc[sid]
         rows = np.flatnonzero(ix["sign_idx"] == top_sign[j])
         a = rows[np.argmax(scores[j, rows])]
-        out.append({"span": sp[j][2], "sign_id": sid, "score": float(top_score[j]), "gloss_en": s.gloss_en,
+        out.append({"span": sp[j][2], "start": sp[j][0], "end": sp[j][1], "sign_id": sid, "score": float(top_score[j]), "gloss_en": s.gloss_en,
                     "gloss_hi": s.gloss_hi, "meaning_en": s.meaning_en, "drive_file_id": s.drive_file_id,
                     "local_clip": s.local_clip, "why_text": str(ix["text"][a]), "why_lang": str(ix["lang"][a])})
     return out

@@ -61,9 +61,10 @@ Each result shows:
 
 **Key signs (beta).** Type any other sentence, like `mujhe kal subah doctor ke paas jaana hai`, and get the signs
 for its key ideas in your order: TOMORROW · DOCTOR · GO.
-- The app tries every 1–3-word piece of the sentence in one batched Param 2 call.
+- The app tries every 1–3-word piece of the sentence, without crossing punctuation (so “अरेच्चा! उद्या” is never one piece). Up to 30 words, embedded in batches of 32 pieces: one Param 2 call for a short sentence, at most three for a long one.
 - It keeps the pieces that clearly match a sign. Longer pieces count slightly less, so "खिड़की बंद करो" gives WINDOW + CLOSE, not DOOR.
 - It's labelled **"key ideas only, not ISL grammar"**.
+- Long sentences: words with no sign in the dictionary are **listed, not dropped silently** ("No sign in this dictionary for: …"). Grammar words (*ko*, *ne*, *because*, …) are not listed. For example, the Marathi `अरेच्चा! उद्या परवापर्यंत पावसाची रिमझिम चालूच राहणार की काय, कोण जाणे!` gives TOMORROW · RAIN · WHAT · GO and lists *रिमझिम* (drizzle), *परवापर्यंत* (until the day after) and the rest. Idioms like *कोण जाणे* (who knows) are matched word by word, so they can come out wrong (जाणे → GO).
 
 **Explore by meaning (second tab).** All 324 signs, grouped by their Param 2 vectors alone (spherical k-means, k = 15, written
 in numpy). Our topic labels are not used. Each group is named after its most central signs, for example *Rain · Storm · Wind* or
@@ -123,7 +124,7 @@ but **they have not been verified** by native speakers.
   - After one failed call, unsaved queries fail fast for 2 minutes instead of making users wait.
 - **Grouping without labels.** The Explore tab clusters the sign vectors (the mean of each sign's anchor vectors) with
   k-means++ plus spherical k-means in numpy (`ishara/clusters.py`, fixed seed, best of 10 restarts).
-- **One box, fixed routing.** `ishara/router.py` decides what to show: a High-confidence everyday-phrase match wins; otherwise one or two content words (filler words like *hai*, *ko*, *the* don't count) show single signs; longer text shows a Medium phrase match, else key signs. Sign and phrase search embed the same text with the same instruction, so they share one cached vector: a search costs one Param 2 call, plus one batched call only when it falls through to key signs.
+- **One box, fixed routing.** `ishara/router.py` decides what to show: a High-confidence everyday-phrase match wins; otherwise one or two content words (filler words like *hai*, *ko*, *the* don't count) show single signs; longer text shows a Medium phrase match, else key signs. Sign and phrase search embed the same text with the same instruction, so they share one cached vector: a search costs one Param 2 call, plus one to three batched calls only when it falls through to key signs.
 - **Nothing is generated.** Every word on screen comes from a data file or a fixed UI string.
 
 ## Every model call
@@ -136,7 +137,7 @@ to `logs/model_calls.jsonl`: call site, kind, number of texts, dimensions, laten
 | 1 | `ishara/embed.py:embed` via `ishara/index.py:build` and `ishara/phrases.py:build` (`scripts/build_index.py`) | Build time, when anchors change | Sign anchor texts (2,828) and phrase anchor texts (483), batches of 32, no instruction | Vectors → `cache/vectors.npz`, `cache/phrase_vectors.npz` | ~104 batches for a full rebuild; only new texts afterwards |
 | 2 | `ishara/embed.py:embed` via `ishara/search.py:search` (called by `ishara/router.py:route` from `app.py`) | Each search, skipped on a cache hit | The user's normalised query, with the query instruction | 1 vector | ≤ 1 per query |
 | 2b | `ishara/embed.py:embed` via `ishara/phrases.py:search_phrases` (called by `ishara/router.py:route` from `app.py`) | Each search with more than one word, skipped on a cache hit | The same text as row 2, so the same cached vector | – | 0 extra |
-| 2c | `ishara/embed.py:embed` via `ishara/keyideas.py:key_ideas` (called by `ishara/router.py:route` from `app.py`) | Only when routing falls through to key signs (or *Show as: Key signs*), skipped on a cache hit | All 1–3-word spans of the sentence (≤ 27), with the query instruction, in **one** batched request | 1 vector per span | ≤ 1 per query |
+| 2c | `ishara/embed.py:embed` via `ishara/keyideas.py:key_ideas` (called by `ishara/router.py:route` from `app.py`) | Only when routing falls through to key signs (or *Show as: Key signs*), skipped on a cache hit | All 1–3-word spans inside each clause (≤ 30 words), with the query instruction, in batches of 32 | 1 vector per span | ≤ 3 per query (1 for a short sentence) |
 | 3 | `ishara/embed.py:embed` via `eval/run_eval.py:embed_queries` | Evaluation time | Test, no-match and phrase queries (297), batches of 4 | Vectors (cached) | ~75 batches per first run, 0 on re-runs |
 | 3b | `ishara/embed.py:embed` via `scripts/prewarm_cache.py` (through `search` and `search_phrases`) | Before the demo | The 155 saved showcase queries (words, phrases, key-sign sentences), run through the search box's routing too | Vectors (cached) | ≤ ~170 on the first run, 0 afterwards |
 | 4 | `ishara/embed.py:embed` via `scripts/probe_param2.py` | Once, before building (go/no-go probe) | 35 probe queries and 40 short documents (30 labels, 10 sentences) × 3 instructions × 2 sizes | Vectors (cached) | 15 (logged) |
@@ -164,7 +165,7 @@ It never prints secrets. We tested it on purpose-planted violations: all 7 were 
 The call log also counts one-off development checks; all of them went through `embed()`.
 
 <!-- audit:start -->
-Audit of commit `62cb411`: all checks passed. Output of `python scripts/audit_model_calls.py`:
+Audit of commit `352f5e6`: all checks passed. Output of `python scripts/audit_model_calls.py`:
 
 | Result | Check | Detail |
 |---|---|---|
@@ -177,9 +178,9 @@ Audit of commit `62cb411`: all checks passed. Output of `python scripts/audit_mo
 | INFO | embed() call sites (8) | eval/run_eval.py:embed_queries (call_site=eval); ishara/index.py:build (call_site=build_index); ishara/keyideas.py:key_ideas (call_site=(passed in)); ishara/phrases.py:build (call_site=build_phrase_index); ishara/phrases.py:search_phrases (call_site=(passed in)); ishara/search.py:search (call_site=(passed in)); scripts/probe_param2.py:main (call_site=probe_param2); scripts/probe_param2.py:run (call_site=probe_param2) |
 | PASS | FAKE_EMBED and OFFLINE off (env and .env) | both off |
 | PASS | .env is git-ignored and not tracked | ok |
-| PASS | No API key in git history or tracked files | 2 keys from .env searched (full value and prefix) across 41 commits and 74 tracked files |
+| PASS | No API key in git history or tracked files | 2 keys from .env searched (full value and prefix) across 43 commits and 76 tracked files |
 | PASS | Only eval/run_eval.py names the eval query files | checked string constants (docstrings excluded) |
-| INFO | Model call log: 515 API calls, 460 OK | prewarm 150, build_index 111, eval 82, search 59, calibration 42, phrase_smoke 30, probe_param2 15, t2_check 8, app 5, keyideas 3, timeout_test 2, phrases 2, app_keyideas 2, app_phrases 1, build_phrase_index 1, t23_health 1, prewarm_keyideas 1 |
+| INFO | Model call log: 527 API calls, 471 OK | prewarm 150, build_index 111, eval 82, search 59, calibration 42, phrase_smoke 30, probe_param2 15, t2_check 8, app 6, t_long_keyideas 4, keyideas 3, app_keyideas 3, timeout_test 2, phrases 2, diag 2, diag_keyideas 2, t_long 2, app_phrases 1, build_phrase_index 1, t23_health 1, prewarm_keyideas 1 |
 <!-- audit:end -->
 
 ## Data and credits

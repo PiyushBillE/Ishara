@@ -136,3 +136,5 @@ mode_keys,Key signs,मुख्य संकेत,ai_draft
 why_route_signs,Best match: single signs for your word.,सबसे सही: आपके शब्द के लिए अलग-अलग संकेत।,ai_draft
 why_route_phrase,Best match: one of 120 everyday phrases. Not what you meant? Pick another view above.,सबसे सही: 120 रोज़मर्रा के वाक्यों में से एक। आपका मतलब यह नहीं था? ऊपर कोई और तरीका चुनें।,ai_draft
 why_route_keys,"Best match: key signs. No everyday phrase matched closely, so the app picked the words it has signs for.","सबसे सही: मुख्य संकेत। कोई रोज़मर्रा का वाक्य ठीक से नहीं मिला, इसलिए ऐप ने वे शब्द चुने जिनके संकेत उसके पास हैं।",ai_draft
+key_missing,No sign in this dictionary for: {words}. Idioms and rarer words are left out.,इस शब्दकोश में इनका संकेत नहीं है: {words}। मुहावरे और कम आम शब्द छूट जाते हैं।,ai_draft
+key_truncated,Only the first {n} words were used. Shorter sentences work better.,सिर्फ़ पहले {n} शब्द इस्तेमाल हुए। छोटे वाक्य बेहतर काम करते हैं।,ai_draft

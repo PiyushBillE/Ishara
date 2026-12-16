@@ -13,6 +13,7 @@ from ishara import config
 from ishara.embed import EmbedError, NotCached, api_recently_down
 from ishara.clusters import groups
 from ishara.index import load_index, load_signs
+from ishara.keyideas import uncovered
 from ishara.phrases import load_phrase_index
 from ishara.router import route
 
@@ -207,6 +208,11 @@ def keys_view(r: dict, q: str) -> None:
         st.session_state.update(ki_q=q, ki_step=0)
     st.info(T("key_note"))
     st.markdown(" · ".join(f"“{k['span']}” → **{k['gloss_en'].upper()}**" for k in r["keys"]))
+    missing, cut = uncovered(q, r["keys"])
+    if missing:  # say what was left out instead of dropping it silently
+        st.caption(T("key_missing", words=", ".join(missing)))
+    if cut:
+        st.caption(T("key_truncated", n=config.KEY_MAX_TOKENS))
     with st.container(border=True):
         sign_player(r["keys"], "ki")
 
