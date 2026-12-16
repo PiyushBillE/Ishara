@@ -2,7 +2,8 @@
 
   python eval/run_eval.py --check   validate the human-written query files; prints counts and query_ids only,
                                     never query text
-  python eval/run_eval.py           full evaluation (T10, not built yet)
+  python eval/run_eval.py           full evaluation -> eval/results.md + eval/charts/ (reports the TEST split;
+                                    thresholds are suggested from the DEV split only)
 """
 import sys
 from pathlib import Path
@@ -127,7 +128,276 @@ def run_check() -> int:
     return 1 if errs else 0
 
 
+# ---------------------------------------------------------------- full evaluation (T10)
+VERIFIED = ["hi", "hi-Latn", "mr", "en"]
+LANG_LABEL = {"hi": "Hindi (Devanagari)", "hi-Latn": "Hinglish (Latin)", "mr": "Marathi (Devanagari)",
+              "en": "English", "ta": "Tamil (unverified)", "bn": "Bengali (unverified)"}
+
+
+def embed_queries(texts: list[str]):
+    """Query vectors via the one model gateway, in small chunks (query timeouts are short) with retries."""
+    import time
+    import numpy as np
+    from ishara.embed import EmbedError, embed
+    from ishara.normalize import normalize
+    out = []
+    for i in range(0, len(texts), 4):
+        chunk = [normalize(x) for x in texts[i:i + 4]]
+        for attempt in range(5):
+            try:
+                out.append(embed(chunk, "query", call_site="eval"))
+                break
+            except EmbedError:
+                if attempt == 4:
+                    raise
+                time.sleep(3 * (attempt + 1))
+    return np.vstack(out) if out else np.zeros((0, config.EMBED_DIM), dtype="float32")
+
+
+def sem_scores(qv, ix, mask=None):
+    """(n_queries, n_signs) best cosine per sign, using only anchors in mask (signs with none get -inf)."""
+    import numpy as np
+    mask = np.ones(len(ix["text"]), bool) if mask is None else mask
+    s = qv @ ix["vectors"][mask].T
+    out = np.full((len(qv), len(ix["signs"])), -np.inf, dtype=np.float32)
+    idx = ix["sign_idx"][mask]
+    for j in range(len(qv)):
+        np.maximum.at(out[j], idx, s[j])
+    return out
+
+
+def ranks(scores, expected: list[list[int]], zero_is_miss=False):
+    """Rank (1-based) of the best-placed expected sign per query; inf if missing. Stable sort breaks ties by sign order."""
+    import numpy as np
+    r = np.full(len(expected), np.inf)
+    for j, exp in enumerate(expected):
+        order = np.argsort(-scores[j], kind="stable")
+        pos = np.empty_like(order)
+        pos[order] = np.arange(len(order))
+        hits = [pos[e] + 1 for e in exp if not (zero_is_miss and scores[j, e] <= 0)]
+        if hits:
+            r[j] = min(hits)
+    return r
+
+
+def metrics(r) -> dict:
+    import numpy as np
+    if len(r) == 0:
+        return {"n": 0, "top1": float("nan"), "top3": float("nan"), "mrr": float("nan")}
+    return {"n": len(r), "top1": float(np.mean(r == 1)), "top3": float(np.mean(r <= 3)),
+            "mrr": float(np.mean(np.where(np.isinf(r), 0, 1 / r)))}
+
+
+def pct(x) -> str:
+    return "–" if x != x else f"{x:.0%}"
+
+
+def cell(s: str) -> str:
+    return str(s).replace("|", " or ")
+
+
+def mrr_s(m: dict) -> str:
+    return "–" if m["n"] == 0 else f"{m['mrr']:.2f}"
+
+
+def suggest_thresholds(top_dev, correct_dev, top_none_dev) -> dict:
+    """HIGH: lowest score at which top-1 precision among dev queries at/above it is >= 90%.
+    LOW: score that best separates correctly answered dev queries from dev none-queries (Youden's J)."""
+    import numpy as np
+    res = {"high": None, "low": None}
+    cands = np.unique(np.concatenate([top_dev, top_none_dev]))
+    for t in cands:
+        m = top_dev >= t
+        if m.sum() >= 5 and correct_dev[m].mean() >= 0.90:
+            res["high"] = float(t)
+            break
+    if len(top_none_dev) and correct_dev.any():
+        best = -1
+        for t in cands:
+            j = (top_dev[correct_dev] >= t).mean() + (top_none_dev < t).mean() - 1
+            if j > best:
+                best, res["low"] = j, float(t)
+    return res
+
+
+def model_latency() -> str:
+    import json
+    import numpy as np
+    if not config.MODEL_CALLS_LOG.exists():
+        return "no model call log"
+    ms = []
+    for line in config.MODEL_CALLS_LOG.read_text(encoding="utf-8").splitlines():
+        try:
+            d = json.loads(line)
+        except ValueError:
+            continue
+        if d.get("kind") == "query" and d.get("n_texts") == 1 and d.get("status") == "200" \
+                and d.get("call_site") in ("app", "search"):
+            ms.append(d["latency_ms"])
+    if not ms:
+        return "no single-query calls logged yet"
+    return f"median {np.median(ms):.0f} ms, p90 {np.percentile(ms, 90):.0f} ms per live query (n = {len(ms)} logged calls)"
+
+
+def chart(rows: list[tuple[str, float, float, float]], path: Path):
+    import matplotlib
+    matplotlib.use("Agg")
+    import matplotlib.pyplot as plt
+    import numpy as np
+    labels = [r[0] for r in rows]
+    x = np.arange(len(rows))
+    fig, ax = plt.subplots(figsize=(8, 3.6))
+    for k, (name, color) in enumerate([("Param 2", "#2a6fdb"), ("Fuzzy lexical", "#9aa5b1"), ("Exact label", "#d9dee4")]):
+        vals = [r[1 + k] * 100 for r in rows]
+        bars = ax.bar(x + (k - 1) * 0.27, vals, 0.27, label=name, color=color)
+        ax.bar_label(bars, fmt="%.0f", fontsize=8, padding=2)
+    ax.set_xticks(x, labels)
+    ax.set_ylim(0, 108)
+    ax.set_ylabel("Top-1 accuracy (%)")
+    ax.spines[["top", "right"]].set_visible(False)
+    ax.legend(frameon=False, fontsize=8, ncol=3, loc="lower left", bbox_to_anchor=(0, 1.0))
+    fig.tight_layout()
+    path.parent.mkdir(exist_ok=True)
+    fig.savefig(path, dpi=150)
+    plt.close(fig)
+
+
+def run_eval() -> int:
+    import subprocess
+    import time
+    import numpy as np
+    from baseline import exact_gloss_scores, fuzzy_scores
+    from ishara.index import load_anchors, load_index
+    sys.stdout.reconfigure(encoding="utf-8")
+    if run_check() != 0:
+        print("Fix the query files first (see above).")
+        return 1
+    t0 = time.time()
+    ix = load_index()
+    sid_pos = {s: i for i, s in enumerate(ix["signs"].tolist())}
+    qs = read_queries("signs").apply(lambda c: c.str.strip())
+    none = read_queries("none").apply(lambda c: c.str.strip())
+    expected = [[sid_pos[x.strip()] for x in s.split("|") if x.strip()] for s in qs.expected_sign_ids]
+
+    qv = embed_queries(qs["query"].tolist())
+    nv = embed_queries(none["query"].tolist())
+    sem = sem_scores(qv, ix)
+    systems = {
+        "Param 2 (all anchors)": ranks(sem, expected),
+        "Param 2, label anchors only": ranks(sem_scores(qv, ix, ix["kind"] == "gloss"), expected),
+        "Param 2, no example anchors": ranks(sem_scores(qv, ix, ix["kind"] != "example"), expected),
+        "Fuzzy lexical (same anchors)": ranks(fuzzy_scores(qs["query"].tolist(), ix), expected),
+        "Exact label lookup": ranks(exact_gloss_scores(qs["query"].tolist(), ix), expected, zero_is_miss=True),
+    }
+    top = sem.max(1)
+    top_none = sem_scores(nv, ix).max(1) if len(nv) else np.zeros(0)
+    correct = systems["Param 2 (all anchors)"] == 1
+    test, dev = (qs.split == "test").values, (qs.split == "dev").values
+    ntest, ndev = (none.split == "test").values, (none.split == "dev").values
+
+    L = []
+    commit = subprocess.run(["git", "rev-parse", "--short", "HEAD"], capture_output=True, text=True, cwd=ROOT).stdout.strip()
+    L.append("# Ishara Setu: evaluation results\n")
+    if config.FAKE_EMBED:
+        L.append("> **FAKE_EMBED=1: these numbers are NOT valid. Re-run with real embeddings.**\n")
+    L.append(f"Run {time.strftime('%Y-%m-%d %H:%M')} · commit `{commit}` · {len(ix['text'])} anchors for "
+             f"{len(ix['signs'])} signs · Param 2 Embedding, {ix['dims']} dims · query instruction: "
+             f"*{config.QUERY_INSTRUCTION}*\n")
+    L.append(f"Test queries were written by people, not by the AI that drafted the anchors. Reported numbers use the "
+             f"**test split** ({int(test.sum())} sign queries, {int(ntest.sum())} no-match queries). Thresholds are chosen "
+             f"on the dev split ({int(dev.sum())} + {int(ndev.sum())}) only.\n")
+
+    def lang_rows(mask):
+        rows = []
+        for lg in VERIFIED + ["ALL"]:
+            m = mask & (qs.lang.isin(VERIFIED).values if lg == "ALL" else (qs.lang == lg).values)
+            rows.append((lg, m, {k: metrics(v[m]) for k, v in systems.items()}))
+        return rows
+
+    P, F, E = "Param 2 (all anchors)", "Fuzzy lexical (same anchors)", "Exact label lookup"
+    L.append("## Sign search, test split\n")
+    L.append("| Language / script | n | Param 2 top-1 | top-3 | MRR | Fuzzy lexical top-1 | top-3 | Exact label top-1 |")
+    L.append("|---|---|---|---|---|---|---|---|")
+    chart_rows = []
+    for lg, m, r in lang_rows(test):
+        name = "**All verified**" if lg == "ALL" else LANG_LABEL[lg]
+        L.append(f"| {name} | {r[P]['n']} | {pct(r[P]['top1'])} | {pct(r[P]['top3'])} | "
+                 f"{mrr_s(r[P])} | {pct(r[F]['top1'])} | "
+                 f"{pct(r[F]['top3'])} | {pct(r[E]['top1'])} |")
+        if r[P]["n"]:
+            chart_rows.append(("All" if lg == "ALL" else lg, r[P]["top1"], r[F]["top1"], r[E]["top1"]))
+    unv = [lg for lg in ("ta", "bn") if (test & (qs.lang == lg).values).any()]
+    if unv:
+        L.append("\nUnverified languages (single words, not checked by a native speaker): " + " · ".join(
+            f"{LANG_LABEL[lg]} n={int((test & (qs.lang == lg).values).sum())}, top-1 "
+            f"{pct(metrics(systems[P][test & (qs.lang == lg).values])['top1'])}" for lg in unv))
+    dm = metrics(systems[P][dev & qs.lang.isin(VERIFIED).values])
+    L.append(f"\nDev split, for reference (used for tuning): n={dm['n']}, top-1 {pct(dm['top1'])}, top-3 {pct(dm['top3'])}.\n")
+    chart(chart_rows, config.EVAL_DIR / "charts" / "top1_by_language.png")
+    L.append("![Top-1 by language](charts/top1_by_language.png)\n")
+
+    L.append("## Ablation (test split, verified languages)\n")
+    L.append("| System | top-1 | top-3 | MRR |")
+    L.append("|---|---|---|---|")
+    mv = test & qs.lang.isin(VERIFIED).values
+    for k, v in systems.items():
+        mm = metrics(v[mv])
+        L.append(f"| {k} | {pct(mm['top1'])} | {pct(mm['top3'])} | {mrr_s(mm)} |")
+
+    L.append("\n## Confidence gate and abstain (test split)\n")
+    hi_t, lo_t = config.HIGH_THRESHOLD, config.LOW_THRESHOLD
+    L.append(f"Thresholds in use: High ≥ {hi_t:.3f}, abstain below {lo_t:.3f}.\n")
+    tt, tc = top[mv], correct[mv]
+    if len(tt):
+        ans = tt >= lo_t
+        hi = tt >= hi_t
+        L.append(f"- Sign queries answered (not abstained): {ans.mean():.0%}; top-1 precision among answered: "
+                 f"{pct(tc[ans].mean() if ans.any() else float('nan'))}; among High: {pct(tc[hi].mean() if hi.any() else float('nan'))} "
+                 f"({hi.mean():.0%} of queries are High).")
+    tn = top_none[ntest]
+    if len(tn):
+        L.append(f"- No-match queries (n={len(tn)}): the app wrongly showed a confident answer for "
+                 f"{(tn >= lo_t).mean():.0%} (High for {(tn >= hi_t).mean():.0%}); it abstained for {(tn < lo_t).mean():.0%}.")
+    sug = suggest_thresholds(top[dev & qs.lang.isin(VERIFIED).values], correct[dev & qs.lang.isin(VERIFIED).values], top_none[ndev])
+    fmt = lambda v: "n/a (not enough dev data)" if v is None else f"{v:.3f}"
+    L.append(f"- Suggested from the dev split: High ≥ {fmt(sug['high'])}, abstain below {fmt(sug['low'])}. "
+             f"(Copy into `ishara/config.py` and re-run if they differ.)")
+
+    L.append("\n## Other\n")
+    L.append(f"- Latency: {model_latency()}.")
+    leak = leakage_report(pd.concat([qs[["query_id", "query"]], none[["query_id", "query"]]]),
+                          load_anchors().query("kind != 'gloss'").text.tolist())
+    L.append(f"- Leakage check: {len(leak['exact'])} exact and {len(leak['near'])} near-copies of anchor sentences "
+             f"out of {leak['n']} queries.")
+    L.append("- Phrase mode: not evaluated yet." if not (config.EVAL_DIR / FILES["phrases"]).exists()
+             else "- Phrase mode: queries present; phrase evaluation is added with T14.")
+
+    L.append("\n## Error analysis (test split, Param 2 top-1 misses)\n")
+    miss = np.flatnonzero(mv & ~correct)
+    if len(miss):
+        sem_order = np.argsort(-sem, axis=1)
+        L.append("| query_id | lang | query | expected | got | score | rank of expected |")
+        L.append("|---|---|---|---|---|---|---|")
+        for j in miss[:25]:
+            got = ix["signs"][sem_order[j, 0]]
+            rk = systems[P][j]
+            L.append(f"| {qs.query_id.iat[j]} | {qs.lang.iat[j]} | {cell(qs['query'].iat[j])} | {cell(qs.expected_sign_ids.iat[j])} | "
+                     f"{got} | {top[j]:.3f} | {'–' if np.isinf(rk) else int(rk)} |")
+        if len(miss) > 25:
+            L.append(f"\n…and {len(miss) - 25} more.")
+        L.append("\n*Do not add anchors to fix these test misses: that would leak the test set. Fix only from dev-split misses.*")
+    else:
+        L.append("None.")
+
+    out = config.EVAL_DIR / "results.md"
+    out.write_text("\n".join(L) + "\n", encoding="utf-8")
+    allv = metrics(systems[P][mv])
+    print(f"\nTest (verified langs, n={allv['n']}): Param 2 top-1 {pct(allv['top1'])} top-3 {pct(allv['top3'])} | "
+          f"fuzzy top-1 {pct(metrics(systems[F][mv])['top1'])} | exact {pct(metrics(systems[E][mv])['top1'])}")
+    print(f"Suggested thresholds (dev): High {fmt(sug['high'])}, Low {fmt(sug['low'])}")
+    print(f"Wrote {out.relative_to(ROOT) if out.is_relative_to(ROOT) else out} in {time.time() - t0:.0f}s")
+    return 0
+
+
 if __name__ == "__main__":
-    if "--check" in sys.argv:
-        sys.exit(run_check())
-    raise SystemExit("Full evaluation is T10 and not built yet. Use --check to validate the query files.")
+    sys.exit(run_check() if "--check" in sys.argv else run_eval())
