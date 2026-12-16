@@ -50,6 +50,7 @@ PHRASE_TOP_K = 3
 # Sentence -> key signs beta (T17). PROVISIONAL, from Claude's own calibration sentences.
 KEY_THRESHOLD = 0.80          # a span must match a sign at least this well to be shown
 KEY_LEN_PENALTY = 0.015       # ranking penalty per extra word in a span
+EXPLORE_K = 15                # Explore by meaning: number of k-means groups (T18)
 KEY_MAX_TOKENS = 10           # at most 10 words -> at most 27 spans -> one batched embed call
 
 # Modes (FAKE_EMBED is local development only, never deployed)

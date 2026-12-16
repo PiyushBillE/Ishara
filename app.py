@@ -11,6 +11,7 @@ import streamlit as st
 
 from ishara import config
 from ishara.embed import EmbedError, NotCached, api_recently_down
+from ishara.clusters import groups
 from ishara.index import load_index, load_signs
 from ishara.keyideas import key_ideas
 from ishara.phrases import load_phrase_index, search_phrases
@@ -42,6 +43,7 @@ CONFIDENCE = {"high": ("High confidence", "green"), "medium": ("Medium confidenc
 @st.cache_resource(show_spinner=False)
 def warm() -> int:
     load_index()
+    groups()
     load_phrase_index()
     return len(load_signs())
 
@@ -275,6 +277,32 @@ def keyideas_tab() -> None:
         sign_player(results, "ki")
 
 
+def explore_tab() -> None:
+    g = groups()
+    signs = load_signs().set_index("sign_id")
+    st.write(f"Param 2 grouped all {sum(len(x['sign_ids']) for x in g['groups'])} signs into {g['k']} groups by "
+             "meaning alone (their vectors), without using our topic labels. Each group is named after its most "
+             "central signs. Tap a sign to see it.")
+    st.caption(f"{g['purity']:.0%} of signs land in a group whose most common hand-made topic is their own "
+               f"(random grouping: {g['purity_random']:.0%}). Groups are computed with k-means on saved vectors: "
+               "no extra model call.")
+    sel = st.session_state.get("ex_sel")
+    for gi, grp in enumerate(g["groups"]):
+        names = " · ".join(signs.loc[s].gloss_en.capitalize() for s in grp["sign_ids"][:3])
+        with st.expander(f"{names} … ({len(grp['sign_ids'])} signs)", expanded=sel in grp["sign_ids"]):
+            cols = st.columns(4)
+            for i, sid in enumerate(grp["sign_ids"]):
+                s = signs.loc[sid]
+                cols[i % 4].button(f"{s.gloss_en.capitalize()} · {s.gloss_hi}", key=f"ex_{sid}", width="stretch",
+                                   type="primary" if sid == sel else "secondary",
+                                   on_click=st.session_state.update, kwargs={"ex_sel": sid})
+            if sel in grp["sign_ids"]:
+                s = signs.loc[sel]
+                st.markdown(f"**{s.gloss_en.capitalize()} · {s.gloss_hi}**")
+                st.caption(s.meaning_en)
+                video({"local_clip": s.local_clip, "drive_file_id": s.drive_file_id})
+
+
 def about_tab(n_signs: int) -> None:
     st.markdown(
         f"""
@@ -297,6 +325,9 @@ The sign order is **not certified**: ISL has its own grammar and no ISL expert h
 **Key signs (beta).** For any other sentence, the app tries every one-, two- and three-word piece of it, keeps the
 pieces that clearly match a sign, and shows those signs in the order you typed. Key ideas only, not ISL grammar.
 
+**Explore by meaning.** All signs grouped by their Param 2 vectors with k-means (no topic labels used), so you can
+browse signs that are close in meaning.
+
 **Limits.** This is a word-level aid, not a translator: ISL has its own grammar. Regional sign variants
 exist. Hindi labels and meanings were drafted with an AI coding assistant.
 Designed for Hindi, Hinglish, Marathi and English. Other Indian languages may work but are not verified.
@@ -311,13 +342,16 @@ def main() -> None:
         st.warning("FAKE_EMBED is on: results are random (development mode only).")
     with st.spinner("Loading signs…"):
         n_signs = warm()
-    tab_find, tab_phrases, tab_keys, tab_about = st.tabs(["Find a sign", "Everyday phrases", "Key signs (beta)", "About"])
+    tab_find, tab_phrases, tab_keys, tab_explore, tab_about = st.tabs(
+        ["Find a sign", "Everyday phrases", "Key signs (beta)", "Explore by meaning", "About"])
     with tab_find:
         find_tab()
     with tab_phrases:
         phrases_tab()
     with tab_keys:
         keyideas_tab()
+    with tab_explore:
+        explore_tab()
     with tab_about:
         about_tab(n_signs)
     st.divider()

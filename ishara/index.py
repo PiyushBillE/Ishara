@@ -64,12 +64,18 @@ def load_index() -> dict:
 
 
 @lru_cache(maxsize=1)
-def sign_similarity() -> np.ndarray:
-    """Sign x sign cosine of anchor centroids (order = load_index()["signs"]); diagonal set to -1."""
+def sign_centroids() -> np.ndarray:
+    """One L2-normalised vector per sign: the mean of its anchor vectors (order = load_index()["signs"])."""
     ix = load_index()
     c = np.zeros((len(ix["signs"]), ix["vectors"].shape[1]), dtype=np.float32)
     np.add.at(c, ix["sign_idx"], ix["vectors"])
-    c /= np.linalg.norm(c, axis=1, keepdims=True)
+    return c / np.linalg.norm(c, axis=1, keepdims=True)
+
+
+@lru_cache(maxsize=1)
+def sign_similarity() -> np.ndarray:
+    """Sign x sign cosine of anchor centroids (order = load_index()["signs"]); diagonal set to -1."""
+    c = sign_centroids()
     s = c @ c.T
     np.fill_diagonal(s, -1.0)
     return s

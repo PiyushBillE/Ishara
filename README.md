@@ -51,6 +51,12 @@ for its key ideas in your order: TOMORROW · DOCTOR · GO.
 - It keeps the pieces that clearly match a sign. Longer pieces count slightly less, so "खिड़की बंद करो" gives WINDOW + CLOSE, not DOOR.
 - It's labelled **"key ideas only, not ISL grammar"**.
 
+**Explore by meaning tab.** All 324 signs, grouped by their Param 2 vectors alone (spherical k-means, k = 15, written
+in numpy). Our topic labels are not used. Each group is named after its most central signs, for example *Rain · Storm · Wind* or
+*Aunt · Sister · Son*.
+- 63% of signs land in a group whose most common hand-made topic is their own, against 18% for a random grouping.
+- It uses the saved vectors only: **no extra model call**.
+
 Tamil, Bengali and other Indian languages may also work through Param 2's cross-lingual matching,
 but **they have not been verified** by native speakers.
 
@@ -94,6 +100,8 @@ but **they have not been verified** by native speakers.
   - If the Param 2 service stops answering, the app says so. It then offers those saved queries in a searchable picker, and their
     results are computed exactly as in live mode, from the saved vectors.
   - After one failed call, unsaved queries fail fast for 2 minutes instead of making users wait.
+- **Grouping without labels.** The Explore tab clusters the sign vectors (the mean of each sign's anchor vectors) with
+  k-means++ plus spherical k-means in numpy (`ishara/clusters.py`, fixed seed, best of 10 restarts).
 - **Nothing is generated.** Every word on screen comes from a data file or a fixed UI string.
 
 ## Every model call
