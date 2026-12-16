@@ -333,3 +333,74 @@ death,death|dead|die,emergency,मृत्यु,end of life
 fight,,emergency,लड़ाई,people hitting or arguing
 problem,,emergency,समस्या,something wrong that needs solving
 address,,emergency,पता,where a person lives
+watermelon,,food,तरबूज़,"large green fruit, red and juicy inside"
+orange,,food,संतरा,round orange citrus fruit
+grapes,,food,अंगूर,small round fruits that grow in bunches
+papaya,,food,पपीता,soft orange fruit with black seeds
+pineapple,,food,अनानास,sweet tropical fruit with a spiky skin
+guava,,food,अमरूद,green fruit with many small seeds
+lemon,,food,नींबू,small sour yellow fruit
+coconut,,food,नारियल,large hard fruit with water inside
+tomato,,food,टमाटर,red vegetable used in cooking
+carrot,,food,गाजर,long orange root vegetable
+cabbage,,food,पत्ता गोभी,round green leafy vegetable
+cauliflower,,food,फूलगोभी,white vegetable with a flower-like head
+spinach,,food,पालक,green leafy vegetable
+peas,,food,मटर,small round green seeds eaten as vegetable
+garlic,,food,लहसुन,strong-smelling bulb used in cooking
+ginger,,food,अदरक,spicy root used in tea and cooking
+chilli,,food,मिर्च,hot spicy pepper
+biscuit,,food,बिस्कुट,small dry sweet baked snack
+chocolate,,food,चॉकलेट,sweet brown food made from cocoa
+ice cream,,food,आइसक्रीम,frozen sweet dessert
+sweets,,food,मिठाई,Indian sweet dishes
+honey,,food,शहद,sweet golden liquid made by bees
+butter,,food,मक्खन,soft yellow fat made from milk
+curd,,food,दही,thick sour food made from milk
+soup,,food,सूप,hot liquid food
+pickle,,food,अचार,spicy preserved fruit or vegetable
+samosa,,food,समोसा,fried snack stuffed with potato
+paratha,,food,पराठा,fried flatbread
+dosa,,food,डोसा,thin rice pancake from south India
+flour,,food,आटा,ground wheat used to make roti
+cat,,animals,बिल्ली,small furry pet that says meow
+dog,,animals,कुत्ता,pet animal that barks
+cow,,animals,गाय,farm animal that gives milk
+buffalo,,animals,भैंस,large black animal that gives milk
+goat,,animals,बकरी,small farm animal with horns
+sheep,,animals,भेड़,woolly farm animal
+horse,,animals,घोड़ा,large animal people ride
+donkey,,animals,गधा,animal that carries loads
+camel,,animals,ऊँट,desert animal with a hump
+elephant,,animals,हाथी,very large animal with a trunk
+lion,,animals,शेर,"large wild cat, king of the jungle"
+monkey,,animals,बंदर,animal that climbs trees
+bear,,animals,भालू,large heavy furry wild animal
+deer,,animals,हिरण,fast wild animal with antlers
+snake,,animals,साँप,long animal with no legs
+frog,,animals,मेंढक,small green animal that jumps
+crocodile,,animals,मगरमच्छ,large reptile living in rivers
+tortoise,,animals,कछुआ,slow animal with a hard shell
+parrot,,animals,तोता,green bird that can copy words
+peacock,,animals,मोर,India's national bird with colourful feathers
+hen,,animals,मुर्गी,farm bird that lays eggs
+duck,,animals,बतख,water bird that quacks
+owl,,animals,उल्लू,bird that is awake at night
+eagle,,animals,चील,large bird of prey
+butterfly,,animals,तितली,insect with colourful wings
+ant,,animals,चींटी,tiny insect that lives in groups
+mosquito,,animals,मच्छर,small insect that bites and spreads malaria
+spider,,animals,मकड़ी,small eight-legged creature that spins webs
+cockroach,,animals,कॉकरोच,brown insect found in kitchens
+insect,,animals,कीड़ा,small creature with six legs
+colour,,colours,रंग,"red, blue, green and so on"
+red,,colours,लाल,colour of blood
+blue,,colours,नीला,colour of the clear sky
+green,,colours,हरा,colour of leaves
+yellow,,colours,पीला,colour of a ripe banana
+black,,colours,काला,darkest colour
+white,,colours,सफ़ेद,colour of milk
+pink,,colours,गुलाबी,light red colour
+purple,,colours,बैंगनी,colour between red and blue
+brown,,colours,भूरा,colour of soil or wood
+grey,,colours,स्लेटी,colour between black and white

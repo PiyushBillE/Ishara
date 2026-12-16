@@ -1,0 +1,72 @@
+# word|category|gloss_hi|meaning_en|mr gloss|hinglish gloss|hi example|hinglish example|mr example|en example   (ai_draft, Claude)
+watermelon|food|तरबूज़|large green fruit, red and juicy inside|कलिंगड|tarbooz|गर्मी में तरबूज़ खाना अच्छा लगता है|ek tarbooz kitne ka hai|मला कलिंगड आवडते|a slice of watermelon
+orange|food|संतरा|round orange citrus fruit|संत्रे|santra|मुझे एक संतरा चाहिए|santre ka juice do|नागपूरची संत्री गोड असतात|peel an orange
+grapes|food|अंगूर|small round fruits that grow in bunches|द्राक्षे|angoor|ये अंगूर बहुत मीठे हैं|aadha kilo angoor dena|द्राक्षे धुऊन खा|a bunch of grapes
+papaya|food|पपीता|soft orange fruit with black seeds|पपई|papita|सुबह पपीता खाओ|papita pakka hai kya|पपई पोटासाठी चांगली असते|ripe papaya for breakfast
+pineapple|food|अनानास|sweet tropical fruit with a spiky skin|अननस|ananas|अनानास काटकर दो|ananas thoda khatta hai|अननसाचा रस|a slice of pineapple
+guava|food|अमरूद|green fruit with many small seeds|पेरू|amrood|पेड़ से अमरूद तोड़ो|amrood pe namak lagao|पेरू कच्चा आहे|guava with salt and chilli
+lemon|food|नींबू|small sour yellow fruit|लिंबू|nimbu|दाल में नींबू निचोड़ो|nimbu paani bana do|लिंबू सरबत हवे|squeeze some lemon
+coconut|food|नारियल|large hard fruit with water inside|नारळ|nariyal|नारियल पानी पियो|ek nariyal todo|नारळाचे पाणी प्या|drink coconut water
+tomato|food|टमाटर|red vegetable used in cooking|टोमॅटो|tamatar|टमाटर महंगे हो गए|do tamatar kaat do|टोमॅटोची चटणी|tomato soup
+carrot|food|गाजर|long orange root vegetable|गाजर|gajar|गाजर का हलवा|gajar kaccha khao|गाजर किसून घे|carrots are good for eyes
+cabbage|food|पत्ता गोभी|round green leafy vegetable|कोबी|patta gobhi|पत्ता गोभी की सब्ज़ी|band gobhi le aao|कोबीची भाजी|chop the cabbage
+cauliflower|food|फूलगोभी|white vegetable with a flower-like head|फुलकोबी|phool gobhi|आलू गोभी बनाओ|gobhi ke parathe|फुलकोबीची भाजी केली|cauliflower curry
+spinach|food|पालक|green leafy vegetable|पालक|palak|पालक पनीर बनाओ|palak ki sabzi|पालकाची भाजी|spinach is full of iron
+peas|food|मटर|small round green seeds eaten as vegetable|वाटाणे|matar|मटर छील दो|matar paneer chahiye|वाटाण्याची उसळ|green peas in the curry
+garlic|food|लहसुन|strong-smelling bulb used in cooking|लसूण|lehsun|लहसुन छील दो|lahsun ki chutney|लसूण घाल|add garlic to the dal
+ginger|food|अदरक|spicy root used in tea and cooking|आले|adrak|अदरक वाली चाय|adrak kootkar daalo|आल्याचा चहा|ginger tea for a cold
+chilli|food|मिर्च|hot spicy pepper|मिरची|mirch|खाने में मिर्च कम डालो|hari mirch zyada hai|मिरची तिखट आहे|this is too spicy, less chilli
+biscuit|food|बिस्कुट|small dry sweet baked snack|बिस्किट|biscuit|चाय के साथ बिस्कुट|ek packet biscuit lao|बिस्किटे चहात बुडव|tea and biscuits
+chocolate|food|चॉकलेट|sweet brown food made from cocoa|चॉकलेट|chocolate|बच्चों को चॉकलेट पसंद है|ek chocolate de do|मला चॉकलेट हवे|a bar of chocolate
+ice cream|food|आइसक्रीम|frozen sweet dessert|आईस्क्रीम|ice cream|गर्मी में आइसक्रीम खाएँगे|ice cream khane chalo|आईस्क्रीम थंड आहे|let's get ice cream
+sweets|food|मिठाई|Indian sweet dishes|मिठाई|mithaiyan|त्योहार पर मिठाई बाँटो|mithai ka dabba lao|पेढे आणि मिठाई|a box of sweets for Diwali
+honey|food|शहद|sweet golden liquid made by bees|मध|shahad|गरम पानी में शहद|shahad aur nimbu|मध गोड असते|a spoon of honey
+butter|food|मक्खन|soft yellow fat made from milk|लोणी|makkhan|रोटी पर मक्खन लगाओ|makkhan wala paratha|लोणी आणि भाकरी|bread with butter
+curd|food|दही|thick sour food made from milk|दही|dahi|खाने के साथ दही|dahi jamana hai|दही भात|a bowl of curd
+soup|food|सूप|hot liquid food|सूप|soup|बीमार को गरम सूप दो|tamatar ka soup|गरम सूप प्या|hot soup when you are sick
+pickle|food|अचार|spicy preserved fruit or vegetable|लोणचे|achaar|आम का अचार|thoda achaar do|कैरीचे लोणचे|mango pickle with rice
+samosa|food|समोसा|fried snack stuffed with potato|समोसा|samosa|दो समोसे और चाय|garam samose khao|समोसा आणि चहा|a hot samosa
+paratha|food|पराठा|fried flatbread|पराठा|paratha|आलू का पराठा|nashte mein paratha|पराठा आणि दही|stuffed paratha for breakfast
+dosa|food|डोसा|thin rice pancake from south India|डोसा|dosa|मसाला डोसा मँगाओ|dosa aur sambar|डोसा आणि चटणी|masala dosa with sambar
+flour|food|आटा|ground wheat used to make roti|पीठ|aata|आटा गूँथ दो|aata khatam ho gaya|गव्हाचे पीठ|knead the flour
+cat|animals|बिल्ली|small furry pet that says meow|मांजर|billi|बिल्ली दूध पी गई|billi kahan gayi|मांजर झोपली आहे|the cat is sleeping
+dog|animals|कुत्ता|pet animal that barks|कुत्रा|kutta|कुत्ता भौंक रहा है|kutte se dar lagta hai|कुत्रा भुंकतो|the dog is barking
+cow|animals|गाय|farm animal that gives milk|गाय|gaay|गाय घास खाती है|gaay ka doodh|गाय दूध देते|a cow on the road
+buffalo|animals|भैंस|large black animal that gives milk|म्हैस|bhains|भैंस तालाब में है|bhains ka doodh gaadha hai|म्हशीचे दूध|a buffalo in the field
+goat|animals|बकरी|small farm animal with horns|शेळी|bakri|बकरी पत्ते खा रही है|bakri ka bachcha|शेळी चरते आहे|a goat eating leaves
+sheep|animals|भेड़|woolly farm animal|मेंढी|bhed|भेड़ों का झुंड|bhed se oon milti hai|मेंढ्यांचा कळप|a flock of sheep
+horse|animals|घोड़ा|large animal people ride|घोडा|ghoda|घोड़ा तेज़ दौड़ता है|ghode pe baithna hai|घोडा धावतो|riding a horse
+donkey|animals|गधा|animal that carries loads|गाढव|gadha|गधा बोझ ढोता है|gadhe pe saaman|गाढवावर ओझे|a donkey carrying bags
+camel|animals|ऊँट|desert animal with a hump|उंट|oont|रेगिस्तान में ऊँट|oont ki sawari|उंट वाळवंटात राहतो|a camel in the desert
+elephant|animals|हाथी|very large animal with a trunk|हत्ती|haathi|हाथी की सूँड लंबी है|haathi bahut bada hai|हत्ती पाणी पितो|a big elephant
+lion|animals|शेर|large wild cat, king of the jungle|सिंह|sher|शेर दहाड़ता है|jungle ka raja sher|सिंह गर्जना करतो|the lion roars
+monkey|animals|बंदर|animal that climbs trees|माकड|bandar|बंदर केला ले गया|bandar se bach ke|माकड झाडावर आहे|a monkey stole my food
+bear|animals|भालू|large heavy furry wild animal|अस्वल|bhaalu|जंगल में भालू|bhaalu ka naach|अस्वल मध खातो|a bear in the forest
+deer|animals|हिरण|fast wild animal with antlers|हरीण|hiran|हिरण तेज़ भागता है|hiran ka bachcha|हरीण पळाले|a deer in the park
+snake|animals|साँप|long animal with no legs|साप|saanp|घर में साँप घुस गया|saanp kaat lega|साप आला|there is a snake, be careful
+frog|animals|मेंढक|small green animal that jumps|बेडूक|mendhak|बारिश में मेंढक|mendhak kood gaya|बेडूक ओरडतो|a frog jumped into the pond
+crocodile|animals|मगरमच्छ|large reptile living in rivers|मगर|magarmachh|नदी में मगरमच्छ है|magar se door raho|नदीत मगर आहे|a crocodile in the river
+tortoise|animals|कछुआ|slow animal with a hard shell|कासव|kachhua|कछुआ धीरे चलता है|kachhua aur khargosh|कासव हळू चालते|a slow tortoise
+parrot|animals|तोता|green bird that can copy words|पोपट|tota|तोता बोलता है|hara tota|पोपट हिरवा असतो|a talking parrot
+peacock|animals|मोर|India's national bird with colourful feathers|मोर|mor|मोर नाच रहा है|mor ke pankh|मोर नाचतो|a dancing peacock
+hen|animals|मुर्गी|farm bird that lays eggs|कोंबडी|murgi|मुर्गी अंडा देती है|murgi ke chooze|कोंबडी अंडी देते|a hen and her chicks
+duck|animals|बतख|water bird that quacks|बदक|batakh|तालाब में बतख|batakh tair rahi hai|बदक पोहते|ducks in the pond
+owl|animals|उल्लू|bird that is awake at night|घुबड|ullu|रात में उल्लू|ullu ki aankhen badi|घुबड रात्री जागे असते|an owl at night
+eagle|animals|चील|large bird of prey|गरुड|cheel|आसमान में चील|cheel upar udd rahi hai|गरुड उंच उडतो|an eagle flying high
+butterfly|animals|तितली|insect with colourful wings|फुलपाखरू|titli|फूल पर तितली|rang birangi titli|फुलपाखरू उडते|a butterfly on a flower
+ant|animals|चींटी|tiny insect that lives in groups|मुंगी|cheenti|चीनी पर चींटियाँ|cheentiyan aa gayi|मुंग्या लागल्या|ants on the sugar
+mosquito|animals|मच्छर|small insect that bites and spreads malaria|डास|machchhar|बहुत मच्छर हैं|machchhar kaat raha hai|डास चावतात|too many mosquitoes tonight
+spider|animals|मकड़ी|small eight-legged creature that spins webs|कोळी|makdi|दीवार पर मकड़ी|makdi ka jaala|कोळ्याचे जाळे|a spider on the wall
+cockroach|animals|कॉकरोच|brown insect found in kitchens|झुरळ|cockroach|रसोई में कॉकरोच|cockroach maar do|झुरळ फिरत आहे|a cockroach in the kitchen
+insect|animals|कीड़ा|small creature with six legs|किडा|keeda|फसल में कीड़े|keeda kaat gaya|किडे लागले|an insect bite
+colour|colours|रंग|red, blue, green and so on|रंग|rang|तुम्हारा पसंदीदा रंग कौन सा है|kaunsa rang chahiye|कोणता रंग आवडतो|what colour do you like
+red|colours|लाल|colour of blood|लाल|laal|लाल साड़ी|laal rang ki gaadi|लाल गुलाब|a red dress
+blue|colours|नीला|colour of the clear sky|निळा|neela|मेरी कमीज़ नीली है|neeli shirt pehno|निळी पँट|a blue shirt
+green|colours|हरा|colour of leaves|हिरवा|hara|हरे पत्ते|hari chudiyan|हिरवे झाड|green leaves
+yellow|colours|पीला|colour of a ripe banana|पिवळा|peela|पीला फूल|peeli saree|पिवळा रंग|a yellow flower
+black|colours|काला|darkest colour|काळा|kaala|काले बाल|kaala chashma|काळा कोट|black hair
+white|colours|सफ़ेद|colour of milk|पांढरा|safed|सफ़ेद कुर्ता|safed kapde|पांढरा शर्ट|white as milk
+pink|colours|गुलाबी|light red colour|गुलाबी|gulabi|गुलाबी दुपट्टा|gulabi rang|गुलाबी फूल|a pink flower
+purple|colours|बैंगनी|colour between red and blue|जांभळा|baingani|बैंगनी रंग का फूल|baingani kapda|जांभळा रंग|purple colour
+brown|colours|भूरा|colour of soil or wood|तपकिरी|bhoora|भूरे जूते|bhoore baal|तपकिरी रंग|brown shoes
+grey|colours|स्लेटी|colour between black and white|राखाडी|grey|स्लेटी आसमान|grey rang ki car|राखाडी ढग|grey clouds
