@@ -20,8 +20,11 @@ EVAL_DIR = ROOT / "eval"
 EMBED_URL = os.getenv("PARAM2_URL", "https://api-3cf4b59f.bharatgen.com/v1/embeddings")
 EMBED_MODEL = "param2-embedding"
 API_SENDS_DIMENSIONS = True  # if the server ignores it, embed.py cuts locally and re-normalises
-EMBED_RETRIES = 4
+EMBED_RETRIES = 4            # documents (build_index): patient
 EMBED_TIMEOUT_S = 30
+QUERY_RETRIES = 2            # live queries: fail fast (worst case ~25 s), the UI shows "try again"
+QUERY_TIMEOUT_S = 10
+CONNECT_TIMEOUT_S = 5
 EMBED_DIM = 1024
 QUERY_INSTRUCTION = ("Given a word or short phrase in any Indian language or English, "
                      "find the dictionary entry with the same meaning.")  # T2 probe winner (top-3 100%)

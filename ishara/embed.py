@@ -76,12 +76,17 @@ def _call_api(texts: list[str], kind: str, instruction: str | None, dims: int, c
     if instruction:
         body["instruction"] = instruction
     headers = {"Authorization": f"Bearer {_api_key()}", "Content-Type": "application/json"}
+    if kind == "query":
+        retries, read_timeout = config.QUERY_RETRIES, config.QUERY_TIMEOUT_S
+    else:
+        retries, read_timeout = config.EMBED_RETRIES, config.EMBED_TIMEOUT_S
     delay = 1.0
     last_err = ""
-    for attempt in range(config.EMBED_RETRIES):
+    for attempt in range(retries):
         t0 = time.perf_counter()
         try:
-            r = requests.post(config.EMBED_URL, headers=headers, json=body, timeout=config.EMBED_TIMEOUT_S)
+            r = requests.post(config.EMBED_URL, headers=headers, json=body,
+                              timeout=(config.CONNECT_TIMEOUT_S, read_timeout))
             ms = (time.perf_counter() - t0) * 1000
             _log(call_site, kind, len(texts), dims, ms, str(r.status_code))
             if r.status_code == 200:
@@ -96,8 +101,9 @@ def _call_api(texts: list[str], kind: str, instruction: str | None, dims: int, c
         except requests.RequestException as e:
             _log(call_site, kind, len(texts), dims, (time.perf_counter() - t0) * 1000, type(e).__name__)
             last_err = type(e).__name__
-        time.sleep(delay)
-        delay *= 2
+        if attempt < retries - 1:
+            time.sleep(delay)
+            delay *= 2
     raise EmbedError(f"Embedding API failed: {last_err}")
 
 
