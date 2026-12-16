@@ -1,6 +1,7 @@
 # Ishara Setu · इशारा सेतु
 
-**Type what you mean in Hindi, Hinglish, Marathi or English, and see the Indian Sign Language (ISL) sign for it.**
+**Type what you mean in any Indian language, and see the Indian Sign Language (ISL) sign for it.**
+Tested in Hindi, Hinglish, Marathi and English; other Indian languages usually work but are not yet verified ([details](#limitations-and-ethics)).
 
 Live app: **https://ishara-i95y57x5phbrnjflvnltsv.streamlit.app/**
 
@@ -244,7 +245,7 @@ latency (median 3.4 s per live query); error analysis.
 - **Regional variants exist.** The videos show ISLRTC's standard signs, which may differ from signs used locally.
 - **No ISL-literate reviewer yet.** The videos are matched to words by ISLRTC's own file names, and a human check of 30 random videos is pending.
 - **AI-drafted text.** The labels, meanings and anchors are AI-drafted and 0% are reviewed so far. Mistakes are possible.
-- **Only 4 languages verified:** Hindi, Hinglish, Marathi and English. Others are unverified.
+- **Only 4 languages verified:** Hindi, Hinglish, Marathi and English. Param 2 matches meaning across languages, so others usually work too, but they are unverified: a spot check (written by Claude, not checked by native speakers) of water, mother, doctor and rain in Tamil, Bengali, Telugu, Gujarati, Kannada, Malayalam, Punjabi, Odia and Urdu found the right sign for 32 of 36. Three times it declined ("mother" in Tamil, Telugu, Kannada) and once it was close but wrong (Punjabi ਮੀਂਹ → MONSOON). 6 of 6 short sentences in 6 of these languages were right. Other languages typed in English letters (e.g. Tamil in Roman script) are untested.
 - **Speed:** each new search needs the Param 2 API (median ~3.4 s per query in our logs). Repeated searches are served from the cache.
 - **Purpose:** this tool helps hearing people take a first step. It doesn't replace learning ISL, Deaf teachers or
   interpreters. Deaf ISL users are the experts on their language.
