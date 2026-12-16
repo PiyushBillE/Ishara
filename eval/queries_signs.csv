@@ -204,3 +204,12 @@ s202,phone kahan rakha,hi-Latn,Latn,mobile_phone,claude,test
 s203,nahana hai,hi-Latn,Latn,bath,claude,test
 s204,aaj saare kapde dhulne daalne hain,hi-Latn,Latn,clothes|wash,claude,dev
 s205,soja ab,hi-Latn,Latn,sleep,claude,test
+s_moved_01,फुलपाखरू,mr,Deva,butterfly,claude,test
+s_moved_02,हत्ती,mr,Deva,elephant,claude,dev
+s_moved_03,तितली,hi,Deva,butterfly,claude,test
+s_moved_04,billi,hi-Latn,Latn,cat,claude,test
+s_moved_05,हाथी,hi,Deva,elephant,claude,dev
+s_moved_06,मांजर,mr,Deva,cat,claude,test
+s_moved_07,कुत्ता,hi,Deva,dog,claude,test
+s_moved_08,sher,hi-Latn,Latn,lion,claude,test
+s_moved_09,घोडा,mr,Deva,horse,claude,dev

@@ -67,10 +67,10 @@ for its key ideas in your order: TOMORROW · DOCTOR · GO.
 - It's labelled **"key ideas only, not ISL grammar"**.
 - Long sentences: words with no sign in the dictionary are **listed, not dropped silently** ("No sign in this dictionary for: …"). Grammar words (*ko*, *ne*, *because*, …) are not listed. For example, the Marathi `अरेच्चा! उद्या परवापर्यंत पावसाची रिमझिम चालूच राहणार की काय, कोण जाणे!` gives TOMORROW · RAIN · WHAT · GO and lists *रिमझिम* (drizzle), *परवापर्यंत* (until the day after) and the rest. Idioms like *कोण जाणे* (who knows) are matched word by word, so they can come out wrong (जाणे → GO).
 
-**Explore by meaning (second tab).** All 324 signs, grouped by their Param 2 vectors alone (spherical k-means, k = 15, written
+**Explore by meaning (second tab).** All 624 signs, grouped by their Param 2 vectors alone (spherical k-means, k = 22, written
 in numpy). Our topic labels are not used. Each group is named after its most central signs, for example *Rain · Storm · Wind* or
 *Aunt · Sister · Son*.
-- 63% of signs land in a group whose most common hand-made topic is their own, against 18% for a random grouping.
+- 57% of signs land in a group whose most common hand-made topic is their own (22 topics), against 15% for a random grouping.
 - It uses the saved vectors only: **no extra model call**.
 
 **Made for phones, in English or Hindi.**
@@ -98,13 +98,13 @@ but **they have not been verified** by native speakers.
                  └────────────────────────────────────────────────────────► ISLRTC video (Google Drive player)
 ```
 
-- **Many anchors per sign.** Each of the 324 signs has about 9 short texts:
+- **Many anchors per sign.** Each of the 624 signs has about 9 short texts:
   - its English and Hindi label;
   - a one-line meaning;
   - Marathi and Hinglish labels;
   - everyday example sentences in Hindi, Hinglish, Marathi and English.
 
-  That makes 2,828 anchors in total.
+  That makes 5,422 anchors in total.
 - **Max, not average.** A sign's score is its *best* anchor's score. One good match is enough, and that
   anchor becomes the "why" shown to the user.
 - **Queries get an instruction; documents don't.** We use Param 2's asymmetric retrieval mode:
@@ -135,7 +135,7 @@ to `logs/model_calls.jsonl`: call site, kind, number of texts, dimensions, laten
 
 | # | Where (file:function) | When | Input | Output | Approx. calls |
 |---|---|---|---|---|---|
-| 1 | `ishara/embed.py:embed` via `ishara/index.py:build` and `ishara/phrases.py:build` (`scripts/build_index.py`) | Build time, when anchors change | Sign anchor texts (2,828) and phrase anchor texts (483), batches of 32, no instruction | Vectors → `cache/vectors.npz`, `cache/phrase_vectors.npz` | ~104 batches for a full rebuild; only new texts afterwards |
+| 1 | `ishara/embed.py:embed` via `ishara/index.py:build` and `ishara/phrases.py:build` (`scripts/build_index.py`) | Build time, when anchors change | Sign anchor texts (5,422) and phrase anchor texts (483), batches of 32, no instruction | Vectors → `cache/vectors.npz`, `cache/phrase_vectors.npz` | ~104 batches for a full rebuild; only new texts afterwards |
 | 2 | `ishara/embed.py:embed` via `ishara/search.py:search` (called by `ishara/router.py:route` from `app.py`) | Each search, skipped on a cache hit | The user's normalised query, with the query instruction | 1 vector | ≤ 1 per query |
 | 2b | `ishara/embed.py:embed` via `ishara/phrases.py:search_phrases` (called by `ishara/router.py:route` from `app.py`) | Each search with more than one word, skipped on a cache hit | The same text as row 2, so the same cached vector | – | 0 extra |
 | 2c | `ishara/embed.py:embed` via `ishara/keyideas.py:key_ideas` (called by `ishara/router.py:route` from `app.py`) | Only when routing falls through to key signs (or *Show as: Key signs*), skipped on a cache hit | All 1–3-word spans inside each clause (≤ 30 words), with the query instruction, in batches of 32 | 1 vector per span | ≤ 3 per query (1 for a short sentence) |
@@ -166,11 +166,11 @@ It never prints secrets. We tested it on purpose-planted violations: all 7 were 
 The call log also counts one-off development checks; all of them went through `embed()`.
 
 <!-- audit:start -->
-Audit of commit `db7e156`: all checks passed. Output of `python scripts/audit_model_calls.py`:
+Audit of commit `3ce33e7`: all checks passed. Output of `python scripts/audit_model_calls.py`:
 
 | Result | Check | Detail |
 |---|---|---|
-| PASS | No banned package imported | 25 Python files scanned (AST imports) |
+| PASS | No banned package imported | 26 Python files scanned (AST imports) |
 | PASS | requirements.txt only has allowed packages | matplotlib, numpy, pandas, python-dotenv, rapidfuzz, requests, streamlit |
 | PASS | No banned package installed in this environment | 43 packages checked |
 | PASS | Only embed.py (and the Drive lister) use an HTTP library | ishara/embed.py → Param 2 /v1/embeddings; scripts/list_drive_files.py → Google Drive metadata (files.list), not a model |
@@ -179,9 +179,9 @@ Audit of commit `db7e156`: all checks passed. Output of `python scripts/audit_mo
 | INFO | embed() call sites (8) | eval/run_eval.py:embed_queries (call_site=eval); ishara/index.py:build (call_site=build_index); ishara/keyideas.py:key_ideas (call_site=(passed in)); ishara/phrases.py:build (call_site=build_phrase_index); ishara/phrases.py:search_phrases (call_site=(passed in)); ishara/search.py:search (call_site=(passed in)); scripts/probe_param2.py:main (call_site=probe_param2); scripts/probe_param2.py:run (call_site=probe_param2) |
 | PASS | FAKE_EMBED and OFFLINE off (env and .env) | both off |
 | PASS | .env is git-ignored and not tracked | ok |
-| PASS | No API key in git history or tracked files | 2 keys from .env searched (full value and prefix) across 46 commits and 76 tracked files |
+| PASS | No API key in git history or tracked files | 2 keys from .env searched (full value and prefix) across 54 commits and 123 tracked files |
 | PASS | Only eval/run_eval.py names the eval query files | checked string constants (docstrings excluded) |
-| INFO | Model call log: 532 API calls, 474 OK | prewarm 150, build_index 111, eval 82, search 59, calibration 42, phrase_smoke 30, probe_param2 15, t2_check 8, app 7, diag 5, app_keyideas 4, t_long_keyideas 4, keyideas 3, timeout_test 2, phrases 2, diag_keyideas 2, t_long 2, app_phrases 1, build_phrase_index 1, t23_health 1, prewarm_keyideas 1 |
+| INFO | Model call log: 660 API calls, 602 OK | build_index 194, prewarm 150, eval 82, search 59, calibration 42, lang_probe 35, phrase_smoke 30, probe_param2 15, expand_check 10, t2_check 8, app 7, diag 5, app_keyideas 4, t_long_keyideas 4, keyideas 3, timeout_test 2, phrases 2, diag_keyideas 2, t_long 2, app_phrases 1, build_phrase_index 1, t23_health 1, prewarm_keyideas 1 |
 <!-- audit:end -->
 
 ## Data and credits
@@ -189,11 +189,13 @@ Audit of commit `db7e156`: all checks passed. Output of `python scripts/audit_mo
 - **Sign videos © Indian Sign Language Research and Training Centre (ISLRTC), Govt. of India.**
   - They are played from ISLRTC's public ISL Dictionary on Google Drive through Google's preview player. No copies are made.
   - We listed the folder's metadata only: 15,463 video files.
-- **Signs (324 in 15 topics):** family, food, health, time, numbers, transport, emergency, money, school, places,
-  home, feelings, weather, actions, and questions and replies.
+- **Signs (624 in 22 topics):** family, food, health, time, numbers, transport, emergency, money, school, places,
+  home, feelings, weather, actions, questions and replies, animals, nature, colours, clothes, body, describing words and jobs.
   - We picked them from an everyday-word list and matched them to ISLRTC file names by rule (`scripts/select_signs.py`).
+  - The first 324 were chosen at the start; 300 more were added on 17 Dec (`scripts/add_signs.py`, from `data/raw/new_signs_*.txt`)
+    using only words with an exact ISLRTC file name, leaving out ambiguous names (*fly*, *ring*, *date*) and academic-only videos.
   - Duplicate candidates were reviewed.
-- **Labels, meanings, anchors and the Hindi interface.** The Hindi labels, one-line meanings, all 1,946 multilingual anchor texts and the Hindi UI strings were
+- **Labels, meanings, anchors and the Hindi interface.** The Hindi labels, one-line meanings, all 3,746 multilingual anchor texts and the Hindi UI strings were
   **drafted with an AI coding assistant (Claude Code)**. They are marked `author=ai_draft` in the data and are not yet
   reviewed by native speakers. Param 2 is the only model at run time; the assistant was used only to write code and draft data files.
 - **Libraries:** Streamlit, NumPy, pandas, Requests, python-dotenv, RapidFuzz, Matplotlib.
@@ -204,31 +206,36 @@ Full results are in [`eval/results.md`](eval/results.md); reproduce them with `p
 > **Note:** the test queries were written by Claude Code, the same AI assistant that drafted the anchors, not by native
 > speakers. We rewrote every query that copied an anchor sentence (the leakage check now finds 0 copies in 297 queries).
 > Even so, treat these scores as optimistic; the comparison with the baselines on the same queries is the fairer signal.
+> When the dictionary grew from 324 to 624 signs, 9 no-match queries (cat, dog, lion, horse, elephant, butterfly in Hindi,
+> Hinglish and Marathi) gained a real sign, so they were moved to the sign test set with the same dev/test split.
 
-**Sign search, held-out test split** (143 queries; thresholds tuned on a separate 62-query dev split):
+**Sign search, held-out test split** (149 queries over 624 signs; thresholds tuned on a separate 65-query dev split):
 
 | Language / script | n | Param 2 top-1 | top-3 | MRR | Fuzzy match top-1 | Exact label top-1 |
 |---|---|---|---|---|---|---|
-| Hindi (Devanagari) | 31 | **94%** | 100% | 0.97 | 68% | 3% |
-| Hinglish (Latin) | 43 | **81%** | 91% | 0.86 | 74% | 14% |
-| Marathi (Devanagari) | 29 | **93%** | 100% | 0.97 | 76% | 17% |
-| English | 40 | **85%** | 98% | 0.91 | 52% | 0% |
-| **All** | **143** | **87%** | **97%** | **0.92** | 67% | 8% |
+| Hindi (Devanagari) | 33 | **91%** | 100% | 0.95 | 70% | 9% |
+| Hinglish (Latin) | 45 | **80%** | 87% | 0.85 | 76% | 18% |
+| Marathi (Devanagari) | 31 | **90%** | 100% | 0.95 | 71% | 23% |
+| English | 40 | **82%** | 98% | 0.90 | 45% | 0% |
+| **All** | **149** | **85%** | **95%** | **0.91** | 65% | 12% |
 
 ![Top-1 by language](eval/charts/top1_by_language.png)
 
 - **Against the baselines:** Param 2 is **+20 points top-1** over fuzzy string matching on the *same* anchor texts,
-  and +79 over exact label lookup, which is how ISL dictionaries are searched today. The biggest gain is English (+33),
+  and +73 over exact label lookup, which is how ISL dictionaries are searched today. The biggest gain is English (+37),
   where people use words the labels don't contain ("starving", "too pricey").
-- **Ablation:** label anchors only 84% top-1, no example anchors 86%, all anchors 87%. The meanings and examples help
-  most with top-3 (94% → 97%).
-- **Knowing when to say no:** on 21 no-match test queries (volcano, giraffe, तितली, हत्ती…) the app declined 90% and
-  never gave a *High* answer. Among sign queries it answers, top-1 precision is 91% (92% for *High*); it declines 18%.
+- **Ablation:** label anchors only 81% top-1, no example anchors 85%, all anchors 85%. The meanings and examples help
+  most with top-3 (93% → 95%).
+- **Bigger dictionary, small cost:** with 324 signs the same kind of test gave 87% top-1 and 97% top-3. Nearly doubling the
+  dictionary to 624 signs cost 2 points, because there are more near neighbours ("didi" → CURD, from *dahi*).
+- **Knowing when to say no:** on 15 no-match test queries (volcano, giraffe, chhipkali…) the app declined 87%; one got a
+  *High* answer ("cricket ka bat" → CRICKET). Among sign queries it answers, top-1 precision is 89% (89% for *High*); it declines 17%.
 - **Phrase mode** (42 test sentences → 120 curated phrases): top-1 81%, top-3 93%, against 62% / 71% for fuzzy matching.
   The gate is strict here: the app answers 67% of sentences, **and every one it answered was right**; it declined all
-  21 no-match queries.
+  15 no-match queries.
 - **Thresholds** come from the dev split only: *abstain* below 0.763 (signs) and 0.759 (phrases), by Youden's J.
   *High* stays at 0.80, stricter than the 0.763 the dev split needs for 90% precision, to keep a *Medium: check the meaning* band.
+  With 624 signs the dev split would allow a slightly lower bar (0.752); we kept 0.763 to stay cautious.
 - **Typical misses:** idioms read word by word ("my bad" → BAD, "somebody dial 100" → HUNDRED), Hinglish sound-alikes
   ("nahana hai" = I want to bathe → NO, as in *nahi*), and close neighbours ("ताप आला आहे" = fever → HOT, with FEVER second).
   Most misses have the right sign at rank 2–3. They are listed in the results file and were **not** fixed, so the test set stays clean.

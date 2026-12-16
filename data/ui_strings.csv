@@ -70,7 +70,7 @@ down_banner,"Live search is not reachable right now (the Param 2 service did not
 saved_label,Saved queries,सहेजी गई खोजें,ai_draft
 saved_placeholder,Type to search the saved queries…,सहेजी गई खोजों में ढूँढने के लिए लिखें…,ai_draft
 about_body,"**Ishara Setu** helps hearing people find the Indian Sign Language (ISL) sign for an everyday word,
-typed in their own language. It covers **{n_signs} everyday signs** in 15 topics: family, food, health,
+typed in their own language. It covers **{n_signs} everyday signs** in 22 topics: family, food, animals, health,
 time, numbers, transport, emergencies and more.
 
 **How it works.** Each sign has short texts: its English and Hindi label and a one-line meaning.
@@ -96,7 +96,7 @@ browse signs that are close in meaning.
 **Limits.** This is a word-level aid, not a translator: ISL has its own grammar. Regional sign variants
 exist. Hindi labels, meanings and the Hindi interface text were drafted with an AI coding assistant.
 Type in any Indian language: Param 2 matches meaning across languages. Hindi, Hinglish, Marathi and English are tested. A spot check of 9 more (Tamil, Bengali, Telugu, Gujarati, Kannada, Malayalam, Punjabi, Odia, Urdu) found the right sign for 32 of 36 common words and 6 of 6 short sentences, but no native speaker has verified them yet.","**इशारा सेतु** सुनने वाले लोगों को अपनी भाषा में लिखे किसी रोज़मर्रा के शब्द का भारतीय सांकेतिक भाषा (ISL) संकेत
-खोजने में मदद करता है। इसमें 15 विषयों के **{n_signs} रोज़मर्रा के संकेत** हैं: परिवार, खाना, सेहत, समय, संख्याएँ,
+खोजने में मदद करता है। इसमें 22 विषयों के **{n_signs} रोज़मर्रा के संकेत** हैं: परिवार, खाना, सेहत, समय, संख्याएँ,
 यातायात, आपातकाल और भी बहुत कुछ।
 
 **यह कैसे काम करता है।** हर संकेत के कुछ छोटे पाठ हैं: उसका अंग्रेज़ी और हिंदी नाम और एक पंक्ति का अर्थ।

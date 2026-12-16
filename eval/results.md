@@ -1,20 +1,20 @@
 # Ishara Setu: evaluation results
 
-Run 2026-12-17 00:21 · commit `6f6bf6d` · 2828 anchors for 324 signs · Param 2 Embedding, 1024 dims · query instruction: *Given a word or short phrase in any Indian language or English, find the dictionary entry with the same meaning.*
+Run 2026-12-17 01:52 · commit `3ce33e7` · 5422 anchors for 624 signs · Param 2 Embedding, 1024 dims · query instruction: *Given a word or short phrase in any Indian language or English, find the dictionary entry with the same meaning.*
 
-Reported numbers use the **test split** (143 sign queries, 21 no-match queries). Thresholds are chosen on the dev split (62 + 10) only.
+Reported numbers use the **test split** (149 sign queries, 15 no-match queries). Thresholds are chosen on the dev split (65 + 7) only.
 
 ## Sign search, test split
 
 | Language / script | n | Param 2 top-1 | top-3 | MRR | Fuzzy lexical top-1 | top-3 | Exact label top-1 |
 |---|---|---|---|---|---|---|---|
-| Hindi (Devanagari) | 31 | 94% | 100% | 0.97 | 68% | 84% | 3% |
-| Hinglish (Latin) | 43 | 81% | 91% | 0.86 | 74% | 88% | 14% |
-| Marathi (Devanagari) | 29 | 93% | 100% | 0.97 | 76% | 83% | 17% |
-| English | 40 | 85% | 98% | 0.91 | 52% | 70% | 0% |
-| **All verified** | 143 | 87% | 97% | 0.92 | 67% | 81% | 8% |
+| Hindi (Devanagari) | 33 | 91% | 100% | 0.95 | 70% | 85% | 9% |
+| Hinglish (Latin) | 45 | 80% | 87% | 0.85 | 76% | 87% | 18% |
+| Marathi (Devanagari) | 31 | 90% | 100% | 0.95 | 71% | 84% | 23% |
+| English | 40 | 82% | 98% | 0.90 | 45% | 65% | 0% |
+| **All verified** | 149 | 85% | 95% | 0.91 | 65% | 80% | 12% |
 
-Dev split, for reference (used for tuning): n=62, top-1 87%, top-3 98%.
+Dev split, for reference (used for tuning): n=65, top-1 82%, top-3 98%.
 
 ![Top-1 by language](charts/top1_by_language.png)
 
@@ -22,23 +22,23 @@ Dev split, for reference (used for tuning): n=62, top-1 87%, top-3 98%.
 
 | System | top-1 | top-3 | MRR |
 |---|---|---|---|
-| Param 2 (all anchors) | 87% | 97% | 0.92 |
-| Param 2, label anchors only | 84% | 94% | 0.89 |
-| Param 2, no example anchors | 86% | 94% | 0.91 |
-| Fuzzy lexical (same anchors) | 67% | 81% | 0.75 |
-| Exact label lookup | 8% | 8% | 0.08 |
+| Param 2 (all anchors) | 85% | 95% | 0.91 |
+| Param 2, label anchors only | 81% | 93% | 0.87 |
+| Param 2, no example anchors | 85% | 94% | 0.90 |
+| Fuzzy lexical (same anchors) | 65% | 80% | 0.73 |
+| Exact label lookup | 12% | 12% | 0.12 |
 
 ## Confidence gate and abstain (test split)
 
 Thresholds in use: High ≥ 0.800, abstain below 0.763.
 
-- Sign queries answered (not abstained): 82%; top-1 precision among answered: 91%; among High: 92% (59% of queries are High).
-- No-match queries (n=21): the app wrongly showed a confident answer for 10% (High for 0%); it abstained for 90%.
-- Suggested from the dev split: High ≥ 0.763, abstain below 0.763. (Copy into `ishara/config.py` and re-run if they differ.)
+- Sign queries answered (not abstained): 83%; top-1 precision among answered: 89%; among High: 89% (61% of queries are High).
+- No-match queries (n=15): the app wrongly showed a confident answer for 13% (High for 7%); it abstained for 87%.
+- Suggested from the dev split: High ≥ 0.794, abstain below 0.752. (Copy into `ishara/config.py` and re-run if they differ.)
 
 ## Other
 
-- Latency: median 3447 ms, p90 9265 ms per live query (n = 49 logged calls).
+- Latency: median 3437 ms, p90 9046 ms per live query (n = 50 logged calls).
 - Leakage check: 0 exact and 0 near-copies of anchor sentences out of 236 queries.
 
 ## Phrase mode, test split (42 sentences → 120 curated phrases)
@@ -52,7 +52,7 @@ Thresholds in use: High ≥ 0.800, abstain below 0.763.
 | **All verified** | 42 | 81% | 93% | 62% | 71% |
 
 Phrase thresholds in use: High ≥ 0.800, abstain below 0.759. Answered 67% of test sentences; top-1 precision among answered 100%.
-No-match queries (n=21) in phrase mode: wrongly matched to a phrase 0%, abstained 100%.
+No-match queries (n=15) in phrase mode: wrongly matched to a phrase 0%, abstained 100%.
 Suggested from the dev split: PHRASE_HIGH ≥ 0.776, PHRASE_LOW 0.759.
 
 | query_id | lang | query | expected | got | score |
@@ -70,23 +70,27 @@ Suggested from the dev split: PHRASE_HIGH ≥ 0.776, PHRASE_LOW 0.759.
 
 | query_id | lang | query | expected | got | score | rank of expected |
 |---|---|---|---|---|---|---|
-| s022 | hi-Latn | anda bhurji | egg | vegetable | 0.701 | 23 |
+| s003 | mr | घसा कोरडा पडलाय, काहीतरी प्यायला दे | thirsty or water | carrot | 0.740 | 2 |
+| s022 | hi-Latn | anda bhurji | egg | full | 0.721 | 48 |
 | s035 | mr | आई कुठे आहे | mother | where | 0.762 | 2 |
 | s042 | hi-Latn | papa ghar pe hai | father | sister | 0.747 | 4 |
 | s045 | hi | बहन की शादी है | sister or marriage | daughter | 0.810 | 2 |
-| s050 | hi-Latn | didi | sister | medicine | 0.725 | 45 |
-| s058 | hi-Latn | sir bhaari bhaari lag raha h | headache | expensive | 0.754 | 3 |
+| s050 | hi-Latn | didi | sister | curd | 0.747 | 71 |
+| s058 | hi-Latn | sir bhaari bhaari lag raha h | headache | heavy | 0.815 | 8 |
 | s063 | mr | ताप आला आहे | fever | hot | 0.859 | 2 |
+| s066 | hi-Latn | khansi ruk nahi rahi | cough | bleeding | 0.820 | 2 |
+| s069 | hi | आम बहुत मीठा है | mango or sweet | honey | 0.774 | 2 |
 | s078 | hi-Latn | chot lag gayi | injury or pain | head | 0.777 | 3 |
 | s088 | en | catch you tmrw then | tomorrow or meet | later | 0.711 | 2 |
+| s128 | en | train station | station or train | railway_station | 0.852 | 2 |
 | s136 | en | hang a left at the signal | left | right | 0.768 | 2 |
 | s140 | en | somebody dial 100 | police or call | hundred | 0.740 | 2 |
-| s160 | en | my bad | sorry | bad | 0.810 | 14 |
-| s162 | hi-Latn | bahut thandi hawa chal rahi h, kaanp raha hu | cold | wind | 0.832 | 3 |
+| s160 | en | my bad | sorry | bad | 0.810 | 19 |
+| s162 | hi-Latn | bahut thandi hawa chal rahi h, kaanp raha hu | cold | wind | 0.832 | 5 |
 | s173 | hi | ज़रा धीरे बोलिए | slow | speak | 0.882 | 2 |
 | s176 | en | heyyy | hello | yes | 0.765 | 2 |
 | s196 | en | go scrub your hands with soap | wash or hand | soap | 0.836 | 2 |
 | s203 | hi-Latn | nahana hai | bath | no | 0.854 | 2 |
-| s205 | hi-Latn | soja ab | sleep | hundred | 0.705 | 4 |
+| s205 | hi-Latn | soja ab | sleep | swelling | 0.733 | 8 |
 
 *Do not add anchors to fix these test misses: that would leak the test set. Fix only from dev-split misses.*
