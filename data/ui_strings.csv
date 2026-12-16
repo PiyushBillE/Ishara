@@ -15,7 +15,7 @@ find_placeholder,"e.g. पानी, bhookh lagi hai, आई","जैसे: प
 spinner_sign,Finding the sign…,संकेत खोजा जा रहा है…,ai_draft
 err_sign,"This search could not run: it needs the live Param 2 service, and it was not saved in advance.","यह खोज नहीं हो सकी: इसके लिए लाइव Param 2 सेवा चाहिए, और यह पहले से सहेजी नहीं गई थी।",ai_draft
 type_word,Type a word or a short sentence.,कोई शब्द या छोटा वाक्य लिखें।,ai_draft
-no_confident,"No confident match. Try a simpler word, a different spelling, or one of the examples above.","कोई पक्का मिलान नहीं मिला। कोई आसान शब्द, दूसरी वर्तनी या ऊपर दिया कोई उदाहरण आज़माएँ।",ai_draft
+no_confident,"No confident match. Try a simpler word, a different spelling, or one of the examples below the box.","कोई पक्का मिलान नहीं मिला। कोई आसान शब्द, दूसरी वर्तनी या खोज-बॉक्स के नीचे दिया कोई उदाहरण आज़माएँ।",ai_draft
 closest_guesses,Closest guesses (not confident),सबसे नज़दीकी अनुमान (पक्के नहीं),ai_draft
 open_drive,Open in Google Drive,Google Drive में खोलें,ai_draft
 match,Match {score},मिलान {score},ai_draft
