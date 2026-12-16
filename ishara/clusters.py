@@ -50,8 +50,12 @@ def purity(labels: np.ndarray, truth: np.ndarray) -> float:
     return hit / len(labels)
 
 
-@lru_cache(maxsize=1)
 def groups(k: int = config.EXPLORE_K) -> dict:
+    return _groups(k, config.VECTORS_NPZ.stat().st_mtime)
+
+
+@lru_cache(maxsize=1)
+def _groups(k: int, _mtime: float) -> dict:
     ix = load_index()
     x = sign_centroids()
     labels, centres, _ = spherical_kmeans(x, k)

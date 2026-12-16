@@ -52,8 +52,17 @@ def build() -> dict:
     return {"anchors": len(anchors), "signs": anchors.sign_id.nunique(), "dims": vecs.shape[1]}
 
 
-@lru_cache(maxsize=1)
+def index_version() -> float:
+    """Changes when build_index.py rewrites the index, so caches reload after a deploy without a restart."""
+    return config.VECTORS_NPZ.stat().st_mtime + config.PHRASE_VECTORS_NPZ.stat().st_mtime
+
+
 def load_index() -> dict:
+    return _load_index(config.VECTORS_NPZ.stat().st_mtime)
+
+
+@lru_cache(maxsize=1)
+def _load_index(_mtime: float) -> dict:
     z = np.load(config.VECTORS_NPZ, allow_pickle=False)
     sign_id = z["sign_id"]
     uniq, sign_idx = np.unique(sign_id, return_inverse=True)

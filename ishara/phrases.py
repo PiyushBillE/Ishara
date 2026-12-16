@@ -39,8 +39,12 @@ def build() -> dict:
     return {"anchors": len(pa), "phrases": pa.phrase_id.nunique()}
 
 
-@lru_cache(maxsize=1)
 def load_phrase_index() -> dict:
+    return _load_phrase_index(config.PHRASE_VECTORS_NPZ.stat().st_mtime)
+
+
+@lru_cache(maxsize=1)
+def _load_phrase_index(_mtime: float) -> dict:
     z = np.load(config.PHRASE_VECTORS_NPZ, allow_pickle=False)
     uniq, idx = np.unique(z["phrase_id"], return_inverse=True)
     return {"vectors": z["vectors"].astype(np.float32), "lang": z["lang"], "text": z["text"],

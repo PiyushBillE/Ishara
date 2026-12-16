@@ -12,7 +12,7 @@ import streamlit as st
 from ishara import config
 from ishara.embed import EmbedError, NotCached, api_recently_down
 from ishara.clusters import groups
-from ishara.index import load_index, load_signs
+from ishara.index import index_version, load_index, load_signs
 from ishara.keyideas import uncovered
 from ishara.phrases import load_phrase_index
 from ishara.router import route
@@ -79,15 +79,19 @@ def phrase_text_hi() -> dict[str, str]:
 
 
 @st.cache_resource(show_spinner=False)
-def warm() -> int:
+def warm(version: float) -> int:
     load_index()
     groups()
     load_phrase_index()
     return len(load_signs())
 
 
-@st.cache_data(show_spinner=False, ttl=3600)
 def cached_route(q: str, mode: str) -> dict:
+    return _cached_route(q, mode, index_version())
+
+
+@st.cache_data(show_spinner=False, ttl=3600)
+def _cached_route(q: str, mode: str, version: float) -> dict:
     return route(q, mode, call_site="app")
 
 
@@ -325,7 +329,7 @@ def main() -> None:
     if config.FAKE_EMBED:
         st.warning(T("fake_warn"))
     with st.spinner(T("loading")):
-        n_signs = warm()
+        n_signs = warm(index_version())
     # The open tab is kept as a language-independent key, so switching language keeps you on the same tab.
     labels = {T(k): k for k in TAB_KEYS}
     tkey = f"tabs_{ui_lang()}"
