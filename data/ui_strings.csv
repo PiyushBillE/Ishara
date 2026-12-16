@@ -1,0 +1,122 @@
+key,en,hi,author
+lang_label,Language,भाषा,ai_draft
+large_text,Large text,बड़े अक्षर,ai_draft
+fake_warn,FAKE_EMBED is on: results are random (development mode only).,FAKE_EMBED चालू है: नतीजे बेतरतीब हैं (सिर्फ़ डेवलपमेंट मोड)।,ai_draft
+loading,Loading signs…,संकेत लोड हो रहे हैं…,ai_draft
+tab_find,Find a sign,संकेत खोजें,ai_draft
+tab_phrases,Everyday phrases,रोज़मर्रा के वाक्य,ai_draft
+tab_keys,Key signs (beta),मुख्य संकेत (बीटा),ai_draft
+tab_explore,Explore by meaning,अर्थ से खोजें,ai_draft
+tab_about,About,जानकारी,ai_draft
+credit,"Sign videos © Indian Sign Language Research and Training Centre (ISLRTC), Govt. of India, played from ISLRTC's public ISL Dictionary on Google Drive.","संकेत वीडियो © भारतीय सांकेतिक भाषा अनुसंधान एवं प्रशिक्षण केंद्र (ISLRTC), भारत सरकार। ये Google Drive पर ISLRTC के सार्वजनिक ISL शब्दकोश से चलाए जाते हैं।",ai_draft
+find_intro,"Type what you mean in Hindi, Hinglish, Marathi or English. See the Indian Sign Language sign.","हिंदी, हिंग्लिश, मराठी या अंग्रेज़ी में लिखें कि आप क्या कहना चाहते हैं, और भारतीय सांकेतिक भाषा (ISL) का संकेत देखें।",ai_draft
+find_label,What do you want to say?,आप क्या कहना चाहते हैं?,ai_draft
+find_placeholder,"e.g. पानी, bhookh lagi hai, आई","जैसे: पानी, bhookh lagi hai, आई",ai_draft
+spinner_sign,Finding the sign…,संकेत खोजा जा रहा है…,ai_draft
+err_sign,"This search could not run: it needs the live Param 2 service, and it was not saved in advance.","यह खोज नहीं हो सकी: इसके लिए लाइव Param 2 सेवा चाहिए, और यह पहले से सहेजी नहीं गई थी।",ai_draft
+type_word,Type a word or a short sentence.,कोई शब्द या छोटा वाक्य लिखें।,ai_draft
+no_confident,"No confident match. Try a simpler word, a different spelling, or one of the examples above.","कोई पक्का मिलान नहीं मिला। कोई आसान शब्द, दूसरी वर्तनी या ऊपर दिया कोई उदाहरण आज़माएँ।",ai_draft
+closest_guesses,Closest guesses (not confident),सबसे नज़दीकी अनुमान (पक्के नहीं),ai_draft
+open_drive,Open in Google Drive,Google Drive में खोलें,ai_draft
+match,Match {score},मिलान {score},ai_draft
+conf_high,High confidence,पक्का मिलान,ai_draft
+conf_medium,Medium confidence: check the meaning,मध्यम भरोसा: अर्थ जाँच लें,ai_draft
+conf_low,Low confidence,कम भरोसा,ai_draft
+why_sign,Why this sign: your words matched the {lang} {kind} “{text}”.,यह संकेत क्यों: आपके शब्द {lang} {kind} “{text}” से मिले।,ai_draft
+close_head,Close but different. Make sure you mean this sign and not:,"मिलते-जुलते पर अलग। पक्का करें कि आपका मतलब यही संकेत है, ये नहीं:",ai_draft
+see_it,See it,देखें,ai_draft
+lang_en,English,अंग्रेज़ी,ai_draft
+lang_hi,Hindi,हिंदी,ai_draft
+lang_hi-Latn,Hinglish,हिंग्लिश,ai_draft
+lang_mr,Marathi,मराठी,ai_draft
+lang_ta,Tamil (not verified),तमिल (जाँचा नहीं गया),ai_draft
+lang_bn,Bengali (not verified),बांग्ला (जाँचा नहीं गया),ai_draft
+kind_gloss,sign label,संकेत-नाम,ai_draft
+kind_meaning,meaning,अर्थ,ai_draft
+kind_example,example,उदाहरण,ai_draft
+ctx_home,At home,घर पर,ai_draft
+ctx_school,At school,स्कूल में,ai_draft
+ctx_hospital,At the hospital,अस्पताल में,ai_draft
+ctx_shop,At a shop,दुकान पर,ai_draft
+ctx_travel,Travel,सफ़र में,ai_draft
+ctx_emergency,Emergency,आपातकाल,ai_draft
+why_phrase,Why this phrase: your words matched the {lang} version “{text}”.,यह वाक्य क्यों: आपके शब्द {lang} रूप “{text}” से मिले।,ai_draft
+order_note,"Key signs for this sentence, one after another. ISL word order not certified: ISL has its own grammar, and no ISL expert has checked these sequences yet.","इस वाक्य के मुख्य संकेत, एक के बाद एक। ISL शब्द-क्रम प्रमाणित नहीं (ISL word order not certified): ISL का अपना व्याकरण है, और किसी ISL विशेषज्ञ ने अभी ये क्रम नहीं जाँचे हैं।",ai_draft
+show_all,Show all signs at once,सभी संकेत एक साथ दिखाएँ,ai_draft
+sign_n_of,Sign {i} of {n}: ,संकेत {i} / {n}: ,ai_draft
+from_words,"From your words “{span}” (matched the {lang} text “{text}”, {score}).","आपके शब्द “{span}” से ({lang} पाठ “{text}” से मिला, {score})।",ai_draft
+prev,← Previous sign,← पिछला संकेत,ai_draft
+next,Next sign →,अगला संकेत →,ai_draft
+phr_intro,"Type a whole everyday sentence (at home, school, the hospital, a shop, while travelling or in an emergency). See its key signs one by one.","रोज़मर्रा का पूरा वाक्य लिखें (घर, स्कूल, अस्पताल, दुकान, सफ़र या आपातकाल में)। उसके मुख्य संकेत एक-एक करके देखें।",ai_draft
+your_sentence,Your sentence,आपका वाक्य,ai_draft
+phr_placeholder,"e.g. bus kahan rukti hai, मला ताप आला आहे","जैसे: bus kahan rukti hai, मला ताप आला आहे",ai_draft
+spinner_phrase,Finding the phrase…,वाक्य खोजा जा रहा है…,ai_draft
+err_phrase,"This sentence could not be matched: it needs the live Param 2 service, and it was not saved in advance.","यह वाक्य मिलाया नहीं जा सका: इसके लिए लाइव Param 2 सेवा चाहिए, और यह पहले से सहेजा नहीं गया था।",ai_draft
+type_sentence,Type a short everyday sentence.,रोज़मर्रा का कोई छोटा वाक्य लिखें।,ai_draft
+no_phrase,"No matching everyday phrase. For single words, try the Find a sign tab; for other sentences, try Key signs (beta).","कोई मिलता हुआ वाक्य नहीं मिला। एक शब्द के लिए “संकेत खोजें” टैब, और दूसरे वाक्यों के लिए “मुख्य संकेत (बीटा)” आज़माएँ।",ai_draft
+closest_phrases,Closest phrases (not confident),सबसे नज़दीकी वाक्य (पक्के नहीं),ai_draft
+closest_everyday,Closest everyday phrases,सबसे नज़दीकी रोज़मर्रा के वाक्य,ai_draft
+key_intro,Type any sentence. The app picks out the words it has signs for and shows those signs in your order.,"कोई भी वाक्य लिखें। ऐप उन शब्दों को चुनता है जिनके संकेत उसके पास हैं, और उन्हें आपके लिखे क्रम में दिखाता है।",ai_draft
+key_placeholder,e.g. kal subah school jaana hai,जैसे: kal subah school jaana hai,ai_draft
+spinner_key,Finding key signs…,मुख्य संकेत खोजे जा रहे हैं…,ai_draft
+err_key,"This sentence could not be searched: it needs the live Param 2 service, and it was not saved in advance.","यह वाक्य खोजा नहीं जा सका: इसके लिए लाइव Param 2 सेवा चाहिए, और यह पहले से सहेजा नहीं गया था।",ai_draft
+no_key,No key signs found in this sentence. Try single words in the Find a sign tab.,इस वाक्य में कोई मुख्य संकेत नहीं मिला। “संकेत खोजें” टैब में एक-एक शब्द आज़माएँ।,ai_draft
+key_note,"Beta. Key ideas only, not ISL grammar: each sign matches some of your words, shown in the order you typed. Words with no sign here are left out, and some matches may be wrong.","बीटा। सिर्फ़ मुख्य विचार, ISL व्याकरण नहीं: हर संकेत आपके कुछ शब्दों से मिलता है और आपके लिखे क्रम में दिखाया गया है। जिन शब्दों का संकेत यहाँ नहीं है वे छूट जाते हैं, और कुछ मिलान गलत हो सकते हैं।",ai_draft
+explore_intro,"Param 2 grouped all {n} signs into {k} groups by meaning alone (their vectors), without using our topic labels. Each group is named after its most central signs. Tap a sign to see it.","Param 2 ने सभी {n} संकेतों को सिर्फ़ अर्थ (उनके वेक्टर) के आधार पर {k} समूहों में बाँटा, हमारे विषय-लेबल इस्तेमाल किए बिना। हर समूह का नाम उसके सबसे केंद्रीय संकेतों पर है। कोई संकेत देखने के लिए उस पर टैप करें।",ai_draft
+explore_caption,{purity} of signs land in a group whose most common hand-made topic is their own (random grouping: {rand}). Groups are computed with k-means on saved vectors: no extra model call.,{purity} संकेत ऐसे समूह में हैं जिसका सबसे आम विषय उनका अपना विषय है (बेतरतीब समूहों में: {rand})। समूह सहेजे गए वेक्टरों पर k-means से बने हैं: कोई अतिरिक्त मॉडल कॉल नहीं।,ai_draft
+group_label,{names} … ({n} signs),{names} … ({n} संकेत),ai_draft
+offline_banner,"Offline demo mode: live search is switched off. Pick any of the {total} saved queries below. Their results are computed exactly as in live mode, from saved vectors.",ऑफ़लाइन डेमो मोड: लाइव खोज बंद है। नीचे दी गई {total} सहेजी गई खोजों में से कोई भी चुनें। उनके नतीजे सहेजे गए वेक्टरों से ठीक लाइव मोड की तरह निकाले जाते हैं।,ai_draft
+down_banner,"Live search is not reachable right now (the Param 2 service did not answer). Pick any of the {total} saved queries below. Their results are computed exactly as in live mode, from saved vectors.",लाइव खोज अभी उपलब्ध नहीं है (Param 2 सेवा ने जवाब नहीं दिया)। नीचे दी गई {total} सहेजी गई खोजों में से कोई भी चुनें। उनके नतीजे सहेजे गए वेक्टरों से ठीक लाइव मोड की तरह निकाले जाते हैं।,ai_draft
+saved_label,Saved queries,सहेजी गई खोजें,ai_draft
+saved_placeholder,Type to search the saved queries…,सहेजी गई खोजों में ढूँढने के लिए लिखें…,ai_draft
+about_body,"**Ishara Setu** helps hearing people find the Indian Sign Language (ISL) sign for an everyday word,
+typed in their own language. It covers **{n_signs} everyday signs** in 15 topics: family, food, health,
+time, numbers, transport, emergencies and more.
+
+**How it works.** Each sign has short texts: its English and Hindi label and a one-line meaning.
+Param 2 Embedding (BharatGen) turns your words and these texts into vectors, and the app shows the signs
+whose texts are closest in meaning. Param 2 is the only AI model used, and it never writes text.
+
+**Confidence.** Each result shows how close the match is. If nothing is close enough, the app says
+*No confident match* instead of guessing. ""Close but different"" lists signs with a nearby meaning,
+so you can check you picked the right one (for example *yesterday* and *tomorrow*, both ""kal"").
+
+**Everyday phrases.** 120 common sentences for home, school, the hospital, shops, travel and emergencies.
+Your whole sentence is matched to the closest one, and the app shows that phrase's key signs one by one.
+The sign order is **not certified**: ISL has its own grammar and no ISL expert has checked these sequences yet.
+
+**Key signs (beta).** For any other sentence, the app tries every one-, two- and three-word piece of it, keeps the
+pieces that clearly match a sign, and shows those signs in the order you typed. Key ideas only, not ISL grammar.
+
+**Explore by meaning.** All signs grouped by their Param 2 vectors with k-means (no topic labels used), so you can
+browse signs that are close in meaning.
+
+**Limits.** This is a word-level aid, not a translator: ISL has its own grammar. Regional sign variants
+exist. Hindi labels, meanings and the Hindi interface text were drafted with an AI coding assistant.
+Designed for Hindi, Hinglish, Marathi and English. Other Indian languages may work but are not verified.","**इशारा सेतु** सुनने वाले लोगों को अपनी भाषा में लिखे किसी रोज़मर्रा के शब्द का भारतीय सांकेतिक भाषा (ISL) संकेत
+खोजने में मदद करता है। इसमें 15 विषयों के **{n_signs} रोज़मर्रा के संकेत** हैं: परिवार, खाना, सेहत, समय, संख्याएँ,
+यातायात, आपातकाल और भी बहुत कुछ।
+
+**यह कैसे काम करता है।** हर संकेत के कुछ छोटे पाठ हैं: उसका अंग्रेज़ी और हिंदी नाम और एक पंक्ति का अर्थ।
+Param 2 Embedding (BharatGen) आपके शब्दों और इन पाठों को वेक्टर में बदलता है, और ऐप वे संकेत दिखाता है जिनके पाठ
+अर्थ में सबसे नज़दीक हैं। Param 2 ही इकलौता AI मॉडल है, और यह कोई पाठ नहीं लिखता।
+
+**भरोसा।** हर नतीजा बताता है कि मिलान कितना नज़दीकी है। अगर कुछ भी काफ़ी नज़दीक न हो, तो ऐप अंदाज़ा लगाने के बजाय
+*कोई पक्का मिलान नहीं* कहता है। ""मिलते-जुलते पर अलग"" में नज़दीकी अर्थ वाले संकेत दिखते हैं, ताकि आप सही संकेत चुन सकें
+(जैसे *बीता कल* और *आने वाला कल*, दोनों ""कल"")।
+
+**रोज़मर्रा के वाक्य।** घर, स्कूल, अस्पताल, दुकान, सफ़र और आपातकाल के 120 आम वाक्य। आपका पूरा वाक्य सबसे नज़दीकी
+वाक्य से मिलाया जाता है, और ऐप उस वाक्य के मुख्य संकेत एक-एक करके दिखाता है। संकेतों का क्रम **प्रमाणित नहीं** है
+(ISL word order not certified): ISL का अपना व्याकरण है और किसी ISL विशेषज्ञ ने अभी ये क्रम नहीं जाँचे हैं।
+
+**मुख्य संकेत (बीटा)।** किसी दूसरे वाक्य के लिए ऐप उसके हर एक, दो और तीन शब्दों के टुकड़े को आज़माता है, जो टुकड़े
+साफ़ तौर पर किसी संकेत से मिलते हैं उन्हें रखता है, और उन संकेतों को आपके लिखे क्रम में दिखाता है। सिर्फ़ मुख्य विचार,
+ISL व्याकरण नहीं।
+
+**अर्थ से खोजें।** सभी संकेत उनके Param 2 वेक्टरों के आधार पर k-means से समूहों में बँटे हैं (विषय-लेबल इस्तेमाल किए
+बिना), ताकि आप अर्थ में नज़दीकी संकेत देख सकें।
+
+**सीमाएँ।** यह शब्द-स्तर की मदद है, अनुवादक नहीं: ISL का अपना व्याकरण है। इलाक़े के हिसाब से संकेत अलग हो सकते हैं।
+हिंदी नाम, अर्थ और हिंदी इंटरफ़ेस के पाठ एक AI कोडिंग सहायक की मदद से लिखे गए हैं। हिंदी, हिंग्लिश, मराठी और अंग्रेज़ी
+के लिए बनाया गया है। दूसरी भारतीय भाषाएँ भी काम कर सकती हैं, पर उन्हें जाँचा नहीं गया है।",ai_draft
+try_example,Or try an example:,या कोई उदाहरण आज़माएँ:,ai_draft

@@ -3,3 +3,9 @@ headless = true
 
 [browser]
 gatherUsageStats = false
+
+# T20: one light theme for everyone, with a deep-saffron accent that passes WCAG AA (5.2:1 on white, and white text
+# on it). Streamlit's default red is 3.9:1 as text on the dark theme and 3.3:1 under white button text.
+[theme]
+base = "light"
+primaryColor = "#C2410C"

@@ -195,6 +195,30 @@ def check_phrases(r: Report, signs: pd.DataFrame):
     print(f"phrases: {len(p)} in {p.context.nunique()} contexts; phrase anchors: {len(pa)} rows in {len(files)} files")
 
 
+def check_ui_strings(r: Report):
+    import re
+    if not config.UI_STRINGS_CSV.exists():
+        r.err("data/ui_strings.csv is missing")
+        return
+    u = read_csv(config.UI_STRINGS_CSV)
+    if list(u.columns) != ["key", "en", "hi", "author"]:
+        r.err(f"ui_strings.csv columns {list(u.columns)} != ['key', 'en', 'hi', 'author']")
+        return
+    if u.key.duplicated().any():
+        r.err(f"ui_strings.csv: duplicate keys {head(u[u.key.duplicated()].key)}")
+    empty = u[(u.en.str.strip() == "") | (u.hi.str.strip() == "")].key
+    if len(empty):
+        r.err(f"ui_strings.csv: empty en or hi for {head(empty)}")
+    ph = lambda s: sorted(re.findall(r"\{(\w+)\}", s))
+    bad = [k for k, en, hi in zip(u.key, u.en, u.hi) if ph(en) != ph(hi)]
+    if bad:
+        r.err(f"ui_strings.csv: en and hi use different {{placeholders}} in {head(bad)}")
+    no_deva = [k for k, hi in zip(u.key, u.hi) if hi and not re.search("[\u0900-\u097F]", hi)]
+    if no_deva:
+        r.err(f"ui_strings.csv: hi text has no Devanagari in {head(no_deva)}")
+    print(f"ui strings: {len(u)} keys, en + hi")
+
+
 def check_index(r: Report):
     if not config.VECTORS_NPZ.exists():
         r.warn("cache/vectors.npz missing: run scripts/build_index.py")
@@ -219,6 +243,7 @@ def main():
         anchors = check_anchors(r, signs)
         check_phrases(r, signs)
         check_index(r)
+    check_ui_strings(r)
     if signs is not None:
         print(f"signs: {len(signs)} in {signs.category.nunique()} categories")
     if anchors is not None:

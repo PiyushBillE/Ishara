@@ -57,6 +57,12 @@ in numpy). Our topic labels are not used. Each group is named after its most cen
 - 63% of signs land in a group whose most common hand-made topic is their own, against 18% for a random grouping.
 - It uses the saved vectors only: **no extra model call**.
 
+**Made for phones, in English or Hindi.**
+- A switch at the top changes the whole interface to Hindi. All UI text comes from `data/ui_strings.csv` (72 strings, English + Hindi), never from a model.
+- A **Large text** switch raises body text to 20 px.
+- Example queries are chips that wrap on a narrow screen, below the input box.
+- Every text passes the WCAG AA contrast ratio of 4.5:1, measured in the browser: lowest 5.2:1, captions 8:1, body 13.7:1.
+
 Tamil, Bengali and other Indian languages may also work through Param 2's cross-lingual matching,
 but **they have not been verified** by native speakers.
 
@@ -169,7 +175,7 @@ Audit of commit `6dddde6`: all checks passed. Output of `python scripts/audit_mo
   home, feelings, weather, actions, and questions and replies.
   - We picked them from an everyday-word list and matched them to ISLRTC file names by rule (`scripts/select_signs.py`).
   - Duplicate candidates were reviewed.
-- **Labels, meanings and anchors.** The Hindi labels, one-line meanings and all 1,944 multilingual anchor texts were
+- **Labels, meanings, anchors and the Hindi interface.** The Hindi labels, one-line meanings, all 1,944 multilingual anchor texts and the Hindi UI strings were
   **drafted with an AI coding assistant (Claude Code)**. They are marked `author=ai_draft` in the data and are not yet
   reviewed by native speakers. Param 2 is the only model at run time; the assistant was used only to write code and draft data files.
 - **Libraries:** Streamlit, NumPy, pandas, Requests, python-dotenv, RapidFuzz, Matplotlib.

@@ -58,3 +58,4 @@ FAKE_EMBED = os.getenv("FAKE_EMBED") == "1"
 OFFLINE = os.getenv("OFFLINE") == "1"
 
 DEMO_QUERIES_CSV = DATA_DIR / "demo_queries.csv"   # saved showcase queries, prewarmed into the cache (T15)
+UI_STRINGS_CSV = DATA_DIR / "ui_strings.csv"     # all UI text, English + Hindi (T20)
