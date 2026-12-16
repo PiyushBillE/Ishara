@@ -257,6 +257,31 @@ latency (median 3.4 s per live query); error analysis.
 - **Purpose:** this tool helps hearing people take a first step. It doesn't replace learning ISL, Deaf teachers or
   interpreters. Deaf ISL users are the experts on their language.
 
+## Future implementations
+
+What we would add with no hackathon constraints (time, the Param-2-only model rule, storage, reviewers). None of this is built yet.
+
+- **Our own copy of the whole ISLRTC dictionary.** Today every video plays from ISLRTC's public Google Drive folder:
+  15,463 videos, about **255 GB**. Storing all of them ourselves would end the dependence on Google Drive: faster
+  playback, clean phone video without Google's player controls, loop and slow-motion, and no outages when Drive is busy.
+  (We tried copying just our 624 clips on 17 Dec, but Google's per-file download quota on ISLRTC's popular files blocked it.)
+- **Speak instead of type.** An AI speech recognizer for Indian languages would turn what you say into text in that
+  language (Hindi speech → Hindi text, Tamil speech → Tamil text), which then goes into the same search. This needs a
+  speech model, which this hackathon's rules don't allow, so it is future work.
+- **Every sign, not 624.** Index all ~10,000 distinct ISLRTC signs, with the same multilingual anchors.
+- **Reviewed by the people who know.** Native speakers check every label and anchor, Deaf ISL users and ISLRTC experts check
+  the sign choices and regional variants, and real users write the test set instead of an AI.
+- **Real ISL sentences.** Work with ISL linguists so whole sentences come out in ISL word order, not word-by-word key signs.
+- **The other direction: sign to text.** Use the phone camera to recognize a sign and show the word, so Deaf and hearing
+  people can both start the conversation.
+- **More languages, verified.** Native-speaker testing for Tamil, Bengali, Telugu, Gujarati, Kannada, Malayalam, Punjabi,
+  Odia, Urdu and others, including typing them in English letters.
+- **Our own Param 2 server.** Self-host Param 2 Embedding so searches are fast and don't depend on a shared API.
+- **Works offline as a phone app.** A home-screen app that keeps your recent and saved signs on the phone, for places with
+  poor internet such as hospitals and trains.
+- **Learn mode.** A sign of the day, flashcards and short quizzes built from the same dictionary.
+- **"Wrong sign?" button.** Let users flag bad matches so reviewers can fix the anchors (without touching the test set).
+
 ## Run locally
 
 ```powershell
