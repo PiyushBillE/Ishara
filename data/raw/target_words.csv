@@ -477,3 +477,81 @@ box,,home,डिब्बा,container with flat sides
 candle,,home,मोमबत्ती,wax stick that burns for light
 scissors,,home,कैंची,tool for cutting paper or cloth
 ladder,,home,सीढ़ी,frame with steps to climb up
+hair,,body,बाल,strands that grow on the head
+face,,body,चेहरा,front of the head
+lips,,body,होंठ,soft edges of the mouth
+tongue,,body,जीभ,soft part inside the mouth used to taste
+neck,,body,गर्दन,part joining the head to the body
+throat,,body,गला,inside of the neck
+shoulder,,body,कंधा,top of the arm where it joins the body
+arm,,body,बाँह,part of the body from shoulder to hand
+thumb,,body,अँगूठा,short thick finger
+knee,,body,घुटना,joint in the middle of the leg
+foot,,body,पैर,part of the leg you stand on
+skin,,body,त्वचा,outer covering of the body
+bone,,body,हड्डी,hard part inside the body
+wound,,health,घाव,injury where the skin is cut
+burn,,health,जलना,injury from fire or heat
+bleeding,,health,ख़ून बहना,blood coming out of the body
+swelling,,health,सूजन,part of the body becoming bigger after injury
+cancer,,health,कैंसर,serious disease where cells grow wrongly
+diabetes,,health,मधुमेह,disease with too much sugar in the blood
+blood pressure,,health,रक्तचाप,force of blood in the body
+heart attack,,health,दिल का दौरा,sudden failure of the heart
+asthma,,health,दमा,illness that makes breathing hard
+dengue,,health,डेंगू,fever spread by mosquitoes
+mask,,health,मास्क,cover for the nose and mouth
+vaccine,,health,टीका,medicine that protects against a disease
+operation,,health,ऑपरेशन,surgery in a hospital
+bandage,,health,पट्टी,cloth wrapped around a wound
+toothache,,health,दाँत दर्द,pain in a tooth
+backache,,health,कमर दर्द,pain in the back
+patient,,health,मरीज़,person who is ill and treated by a doctor
+weak,,health,कमज़ोर,without much strength
+zoo,,places,चिड़ियाघर,place where wild animals are kept for people to see
+beach,,places,समुद्र तट,sandy land next to the sea
+farm,,places,खेत,land for growing crops
+factory,,places,कारख़ाना,building where things are made
+jail,,places,जेल,place where criminals are kept
+court,,places,अदालत,place where judges decide cases
+railway station,,places,रेलवे स्टेशन,place where trains stop
+bridge,,places,पुल,road built over a river
+restaurant,,places,रेस्टोरेंट,place where you buy and eat meals
+pharmacy,,places,दवा की दुकान,shop that sells medicines
+university,,places,विश्वविद्यालय,place for higher studies after college
+ship,,transport,जहाज़,large boat that crosses the sea
+helicopter,,transport,हेलीकॉप्टर,aircraft with spinning blades on top
+truck,,transport,ट्रक,large vehicle for carrying goods
+tractor,,transport,ट्रैक्टर,farm vehicle that pulls heavy loads
+metro,,transport,मेट्रो,city train that often runs underground
+helmet,,transport,हेलमेट,hard hat worn on a motorbike
+journey,,transport,यात्रा,going from one place to another
+passport,,transport,पासपोर्ट,document needed to travel abroad
+luggage,,transport,सामान,bags you take when travelling
+english,,school,अंग्रेज़ी,the English language
+hindi,,school,हिंदी,the Hindi language
+science,,school,विज्ञान,study of nature and how things work
+history,,school,इतिहास,study of the past
+music,,school,संगीत,sounds made by singing or playing instruments
+dance,,school,नाच,moving the body to music
+sports,,school,खेल-कूद,"games like running, football and cricket"
+game,,school,खेल,activity you play for fun
+cricket,,school,क्रिकेट,bat-and-ball game popular in India
+football,,school,फ़ुटबॉल,game where you kick a ball into a goal
+test,,school,परीक्षा,short exam
+result,,school,परिणाम,marks announced after an exam
+notebook,,school,कॉपी,book of blank pages for writing
+farmer,,work,किसान,person who grows crops
+labourer,,work,मज़दूर,person who does hard physical work
+carpenter,,work,बढ़ई,person who makes things from wood
+plumber,,work,प्लंबर,person who fixes water pipes
+electrician,,work,बिजली मिस्त्री,person who fixes electric wiring
+tailor,,work,दर्ज़ी,person who sews clothes
+barber,,work,नाई,person who cuts hair
+mechanic,,work,मिस्त्री,person who repairs vehicles and machines
+engineer,,work,इंजीनियर,person who designs machines or buildings
+lawyer,,work,वकील,person who helps people with the law
+soldier,,work,सैनिक,person who serves in the army
+manager,,work,मैनेजर,person in charge of others at work
+guard,,work,चौकीदार,person who protects a building
+shopkeeper,,work,दुकानदार,person who runs a shop

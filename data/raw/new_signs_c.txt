@@ -1,0 +1,79 @@
+# word|category|gloss_hi|meaning_en|mr gloss|hinglish gloss|hi example|hinglish example|mr example|en example   (ai_draft, Claude)
+hair|body|बाल|strands that grow on the head|केस|baal|मेरे बाल लंबे हैं|baal katwane hain|केस विंचर|I need a haircut
+face|body|चेहरा|front of the head|चेहरा|chehra|चेहरा धो लो|chehre pe chot|चेहरा धू|wash your face
+lips|body|होंठ|soft edges of the mouth|ओठ|honth|होंठ फट गए हैं|honthon pe cream|ओठ फुटले|my lips are dry and cracked
+tongue|body|जीभ|soft part inside the mouth used to taste|जीभ|jeebh|जीभ दिखाओ|jeebh jal gayi|जीभ भाजली|show me your tongue
+neck|body|गर्दन|part joining the head to the body|मान|gardan|गर्दन में दर्द है|gardan akad gayi|मान दुखते|my neck hurts
+throat|body|गला|inside of the neck|घसा|gala|गला ख़राब है|gale mein kharash|घसा दुखतो|I have a sore throat
+shoulder|body|कंधा|top of the arm where it joins the body|खांदा|kandha|कंधे पर बैग|kandhe mein dard|खांदा दुखतो|pain in my shoulder
+arm|body|बाँह|part of the body from shoulder to hand|दंड|baanh|बाँह में चोट लगी|baazu toot gaya|हाताला लागले|I hurt my arm
+thumb|body|अँगूठा|short thick finger|अंगठा|angootha|अँगूठे पर चोट|angootha lagao|अंगठा दाखव|put your thumb here
+knee|body|घुटना|joint in the middle of the leg|गुडघा|ghutna|घुटनों में दर्द है|ghutna chhil gaya|गुडघा दुखतो|my knees hurt
+foot|body|पैर|part of the leg you stand on|पाय|pair|पैर में मोच आ गई|pair mein chhaala|पाय मुरगळला|I twisted my foot
+skin|body|त्वचा|outer covering of the body|त्वचा|chamdi|त्वचा पर दाने|skin sookhi hai|त्वचा कोरडी आहे|dry skin
+bone|body|हड्डी|hard part inside the body|हाड|haddi|हड्डी टूट गई|haddi mein dard|हाड मोडले|a broken bone
+wound|health|घाव|injury where the skin is cut|खोल जखम|ghaav|घाव पर दवा लगाओ|ghaav gehra hai|जखम भरली नाही|clean the wound
+burn|health|जलना|injury from fire or heat|भाजणे|jal gaya|हाथ जल गया|garam tel se jal gaya|हात भाजला|I burnt my hand on the stove
+bleeding|health|ख़ून बहना|blood coming out of the body|रक्तस्राव|khoon nikal raha hai|बहुत ख़ून बह रहा है|khoon ruk nahi raha|रक्त वाहते आहे|the bleeding won't stop
+swelling|health|सूजन|part of the body becoming bigger after injury|सूज|soojan|पैर में सूजन है|haath sooj gaya|पायाला सूज आली|swelling on my ankle
+cancer|health|कैंसर|serious disease where cells grow wrongly|कर्करोग|cancer|कैंसर का इलाज|cancer ki jaanch|कर्करोगावर उपचार|cancer treatment
+diabetes|health|मधुमेह|disease with too much sugar in the blood|मधुमेह|sugar ki bimari|मुझे मधुमेह है|papa ko sugar hai|मला मधुमेह आहे|I am diabetic
+blood pressure|health|रक्तचाप|force of blood in the body|रक्तदाब|BP|मेरा रक्तचाप बढ़ा हुआ है|BP check karwao|रक्तदाब तपासा|check my blood pressure
+heart attack|health|दिल का दौरा|sudden failure of the heart|हृदयविकाराचा झटका|heart attack|उन्हें दिल का दौरा पड़ा|heart attack aaya hai|त्यांना हार्ट अटॅक आला|he is having a heart attack
+asthma|health|दमा|illness that makes breathing hard|दमा|dama|दमे का पंप|saans phool rahi hai|दम्याचा त्रास|I have asthma, I need my inhaler
+dengue|health|डेंगू|fever spread by mosquitoes|डेंग्यू|dengue|डेंगू की जाँच|dengue ho gaya|डेंग्यू ताप|dengue fever
+mask|health|मास्क|cover for the nose and mouth|मास्क|mask|मास्क पहनो|mask lagao|मास्क घाला|wear a mask
+vaccine|health|टीका|medicine that protects against a disease|लस|teeka|बच्चे को टीका लगवाओ|teeka lagwana hai|लस घेतली|get vaccinated
+operation|health|ऑपरेशन|surgery in a hospital|शस्त्रक्रिया|operation|कल मेरा ऑपरेशन है|operation theatre|शस्त्रक्रिया झाली|she needs an operation
+bandage|health|पट्टी|cloth wrapped around a wound|पट्टी|patti|घाव पर पट्टी बाँधो|patti badlo|पट्टी बांध|put a bandage on it
+toothache|health|दाँत दर्द|pain in a tooth|दातदुखी|daant dard|मेरे दाँत में दर्द है|daant dukh raha hai|दात दुखतो|I have a toothache
+backache|health|कमर दर्द|pain in the back|पाठदुखी|kamar dard|कमर में दर्द है|peeth dukh rahi hai|पाठ दुखते|my back hurts
+patient|health|मरीज़|person who is ill and treated by a doctor|रुग्ण|mareez|मरीज़ को आराम चाहिए|mareez kahan hai|रुग्णाला भेटायचे आहे|visit the patient
+weak|health|कमज़ोर|without much strength|अशक्त|kamzor|बुख़ार के बाद कमज़ोरी|bahut kamzor lag raha hai|मला अशक्त वाटते|I feel weak
+zoo|places|चिड़ियाघर|place where wild animals are kept for people to see|प्राणीसंग्रहालय|chidiyaghar|बच्चों को चिड़ियाघर ले चलो|zoo mein sher dekha|प्राणीसंग्रहालयात जाऊ|a trip to the zoo
+beach|places|समुद्र तट|sandy land next to the sea|समुद्रकिनारा|beach|शाम को समुद्र तट चलें|beach pe ghoomna|चौपाटीवर जाऊ|let's go to the beach
+farm|places|खेत|land for growing crops|शेत|khet|किसान खेत में काम करता है|khet mein gehun|शेतात काम|work on the farm
+factory|places|कारख़ाना|building where things are made|कारखाना|factory|वह कारख़ाने में काम करता है|factory ki shift|कारखान्यात नोकरी|a car factory
+jail|places|जेल|place where criminals are kept|तुरुंग|jail|चोर को जेल हुई|jail bhej diya|त्याला तुरुंगात टाकले|he went to jail
+court|places|अदालत|place where judges decide cases|न्यायालय|court|कल अदालत में सुनवाई है|court ka case|न्यायालयात खटला|a case in court
+railway station|places|रेलवे स्टेशन|place where trains stop|रेल्वे स्टेशन|railway station|रेलवे स्टेशन कितनी दूर है|station se train pakdo|रेल्वे स्टेशनवर ये|meet me at the railway station
+bridge|places|पुल|road built over a river|पूल|pul|नदी पर पुल|pul paar karo|पूल ओलांड|cross the bridge
+restaurant|places|रेस्टोरेंट|place where you buy and eat meals|उपहारगृह|restaurant|आज रेस्टोरेंट में खाएँगे|hotel mein khana khaate hain|आज बाहेर जेवायला जाऊ|dinner at a restaurant
+pharmacy|places|दवा की दुकान|shop that sells medicines|औषधाचे दुकान|medical store|दवा की दुकान कहाँ है|chemist ki dukaan|मेडिकल दुकान|is there a pharmacy nearby
+university|places|विश्वविद्यालय|place for higher studies after college|विद्यापीठ|university|वह विश्वविद्यालय में पढ़ती है|university admission|विद्यापीठात शिकतो|she studies at the university
+ship|transport|जहाज़|large boat that crosses the sea|जहाज|jahaaz|जहाज़ समुद्र में है|paani ka jahaaz|जहाज बंदरात आले|a big ship
+helicopter|transport|हेलीकॉप्टर|aircraft with spinning blades on top|हेलिकॉप्टर|helicopter|हेलीकॉप्टर उतर रहा है|helicopter se bachaav|हेलिकॉप्टर आले|a rescue helicopter
+truck|transport|ट्रक|large vehicle for carrying goods|ट्रक|truck|ट्रक में सामान|truck driver|ट्रक उलटला|a truck full of goods
+tractor|transport|ट्रैक्टर|farm vehicle that pulls heavy loads|ट्रॅक्टर|tractor|किसान का ट्रैक्टर|tractor chalao|ट्रॅक्टरने नांगरणी|a tractor in the field
+metro|transport|मेट्रो|city train that often runs underground|मेट्रो|metro|मेट्रो से ऑफ़िस जाता हूँ|metro card recharge|मेट्रोने जा|take the metro
+helmet|transport|हेलमेट|hard hat worn on a motorbike|हेल्मेट|helmet|हेलमेट पहनकर चलाओ|helmet zaroori hai|हेल्मेट घाल|wear a helmet on the bike
+journey|transport|यात्रा|going from one place to another|प्रवास|safar|यात्रा कैसी रही|lamba safar|प्रवास छान झाला|how was your journey
+passport|transport|पासपोर्ट|document needed to travel abroad|पारपत्र|passport|मेरा पासपोर्ट खो गया|passport banwana hai|पासपोर्ट हरवला|I lost my passport
+luggage|transport|सामान|bags you take when travelling|सामान|saaman|मेरा सामान कहाँ है|saaman bhaari hai|सामान उचल|my luggage is missing
+english|school|अंग्रेज़ी|the English language|इंग्रजी|angrezi|मुझे अंग्रेज़ी नहीं आती|english bolo|मला इंग्रजी येते|do you speak English
+hindi|school|हिंदी|the Hindi language|हिंदी|hindi|हिंदी में बात करो|hindi aati hai|हिंदीत बोल|speak in Hindi
+science|school|विज्ञान|study of nature and how things work|विज्ञान|science|विज्ञान की कक्षा|science ka paper|विज्ञानाचा तास|science class
+history|school|इतिहास|study of the past|इतिहास|itihaas|इतिहास की किताब|history padhni hai|इतिहासाचा अभ्यास|a history lesson
+music|school|संगीत|sounds made by singing or playing instruments|संगीत|sangeet|संगीत सुनना पसंद है|gaana bajao|संगीत ऐकतो|I love music
+dance|school|नाच|moving the body to music|नाच|naachna|शादी में नाचेंगे|dance karo|नाच कर|let's dance
+sports|school|खेल-कूद|games like running, football and cricket|क्रीडा|khel kood|मुझे खेल-कूद पसंद है|sports day|शाळेत क्रीडा दिन|sports day at school
+game|school|खेल|activity you play for fun|खेळ|khel|चलो कोई खेल खेलें|game khelna hai|खेळ खेळूया|let's play a game
+cricket|school|क्रिकेट|bat-and-ball game popular in India|क्रिकेट|cricket|भारत का क्रिकेट मैच|cricket khelne chalo|क्रिकेटचा सामना|watch the cricket match
+football|school|फ़ुटबॉल|game where you kick a ball into a goal|फुटबॉल|football|फ़ुटबॉल खेलेंगे|football match|फुटबॉल खेळ|play football
+test|school|परीक्षा|short exam|चाचणी|test|कल गणित का टेस्ट है|test ki taiyaari|उद्या चाचणी आहे|a test tomorrow
+result|school|परिणाम|marks announced after an exam|निकाल|result|परीक्षा का परिणाम आया|result kab aayega|निकाल लागला|exam results are out
+notebook|school|कॉपी|book of blank pages for writing|वही|copy|कॉपी में लिखो|nayi copy chahiye|वहीत लिही|write in your notebook
+farmer|work|किसान|person who grows crops|शेतकरी|kisaan|किसान खेत जोतता है|kisaan ki fasal|शेतकरी शेतात आहे|the farmer grows wheat
+labourer|work|मज़दूर|person who does hard physical work|मजूर|mazdoor|मज़दूरों को मज़दूरी दो|mazdoor kaam pe|मजूर काम करतात|daily wage labourer
+carpenter|work|बढ़ई|person who makes things from wood|सुतार|badhai|बढ़ई कुर्सी बना रहा है|carpenter bulao|सुताराला बोलाव|call the carpenter
+plumber|work|प्लंबर|person who fixes water pipes|प्लंबर|plumber|नल ठीक करने प्लंबर बुलाओ|plumber ka number|प्लंबर बोलाव|the plumber fixed the leak
+electrician|work|बिजली मिस्त्री|person who fixes electric wiring|वायरमन|electrician|पंखा ठीक करने बिजली मिस्त्री|electrician bulao|वायरमनला बोलाव|call an electrician
+tailor|work|दर्ज़ी|person who sews clothes|शिंपी|darzi|दर्ज़ी से कुर्ता सिलवाओ|darzi ke paas naap|शिंप्याकडे कपडे|the tailor stitched my shirt
+barber|work|नाई|person who cuts hair|न्हावी|naai|नाई से बाल कटवाओ|naai ki dukaan|न्हाव्याकडे जा|go to the barber
+mechanic|work|मिस्त्री|person who repairs vehicles and machines|मेकॅनिक|mistri|गाड़ी मिस्त्री को दिखाओ|mechanic bulao|मेकॅनिककडे गाडी|the mechanic fixed my bike
+engineer|work|इंजीनियर|person who designs machines or buildings|अभियंता|engineer|मेरा भाई इंजीनियर है|engineering padhta hai|तो अभियंता आहे|she is an engineer
+lawyer|work|वकील|person who helps people with the law|वकील|vakeel|वकील से सलाह लो|vakeel saab|वकिलाचा सल्ला|I need a lawyer
+soldier|work|सैनिक|person who serves in the army|सैनिक|fauji|सैनिक सीमा पर है|fauj mein bharti|सैनिक देशाचे रक्षण करतात|a brave soldier
+manager|work|मैनेजर|person in charge of others at work|व्यवस्थापक|manager|मैनेजर से बात करो|manager sahab|व्यवस्थापकाला भेट|I want to talk to the manager
+guard|work|चौकीदार|person who protects a building|पहारेकरी|chowkidaar|गेट पर चौकीदार है|guard ko bolo|पहारेकऱ्याला विचार|ask the security guard
+shopkeeper|work|दुकानदार|person who runs a shop|दुकानदार|dukaandaar|दुकानदार से पूछो|dukaanwale bhaiya|दुकानदाराला विचार|ask the shopkeeper
