@@ -1,0 +1,79 @@
+# word|category|gloss_hi|meaning_en|mr gloss|hinglish gloss|hi example|hinglish example|mr example|en example   (ai_draft, Claude)
+big|describing|बड़ा|large in size|मोठा|bada|बड़ा घर|bahut bada hai|मोठे झाड|a big house
+small|describing|छोटा|little in size|लहान|chhota|छोटा बच्चा|chhota sa kamra|लहान पिशवी|a small room
+long|describing|लंबा|great in length|लांब|lamba|लंबा रास्ता|lambe baal|लांब रस्ता|a long road
+short|describing|छोटा कद|small in length or height|आखूड|naata|उसका कद छोटा है|chhoti si baat|तो बुटका आहे|a short pencil
+tall|describing|ऊँचा|high, of great height|उंच|lamba aadmi|वह बहुत लंबा है|ooncha building|तो उंच आहे|a tall man
+heavy|describing|भारी|weighing a lot|जड|bhaari|यह बैग भारी है|bhaari saaman|पिशवी जड आहे|this box is heavy
+hard|describing|सख़्त|firm, not soft|कडक|sakht|पत्थर सख़्त होता है|roti kadak hai|कडक भाकरी|hard as a rock
+new|describing|नया|recently made or bought|नवीन|naya|नया फ़ोन लिया|naye kapde|नवीन घर|a brand new car
+beautiful|describing|सुंदर|very nice to look at|सुंदर|sundar|बहुत सुंदर जगह|kitni sundar ladki|सुंदर फूल|what a beautiful view
+ugly|describing|बदसूरत|not nice to look at|कुरूप|badsoorat|बदसूरत इमारत|bekaar dikhta hai|कुरूप चित्र|an ugly building
+rich|describing|अमीर|having a lot of money|श्रीमंत|ameer|अमीर आदमी|bahut paisewala|श्रीमंत माणूस|a rich family
+poor|describing|ग़रीब|having very little money|गरीब|gareeb|ग़रीबों की मदद करो|gareeb parivaar|गरीब लोक|help the poor
+full|describing|भरा हुआ|with no space left|भरलेला|bhara hua|बस पूरी भरी हुई है|pet bhar gaya|बाटली भरली|the bus is full
+same|describing|एक जैसा|exactly alike|सारखा|ek jaisa|दोनों एक जैसे हैं|same hi hai|दोन्ही सारखे आहेत|they look the same
+different|describing|अलग|not the same|वेगळा|alag|यह अलग है|bilkul alag|हे वेगळे आहे|a different colour
+easy|describing|आसान|not difficult|सोपे|aasaan|यह सवाल आसान है|bahut aasaan hai|हे सोपे आहे|an easy question
+far|describing|दूर|a long way away|दूर|door|स्कूल बहुत दूर है|kitna door hai|गाव लांब आहे|is it far from here
+quiet|describing|शांत|making little or no noise|शांत|chup|शांत रहो|chup ho jao|शांत बस|please be quiet
+loud|describing|तेज़ आवाज़|making a lot of noise|मोठा आवाज|zor se|आवाज़ बहुत तेज़ है|gaana dheema karo|आवाज कमी कर|the music is too loud
+jump|actions|कूदना|push yourself off the ground into the air|उडी मारणे|koodna|बच्चा कूद रहा है|upar kood|उडी मार|jump over the puddle
+swim|actions|तैरना|move through water using arms and legs|पोहणे|tairna|मुझे तैरना आता है|tairna seekhna hai|मला पोहता येते|can you swim
+sing|actions|गाना|make music with your voice|गाणे म्हणणे|gaana gaana|एक गाना गाओ|wo achha gaati hai|गाणे म्हण|sing a song
+climb|actions|चढ़ना|go up something using hands and feet|चढणे|chadhna|पेड़ पर चढ़ो|seedhi chadh ja|झाडावर चढ|climb the tree
+throw|actions|फेंकना|send something through the air with your hand|फेकणे|phenkna|गेंद फेंको|kachra mat phenko|चेंडू फेक|throw the ball
+catch|actions|पकड़ना|take hold of something moving|झेलणे|pakadna|गेंद पकड़ो|chor ko pakdo|चेंडू झेल|catch the ball
+push|actions|धक्का देना|press something away from you|ढकलणे|dhakka dena|गाड़ी को धक्का दो|dhakka mat do|गाडीला धक्का दे|push the door
+pull|actions|खींचना|move something towards you|ओढणे|kheenchna|रस्सी खींचो|zor se kheencho|दोरी ओढ|pull the rope
+cut|actions|काटना|divide with a knife or scissors|कापणे|kaatna|सब्ज़ी काटो|kaagaz kaat do|भाजी कापा|cut the vegetables
+break|actions|तोड़ना|make something come apart|तोडणे|todna|गिलास मत तोड़ो|kisne toda|काच फोडली|don't break it
+hit|actions|मारना|strike with the hand or a stick|मारणे|maarna|उसने मुझे मारा|maaro mat|त्याने मला मारले|he hit me
+kick|actions|लात मारना|hit with the foot|लाथ मारणे|laat maarna|गेंद को लात मारो|laat mat maaro|चेंडूला लाथ मार|kick the ball
+bite|actions|काटना (दाँत से)|cut with the teeth|चावणे|daant se kaatna|कुत्ते ने काट लिया|machchhar ne kaata|कुत्रा चावला|the dog bit me
+lift|actions|उठाना|raise something up|उचलणे|uthaana|यह डिब्बा उठाओ|bhaari saaman uthao|पेटी उचल|lift the box
+search|actions|खोजना|look carefully for something|शोधणे|dhoondhna|चाबी खोज रहा हूँ|sab jagah dhoondha|किल्ली शोधतो आहे|searching for my keys
+find|actions|ढूँढ लेना|discover something you were looking for|सापडणे|mil gaya|मेरा फ़ोन मिल गया|chaabi mil gayi|पाकीट सापडले|I found my phone
+lose|actions|खोना|be unable to find something|हरवणे|kho dena|मैंने अपनी चाबी खो दी|paise kho gaye|माझी पिशवी हरवली|don't lose your ticket
+win|actions|जीतना|come first in a game or contest|जिंकणे|jeetna|भारत मैच जीत गया|hum jeet gaye|आम्ही जिंकलो|we won the match
+try|actions|कोशिश करना|make an attempt|प्रयत्न करणे|koshish|फिर से कोशिश करो|koshish karta hoon|पुन्हा प्रयत्न कर|try again
+wear|actions|पहनना|have clothes on your body|घालणे|pehenna|गरम कपड़े पहनो|kya pehnu|कपडे घाल|wear warm clothes
+draw|actions|चित्र बनाना|make a picture with a pencil|चित्र काढणे|drawing banana|एक चित्र बनाओ|ghar ki drawing|चित्र काढ|draw a picture
+send|actions|भेजना|make something go to someone|पाठवणे|bhejna|मुझे संदेश भेजो|photo bhej do|मला मेसेज पाठव|send me a message
+receive|actions|प्राप्त करना|get something sent to you|मिळणे|mil jaana|पार्सल मिल गया|paise mil gaye|पत्र मिळाले|I received your letter
+borrow|actions|उधार लेना|take something to use and give back later|उसने घेणे|udhaar lena|उससे किताब उधार ली|thode paise udhaar do|पुस्तक उसने घेतले|can I borrow your pen
+return|actions|लौटाना|give back|परत करणे|lautaana|किताब लौटा दो|paise wapas karo|पुस्तक परत कर|return the book tomorrow
+share|actions|बाँटना|give part of something to others|वाटून घेणे|baantna|खाना बाँटकर खाओ|share karo bhai|खाऊ वाटून खा|share your food
+steal|actions|चुराना|take something that is not yours|चोरणे|churaana|किसी ने मेरा फ़ोन चुरा लिया|kisi ne bag chura liya|पैसे चोरले|someone stole my bag
+promise|actions|वादा|say you will surely do something|वचन|vaada|पक्का वादा करो|promise karta hoon|मी वचन देतो|I promise I will come
+allow|actions|इजाज़त देना|let someone do something|परवानगी देणे|ijaazat|क्या मुझे अंदर जाने की इजाज़त है|permission do|मला परवानगी द्या|are we allowed to enter
+visit|actions|मिलने जाना|go to see a person or place|भेट देणे|milne jaana|दादी से मिलने जाएँगे|ghoomne jaana hai|आजीला भेटायला जाऊ|visit grandma on Sunday
+die|actions|मरना|stop living|मरणे|marna|पौधा मर गया|wo mar gaye|झाड मेले|the plant died
+dream|actions|सपना|pictures in your mind while sleeping|स्वप्न|sapna|मैंने एक सपना देखा|bura sapna aaya|मला स्वप्न पडले|I had a strange dream
+believe|actions|विश्वास करना|think something is true|विश्वास ठेवणे|yakeen|मुझ पर विश्वास करो|yakeen nahi hota|माझ्यावर विश्वास ठेव|I believe you
+explain|actions|समझाना|make something clear to someone|समजावणे|samjhaana|मुझे ठीक से समझाओ|dobara samjhao|मला समजावून सांग|please explain again
+jealous|feelings|ईर्ष्यालु|unhappy because someone has what you want|मत्सरी|jalan|उसे मुझसे जलन होती है|jealous mat ho|त्याला मत्सर वाटतो|she is jealous of her sister
+honest|feelings|ईमानदार|always telling the truth|प्रामाणिक|imaandaar|वह ईमानदार आदमी है|sachcha insaan|तो प्रामाणिक आहे|an honest person
+polite|feelings|विनम्र|speaking and acting nicely to others|नम्र|vinamra|विनम्रता से बात करो|tameez se bolo|नम्रपणे बोल|be polite to elders
+rude|feelings|बदतमीज़|not polite|उद्धट|badtameez|वह बहुत बदतमीज़ है|badtameezi mat karo|उद्धटपणे बोलू नको|don't be rude
+clever|feelings|होशियार|quick to learn and understand|हुशार|hoshiyaar|बहुत होशियार बच्चा|tez dimaag|हुशार मुलगा|a clever girl
+calm|feelings|शांत मन|not worried or angry|निवांत|shaant raho|शांत हो जाओ|tension mat lo, shaant raho|शांत राहा|stay calm
+nervous|feelings|घबराया हुआ|a bit afraid and worried|घाबरलेला|ghabraahat|इंटरव्यू से पहले घबराहट|ghabra raha hoon|मला धडधड होते|I feel nervous before the exam
+confused|feelings|उलझन में|not able to understand|गोंधळलेला|confuse|मैं उलझन में हूँ|samajh nahi aa raha|मी गोंधळलो|I am confused
+trust|feelings|भरोसा|believe someone is good and honest|भरवसा|bharosa|मुझे तुम पर भरोसा है|bharosa rakho|माझा तुझ्यावर भरवसा आहे|I trust you
+weekend|time|सप्ताहांत|Saturday and Sunday|आठवड्याची सुट्टी|weekend|इस सप्ताहांत क्या कर रहे हो|weekend pe ghoomenge|शनिवार-रविवार सुट्टी|plans for the weekend
+past|time|अतीत|time that has gone|भूतकाळ|beeta hua|बीती बातें भूल जाओ|purani baat|भूतकाळ विसर|in the past
+future|time|भविष्य|time that is still to come|भविष्य|bhavishya|बच्चों का भविष्य|aage ka socho|भविष्याचा विचार|plan for the future
+never|time|कभी नहीं|not at any time|कधीच नाही|kabhi nahi|मैं कभी झूठ नहीं बोलता|kabhi nahi jaunga|मी कधीच जाणार नाही|I will never forget
+sometimes|time|कभी-कभी|at some times, not always|कधी कधी|kabhi kabhi|कभी-कभी सिर दर्द होता है|kabhi kabhi milte hain|कधी कधी पाऊस येतो|sometimes I walk to work
+soon|time|जल्दी ही|in a short time from now|लवकरच|jaldi hi|मैं जल्दी ही आऊँगा|bas aa raha hoon|मी लवकरच येतो|see you soon
+loan|money|कर्ज़|money borrowed from a bank|कर्ज|loan|बैंक से कर्ज़ लिया|loan ki kist|बँकेचे कर्ज|a home loan
+tax|money|कर|money paid to the government|कर|tax|कर भरना ज़रूरी है|income tax|कर भरला|pay your taxes
+rent|money|किराया|money paid to live in someone's house|भाडे|kiraaya|इस महीने का किराया|makaan ka kiraya|घराचे भाडे|the rent is due
+fee|money|फ़ीस|money paid for a service or school|फी|fees|स्कूल की फ़ीस भरनी है|fees kitni hai|शाळेची फी|the school fee
+discount|money|छूट|lower price than usual|सवलत|discount|कुछ छूट दीजिए|discount milega kya|सवलत द्या|any discount on this
+escape|emergency|भाग निकलना|get away from danger|सुटका|bhaag nikalna|आग से बचकर भागो|jaldi bahar niklo|बाहेर पळा|escape through the back door
+poison|emergency|ज़हर|substance that can kill if eaten|विष|zeher|बच्चे ने ज़हर खा लिया|zehreela hai|विष पोटात गेले|he swallowed poison
+violence|emergency|हिंसा|hurting people with force|हिंसा|hinsa|घरेलू हिंसा की शिकायत|maar peet ho rahi hai|हिंसा थांबवा|report domestic violence
+drown|emergency|डूबना|die or nearly die under water|बुडणे|doobna|बच्चा पानी में डूब रहा है|koi doob raha hai|तो बुडतो आहे|someone is drowning
+touch|actions|छूना|put your hand on something|स्पर्श करणे|chhoona|इसे मत छुओ|haath mat lagao|याला हात लावू नको|do not touch the wire

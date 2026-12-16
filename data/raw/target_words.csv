@@ -555,3 +555,81 @@ soldier,,work,सैनिक,person who serves in the army
 manager,,work,मैनेजर,person in charge of others at work
 guard,,work,चौकीदार,person who protects a building
 shopkeeper,,work,दुकानदार,person who runs a shop
+big,,describing,बड़ा,large in size
+small,,describing,छोटा,little in size
+long,,describing,लंबा,great in length
+short,,describing,छोटा कद,small in length or height
+tall,,describing,ऊँचा,"high, of great height"
+heavy,,describing,भारी,weighing a lot
+hard,,describing,सख़्त,"firm, not soft"
+new,,describing,नया,recently made or bought
+beautiful,,describing,सुंदर,very nice to look at
+ugly,,describing,बदसूरत,not nice to look at
+rich,,describing,अमीर,having a lot of money
+poor,,describing,ग़रीब,having very little money
+full,,describing,भरा हुआ,with no space left
+same,,describing,एक जैसा,exactly alike
+different,,describing,अलग,not the same
+easy,,describing,आसान,not difficult
+far,,describing,दूर,a long way away
+quiet,,describing,शांत,making little or no noise
+loud,,describing,तेज़ आवाज़,making a lot of noise
+jump,,actions,कूदना,push yourself off the ground into the air
+swim,,actions,तैरना,move through water using arms and legs
+sing,,actions,गाना,make music with your voice
+climb,,actions,चढ़ना,go up something using hands and feet
+throw,,actions,फेंकना,send something through the air with your hand
+catch,,actions,पकड़ना,take hold of something moving
+push,,actions,धक्का देना,press something away from you
+pull,,actions,खींचना,move something towards you
+cut,,actions,काटना,divide with a knife or scissors
+break,,actions,तोड़ना,make something come apart
+hit,,actions,मारना,strike with the hand or a stick
+kick,,actions,लात मारना,hit with the foot
+bite,,actions,काटना (दाँत से),cut with the teeth
+lift,,actions,उठाना,raise something up
+search,,actions,खोजना,look carefully for something
+find,,actions,ढूँढ लेना,discover something you were looking for
+lose,,actions,खोना,be unable to find something
+win,,actions,जीतना,come first in a game or contest
+try,,actions,कोशिश करना,make an attempt
+wear,,actions,पहनना,have clothes on your body
+draw,,actions,चित्र बनाना,make a picture with a pencil
+send,,actions,भेजना,make something go to someone
+receive,,actions,प्राप्त करना,get something sent to you
+borrow,,actions,उधार लेना,take something to use and give back later
+return,,actions,लौटाना,give back
+share,,actions,बाँटना,give part of something to others
+steal,,actions,चुराना,take something that is not yours
+promise,,actions,वादा,say you will surely do something
+allow,,actions,इजाज़त देना,let someone do something
+visit,,actions,मिलने जाना,go to see a person or place
+die,,actions,मरना,stop living
+dream,,actions,सपना,pictures in your mind while sleeping
+believe,,actions,विश्वास करना,think something is true
+explain,,actions,समझाना,make something clear to someone
+jealous,,feelings,ईर्ष्यालु,unhappy because someone has what you want
+honest,,feelings,ईमानदार,always telling the truth
+polite,,feelings,विनम्र,speaking and acting nicely to others
+rude,,feelings,बदतमीज़,not polite
+clever,,feelings,होशियार,quick to learn and understand
+calm,,feelings,शांत मन,not worried or angry
+nervous,,feelings,घबराया हुआ,a bit afraid and worried
+confused,,feelings,उलझन में,not able to understand
+trust,,feelings,भरोसा,believe someone is good and honest
+weekend,,time,सप्ताहांत,Saturday and Sunday
+past,,time,अतीत,time that has gone
+future,,time,भविष्य,time that is still to come
+never,,time,कभी नहीं,not at any time
+sometimes,,time,कभी-कभी,"at some times, not always"
+soon,,time,जल्दी ही,in a short time from now
+loan,,money,कर्ज़,money borrowed from a bank
+tax,,money,कर,money paid to the government
+rent,,money,किराया,money paid to live in someone's house
+fee,,money,फ़ीस,money paid for a service or school
+discount,,money,छूट,lower price than usual
+escape,,emergency,भाग निकलना,get away from danger
+poison,,emergency,ज़हर,substance that can kill if eaten
+violence,,emergency,हिंसा,hurting people with force
+drown,,emergency,डूबना,die or nearly die under water
+touch,,actions,छूना,put your hand on something
