@@ -16,9 +16,15 @@ LOGS_DIR = ROOT / "logs"
 MODEL_CALLS_LOG = LOGS_DIR / "model_calls.jsonl"
 EVAL_DIR = ROOT / "eval"
 
-# Param 2 Embedding (endpoint confirmed in T2)
+# Param 2 Embedding (endpoint from the 6 pm email, 16 Dec)
+EMBED_URL = os.getenv("PARAM2_URL", "https://api-3cf4b59f.bharatgen.com/v1/embeddings")
+EMBED_MODEL = "param2-embedding"
+API_SENDS_DIMENSIONS = True  # if the server ignores it, embed.py cuts locally and re-normalises
+EMBED_RETRIES = 4
+EMBED_TIMEOUT_S = 30
 EMBED_DIM = 1024
-QUERY_INSTRUCTION = "Retrieve text based on user query."  # T2 probe picks the winner
+QUERY_INSTRUCTION = ("Given a word or short phrase in any Indian language or English, "
+                     "find the dictionary entry with the same meaning.")  # T2 probe winner (top-3 100%)
 EMBED_BATCH_SIZE = 32
 
 # Search
