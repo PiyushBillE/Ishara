@@ -186,6 +186,13 @@ def check_phrases(r: Report, signs: pd.DataFrame):
     if len(unknown):
         r.err(f"phrase_anchors: unknown phrase_id {head(set(unknown.phrase_id))}")
     check_lang_rows(r, pa, "phrase_anchors")
+    dups = pa[(pa.phrase_id + "\x1f" + pa.text.map(normalize)).duplicated()]
+    if len(dups):
+        r.err(f"phrase_anchors: same text twice for one phrase: {head(dups.phrase_id)}")
+    no_anchor = sorted(set(p.phrase_id) - set(pa.phrase_id))
+    if no_anchor:
+        r.warn(f"phrase_anchors: {len(no_anchor)} phrases have no anchors yet, e.g. {head(no_anchor)}")
+    print(f"phrases: {len(p)} in {p.context.nunique()} contexts; phrase anchors: {len(pa)} rows in {len(files)} files")
 
 
 def check_index(r: Report):
