@@ -61,3 +61,15 @@ def load_index() -> dict:
         "vectors": z["vectors"].astype(np.float32), "sign_id": sign_id, "lang": z["lang"],
         "kind": z["kind"], "text": z["text"], "signs": uniq, "sign_idx": sign_idx, "dims": int(z["dims"]),
     }
+
+
+@lru_cache(maxsize=1)
+def sign_similarity() -> np.ndarray:
+    """Sign x sign cosine of anchor centroids (order = load_index()["signs"]); diagonal set to -1."""
+    ix = load_index()
+    c = np.zeros((len(ix["signs"]), ix["vectors"].shape[1]), dtype=np.float32)
+    np.add.at(c, ix["sign_idx"], ix["vectors"])
+    c /= np.linalg.norm(c, axis=1, keepdims=True)
+    s = c @ c.T
+    np.fill_diagonal(s, -1.0)
+    return s

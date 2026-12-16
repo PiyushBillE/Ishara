@@ -32,8 +32,14 @@ EMBED_BATCH_SIZE = 32
 
 # Search
 TOP_K = 3
-CONFIDENCE_THRESHOLD = 0.0   # set in T11 from the dev split
-CLOSE_MARGIN = 0.0           # set in T11 from the dev split
+# Confidence gate on the top score (cosine). PROVISIONAL (16 Dec, T11): set from 15 in-catalogue vs 12
+# out-of-catalogue calibration words written by Claude (in-catalogue min 0.804, out max 0.764).
+# Re-tune on the human dev split (T9/T10) and only there.
+HIGH_THRESHOLD = 0.80        # >= High
+LOW_THRESHOLD = 0.72         # < Low: the app abstains ("No confident match")
+# "Close but different": other signs whose anchor centroid is at least this similar to a result.
+CLOSE_SIM = 0.88
+CLOSE_MAX = 2
 
 # Modes (FAKE_EMBED is local development only, never deployed)
 FAKE_EMBED = os.getenv("FAKE_EMBED") == "1"

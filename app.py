@@ -10,7 +10,7 @@ import streamlit as st
 from ishara import config
 from ishara.embed import EmbedError, NotCached
 from ishara.index import load_index, load_signs
-from ishara.search import search
+from ishara.search import is_confident, search
 
 st.set_page_config(page_title="Ishara Setu · ISL sign finder", page_icon="🤟", layout="centered")
 
@@ -19,6 +19,8 @@ CREDIT = ("Sign videos © Indian Sign Language Research and Training Centre (ISL
           "played from ISLRTC's public ISL Dictionary on Google Drive.")
 LANG_NAMES = {"en": "English", "hi": "Hindi", "hi-Latn": "Hinglish", "mr": "Marathi"}
 KIND_NAMES = {"gloss": "sign label", "meaning": "meaning", "example": "example"}
+CONFIDENCE = {"high": ("High confidence", "green"), "medium": ("Medium confidence: check the meaning", "orange"),
+              "low": ("Low confidence", "gray")}
 
 
 @st.cache_resource(show_spinner=False)
@@ -48,10 +50,19 @@ def result_card(rank: int, r: dict) -> None:
         video(r)
         st.markdown(f"[Open in Google Drive](https://drive.google.com/file/d/{r['drive_file_id']}/view)")
         score = max(0.0, min(1.0, r["score"]))
+        label, color = CONFIDENCE[r["confidence"]]
+        st.badge(label, color=color)
         st.progress(score, text=f"Match {score:.0%}")
         lang = LANG_NAMES.get(r["why_lang"], r["why_lang"])
         kind = KIND_NAMES.get(r["why_kind"], r["why_kind"])
         st.caption(f"Why this sign: your words matched the {lang} {kind} “{r['why_text']}”.")
+        if r["close"]:
+            st.caption("Close but different. Make sure you mean this sign and not:")
+            for c in r["close"]:
+                left, right = st.columns([4, 1], vertical_alignment="center")
+                left.markdown(f"**{c['gloss_en'].capitalize()}** · {c['gloss_hi']}: {c['meaning_en']}")
+                right.button("See it", key=f"close_{rank}_{c['sign_id']}", width="stretch",
+                             on_click=st.session_state.update, kwargs={"q": c["gloss_en"]})
 
 
 def find_tab() -> None:
@@ -78,7 +89,14 @@ def find_tab() -> None:
     if not results:
         st.info("Type a word or a short sentence.")
         return
-    for i, r in enumerate(results, 1):
+    if not is_confident(results):
+        st.warning("No confident match. Try a simpler word, a different spelling, or one of the examples above.")
+        with st.expander("Closest guesses (not confident)"):
+            for i, r in enumerate(results, 1):
+                result_card(i, r)
+        return
+    shown = [r for r in results if r["confidence"] != "low"]
+    for i, r in enumerate(shown, 1):
         result_card(i, r)
 
 
@@ -92,6 +110,10 @@ time, numbers, transport, emergencies and more.
 **How it works.** Each sign has short texts: its English and Hindi label and a one-line meaning.
 Param 2 Embedding (BharatGen) turns your words and these texts into vectors, and the app shows the signs
 whose texts are closest in meaning. Param 2 is the only AI model used, and it never writes text.
+
+**Confidence.** Each result shows how close the match is. If nothing is close enough, the app says
+*No confident match* instead of guessing. "Close but different" lists signs with a nearby meaning,
+so you can check you picked the right one (for example *yesterday* and *tomorrow*, both "kal").
 
 **Limits.** This is a word-level aid, not a translator: ISL has its own grammar. Regional sign variants
 exist. Hindi labels and meanings were drafted with an AI coding assistant.
