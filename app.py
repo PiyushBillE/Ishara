@@ -5,10 +5,12 @@ called through ishara/embed.py.
 """
 import re
 
+import pandas as pd
+
 import streamlit as st
 
 from ishara import config
-from ishara.embed import EmbedError, NotCached
+from ishara.embed import EmbedError, NotCached, api_recently_down
 from ishara.index import load_index, load_signs
 from ishara.phrases import load_phrase_index, search_phrases
 from ishara.search import is_confident, search
@@ -24,7 +26,8 @@ CONTEXTS = {"home": "At home", "school": "At school", "hospital": "At the hospit
             "travel": "Travel", "emergency": "Emergency"}
 CREDIT = ("Sign videos © Indian Sign Language Research and Training Centre (ISLRTC), Govt. of India, "
           "played from ISLRTC's public ISL Dictionary on Google Drive.")
-LANG_NAMES = {"en": "English", "hi": "Hindi", "hi-Latn": "Hinglish", "mr": "Marathi"}
+LANG_NAMES = {"en": "English", "hi": "Hindi", "hi-Latn": "Hinglish", "mr": "Marathi",
+              "ta": "Tamil (not verified)", "bn": "Bengali (not verified)"}
 KIND_NAMES = {"gloss": "sign label", "meaning": "meaning", "example": "example"}
 CONFIDENCE = {"high": ("High confidence", "green"), "medium": ("Medium confidence: check the meaning", "orange"),
               "low": ("Low confidence", "gray")}
@@ -40,6 +43,32 @@ def warm() -> int:
 @st.cache_data(show_spinner=False, ttl=3600)
 def cached_search(q: str) -> list[dict]:
     return search(q, call_site="app")
+
+
+@st.cache_data(show_spinner=False)
+def demo_queries(mode: str) -> list[tuple[str, str]]:
+    d = pd.read_csv(config.DEMO_QUERIES_CSV, keep_default_na=False, dtype=str)
+    return [(r.query, r.lang) for r in d[d["mode"] == mode].itertuples(index=False)]
+
+
+def live_search_off() -> bool:
+    return config.OFFLINE or api_recently_down()
+
+
+def saved_queries(mode: str, target: str) -> None:
+    """Banner + searchable picker of prewarmed queries. Their results come from saved vectors, computed as in live mode."""
+    opts = demo_queries(mode)
+    total = len(demo_queries("sign")) + len(demo_queries("phrase"))
+    if config.OFFLINE:
+        st.warning(f"Offline demo mode: live search is switched off. Pick any of the {total} saved queries below. "
+                   "Their results are computed exactly as in live mode, from saved vectors.")
+    else:
+        st.warning(f"Live search is not reachable right now (the Param 2 service did not answer). Pick any of the "
+                   f"{total} saved queries below. Their results are computed exactly as in live mode, from saved vectors.")
+    labels = {q: f"{q}  ·  {LANG_NAMES.get(lang, lang)}" for q, lang in opts}
+    st.selectbox("Saved queries", list(labels), index=None, key=f"pick_{mode}", format_func=labels.get,
+                 placeholder="Type to search the saved queries…",
+                 on_change=lambda: st.session_state.update({target: st.session_state[f"pick_{mode}"] or ""}))
 
 
 @st.cache_data(show_spinner=False, ttl=3600)
@@ -86,18 +115,19 @@ def find_tab() -> None:
     for i, ex in enumerate(EXAMPLES):
         cols[i % 3].button(ex, key=f"ex{i}", width="stretch",
                            on_click=st.session_state.update, kwargs={"q": ex})
+    off = live_search_off()
+    if off:
+        saved_queries("sign", "q")
     q = st.text_input("What do you want to say?", key="q", placeholder="e.g. पानी, bhookh lagi hai, आई")
     if not q.strip():
         return
     try:
         with st.spinner("Finding the sign…"):
             results = cached_search(q.strip())
-    except NotCached:
-        st.warning("This app is in offline demo mode, and this search was not prepared in advance. "
-                   "Try one of the examples above.")
-        return
-    except EmbedError:
-        st.error("The search service is not responding right now. Please try again in a minute.")
+    except (NotCached, EmbedError):
+        st.error("This search could not run: it needs the live Param 2 service, and it was not saved in advance.")
+        if not off:
+            saved_queries("sign", "q")
         return
     if not results:
         st.info("Type a word or a short sentence.")
@@ -155,18 +185,19 @@ def phrases_tab() -> None:
     cols = st.columns(3)
     for i, ex in enumerate(PHRASE_EXAMPLES):
         cols[i % 3].button(ex, key=f"ph{i}", width="stretch", on_click=st.session_state.update, kwargs={"pq": ex})
+    off = live_search_off()
+    if off:
+        saved_queries("phrase", "pq")
     pq = st.text_input("Your sentence", key="pq", placeholder="e.g. bus kahan rukti hai, मला ताप आला आहे").strip()
     if not pq:
         return
     try:
         with st.spinner("Finding the phrase…"):
             results = cached_phrases(pq)
-    except NotCached:
-        st.warning("This app is in offline demo mode, and this sentence was not prepared in advance. "
-                   "Try one of the examples above.")
-        return
-    except EmbedError:
-        st.error("The search service is not responding right now. Please try again in a minute.")
+    except (NotCached, EmbedError):
+        st.error("This sentence could not be matched: it needs the live Param 2 service, and it was not saved in advance.")
+        if not off:
+            saved_queries("phrase", "pq")
         return
     if not results:
         st.info("Type a short everyday sentence.")

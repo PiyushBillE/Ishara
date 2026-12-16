@@ -1,0 +1,56 @@
+"""Embed every saved demo query (data/demo_queries.csv) plus the app's example buttons into the cache, so
+they work instantly and with no API (OFFLINE=1, or when the API is down). Prints a quality summary.
+
+Eval queries are NOT read here (CLAUDE.md rule 6): eval/run_eval.py caches them itself when it runs.
+Usage: python scripts/prewarm_cache.py
+"""
+import sys
+import time
+from collections import Counter
+from pathlib import Path
+
+import pandas as pd
+
+sys.path.insert(0, str(Path(__file__).resolve().parent.parent))
+from ishara import cache, config  # noqa: E402
+from ishara.embed import EmbedError  # noqa: E402
+from ishara.phrases import search_phrases  # noqa: E402
+from ishara.script_detect import detect_script  # noqa: E402
+from ishara.search import search  # noqa: E402
+
+
+def with_retries(fn, q):
+    for attempt in range(5):
+        try:
+            return fn(q, call_site="prewarm")
+        except EmbedError:
+            if attempt == 4:
+                raise
+            time.sleep(3 * (attempt + 1))
+
+
+def main():
+    sys.stdout.reconfigure(encoding="utf-8")
+    d = pd.read_csv(config.DEMO_QUERIES_CSV, keep_default_na=False, dtype=str)
+    bad = d[(d["query"].map(detect_script) != d.script) | ~d["mode"].isin(["sign", "phrase"])]
+    if len(bad):
+        raise SystemExit(f"demo_queries.csv: {len(bad)} rows with wrong script or mode, e.g. {bad.iloc[0].tolist()}")
+    if d.duplicated(["query", "mode"]).any():
+        raise SystemExit("demo_queries.csv: duplicate (query, mode) rows")
+    t0, before = time.perf_counter(), cache.count()
+    conf, flagged = Counter(), []
+    for row in d.itertuples(index=False):
+        r = with_retries(search if row.mode == "sign" else search_phrases, row.query)
+        c = r[0]["confidence"] if r else "low"
+        conf[(row.mode, c)] += 1
+        expect_low = row.note == "no-match demo"
+        if (c == "low") != expect_low:
+            flagged.append(f"{row.mode}: '{row.query}' -> {c} ({r[0].get('sign_id') or r[0].get('phrase_id')} {r[0]['score']:.3f})")
+    print(f"prewarmed {len(d)} demo queries | newly embedded {cache.count() - before} | {time.perf_counter() - t0:.0f}s")
+    print("confidence:", dict(sorted(conf.items())))
+    for f in flagged:
+        print("CHECK:", f)
+
+
+if __name__ == "__main__":
+    main()

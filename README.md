@@ -83,6 +83,11 @@ but **they have not been verified** by native speakers.
 - **Phrases are matched as a whole.** Each phrase has 4 anchors (its Hindi, Hinglish, Marathi and English wording) in a
   separate index (`cache/phrase_vectors.npz`), scored the same way, with its own threshold. Below it the app says
   *"No matching everyday phrase"*.
+- **Works when the API doesn't.** Every query vector is cached, keyed by the text, the instruction and the size.
+  - `scripts/prewarm_cache.py` saves 139 showcase queries (`data/demo_queries.csv`) in advance.
+  - If the Param 2 service stops answering, the app says so. It then offers those saved queries in a searchable picker, and their
+    results are computed exactly as in live mode, from the saved vectors.
+  - After one failed call, unsaved queries fail fast for 2 minutes instead of making users wait.
 - **Nothing is generated.** Every word on screen comes from a data file or a fixed UI string.
 
 ## Every model call
@@ -96,6 +101,7 @@ to `logs/model_calls.jsonl`: call site, kind, number of texts, dimensions, laten
 | 2 | `ishara/embed.py:embed` via `ishara/search.py:search` (called by `app.py`) | Each search, skipped on a cache hit | The user's normalised query, with the query instruction | 1 vector | ≤ 1 per query |
 | 2b | `ishara/embed.py:embed` via `ishara/phrases.py:search_phrases` (called by `app.py`) | Each phrase search, skipped on a cache hit | The user's normalised sentence, with the query instruction | 1 vector | ≤ 1 per query |
 | 3 | `ishara/embed.py:embed` via `eval/run_eval.py:embed_queries` | Evaluation time | Test and no-match queries, batches of 4 | Vectors (cached) | ~50 batches per first run, 0 on re-runs |
+| 3b | `ishara/embed.py:embed` via `scripts/prewarm_cache.py` (through `search` and `search_phrases`) | Before the demo | The 139 saved showcase queries, one at a time | Vectors (cached) | ≤ 139 on the first run, 0 afterwards |
 | 4 | `ishara/embed.py:embed` via `scripts/probe_param2.py` | Once, before building (go/no-go probe) | 35 probe queries and 40 short documents (30 labels, 10 sentences) × 3 instructions × 2 sizes | Vectors (cached) | 15 (logged) |
 
 Endpoint: Param 2 Embedding `/v1/embeddings` only. The `/v1/rerank` and `/v1/score` endpoints are never called.
@@ -160,6 +166,7 @@ Other commands:
 - `python scripts/build_index.py`: re-embed the anchors after they change.
 - `python -m ishara.search "pani"`: search from the command line.
 - `python eval/run_eval.py`: run the evaluation.
+- `python scripts/prewarm_cache.py`: save the showcase queries in the cache.
 - Offline mode, served from the cache only: `$env:OFFLINE=1; streamlit run app.py`.
 
 ## Team

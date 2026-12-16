@@ -26,6 +26,7 @@ EMBED_TIMEOUT_S = 30
 QUERY_RETRIES = 2            # live queries: fail fast (worst case ~25 s), the UI shows "try again"
 QUERY_TIMEOUT_S = 10
 CONNECT_TIMEOUT_S = 5
+API_COOLDOWN_S = 120   # after a failed query call, serve only cached queries for this long (T15)
 EMBED_DIM = 1024
 QUERY_INSTRUCTION = ("Given a word or short phrase in any Indian language or English, "
                      "find the dictionary entry with the same meaning.")  # T2 probe winner (top-3 100%)
@@ -50,3 +51,5 @@ PHRASE_TOP_K = 3
 # Modes (FAKE_EMBED is local development only, never deployed)
 FAKE_EMBED = os.getenv("FAKE_EMBED") == "1"
 OFFLINE = os.getenv("OFFLINE") == "1"
+
+DEMO_QUERIES_CSV = DATA_DIR / "demo_queries.csv"   # saved showcase queries, prewarmed into the cache (T15)

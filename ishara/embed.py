@@ -107,6 +107,13 @@ def _call_api(texts: list[str], kind: str, instruction: str | None, dims: int, c
     raise EmbedError(f"Embedding API failed: {last_err}")
 
 
+_api_down_until = 0.0  # circuit breaker for queries: after a failure, skip the API for API_COOLDOWN_S
+
+
+def api_recently_down() -> bool:
+    return time.time() < _api_down_until
+
+
 def embed(texts: list[str], kind: str, call_site: str = "unknown",
           instruction: str | None = "default", dims: int | None = None) -> np.ndarray:
     """Return an (n, dims) L2-normalised float32 matrix, in the order of `texts`.
@@ -133,10 +140,18 @@ def embed(texts: list[str], kind: str, call_site: str = "unknown",
     if missing:
         if config.OFFLINE:
             raise NotCached(f"{len(missing)} text(s) not in cache (OFFLINE mode).")
+        if kind == "query" and api_recently_down():
+            raise NotCached(f"{len(missing)} text(s) not in cache (API unreachable, cooling down).")
         new: dict[str, np.ndarray] = {}
         for i in range(0, len(missing), config.EMBED_BATCH_SIZE):
             batch = missing[i:i + config.EMBED_BATCH_SIZE]
-            vecs = _call_api(batch, kind, instruction, dims, call_site)
+            try:
+                vecs = _call_api(batch, kind, instruction, dims, call_site)
+            except EmbedError:
+                if kind == "query":
+                    global _api_down_until
+                    _api_down_until = time.time() + config.API_COOLDOWN_S
+                raise
             for t, v in zip(batch, vecs):
                 new[cache.make_key(kind, instruction, dims, t)] = v
         cache.put_many(new)
