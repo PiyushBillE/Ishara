@@ -1,0 +1,161 @@
+# Ishara Setu · इशारा सेतु
+
+**Type what you mean in Hindi, Hinglish, Marathi or English, and see the Indian Sign Language (ISL) sign for it.**
+
+Live app: **https://ishara-i95y57x5phbrnjflvnltsv.streamlit.app/**
+
+<!-- TODO (T16): screenshot or GIF + demo video link -->
+
+Built for the BharatGen Embeddathon 2026. The only AI model in the product is **Param 2 Embedding**.
+
+---
+
+## The problem
+
+India has about **50.7 lakh people with a hearing disability** (Census 2011, [MoSPI, *Disabled Persons in India 2016*](https://www.mospi.gov.in/sites/default/files/publication_reports/Disabled_persons_in_India_2016.pdf)),
+but ISLRTC reports **fewer than 300 certified ISL interpreters** ([ISLRTC](https://islrtc.nic.in/?p=7439)).
+Most everyday conversations, such as at a shop, a clinic or a bus stop, happen with no interpreter at all.
+
+ISLRTC publishes thousands of official sign videos, but they are filed under **English words**. A hearing
+person who thinks *"मुझे भूख लगी है"* or *"pani chahiye"* can't find the sign for what they mean.
+
+**Ishara Setu is for hearing people** (family members, shopkeepers, nurses, teachers, bus conductors) who want to *start*
+communicating with a Deaf person, in their own language.
+
+## Try it
+
+| Type this | You get |
+|---|---|
+| `पानी` (Hindi) | WATER, with DRINK as a close alternative |
+| `bhookh lagi hai` (Hinglish) | HUNGRY |
+| `पाऊस` (Marathi) | RAIN |
+| `where is the toilet` (English) | TOILET |
+| `doctor ko bulao` | DOCTOR |
+| `kal` | YESTERDAY and TOMORROW, both shown, because "kal" means both |
+| `photosynthesis` | *No confident match*: the app says so instead of guessing |
+
+Each result shows:
+- the ISLRTC video;
+- a confidence level (High, Medium or Low);
+- **why it matched**, e.g. *your words matched the Hindi example "मुझे भूख लगी है"*;
+- up to two **close but different** signs, so you can tell YESTERDAY from TOMORROW.
+
+Tamil, Bengali and other Indian languages may also work through Param 2's cross-lingual matching,
+but **they have not been verified** by native speakers.
+
+## How it works
+
+```
+                        build time (once)                                    every search
+ data/signs.csv ─┐                                          user query ─► normalise (Unicode NFC, spaces, punctuation)
+ data/anchors/*  ├─► anchor texts ─► Param 2 ─► vectors ─┐                  │
+                 │   (no instruction)       cache/vectors.npz              Param 2 (with query instruction) ─► 1 vector
+                 │                                        └──────────────►  dot product with every anchor
+                 │                                                           │
+                 │                                    best anchor per sign (max) ─► top 3 signs
+                 │                                                           │
+                 │                           confidence gate · "why" anchor · close-but-different
+                 └────────────────────────────────────────────────────────► ISLRTC video (Google Drive player)
+```
+
+- **Many anchors per sign.** Each of the 324 signs has about 9 short texts:
+  - its English and Hindi label;
+  - a one-line meaning;
+  - Marathi and Hinglish labels;
+  - everyday example sentences in Hindi, Hinglish, Marathi and English.
+
+  That makes 2,826 anchors in total.
+- **Max, not average.** A sign's score is its *best* anchor's score. One good match is enough, and that
+  anchor becomes the "why" shown to the user.
+- **Queries get an instruction; documents don't.** We use Param 2's asymmetric retrieval mode:
+  *"Given a word or short phrase in any Indian language or English, find the dictionary entry with the same meaning."*
+  - We chose it with a 35-query probe before building.
+  - It reached 100% top-3, against 91% with no instruction.
+  - Using 1024 dimensions scored the same as 2048.
+- **Confidence gate.** Below a threshold the app shows *"No confident match"*. The thresholds are tuned on the
+  dev split of the test set only.
+- **Close but different.** These are signs whose anchors are, on average, very close to a result's anchors, for example left/right or headache/pain.
+- **Nothing is generated.** Every word on screen comes from a data file or a fixed UI string.
+
+## Every model call
+
+All model access goes through one function, `ishara/embed.py:embed`. It checks a local cache first and logs every API call
+to `logs/model_calls.jsonl`: call site, kind, number of texts, dimensions, latency and status. It never logs the text or the key.
+
+| # | Where (file:function) | When | Input | Output | Approx. calls |
+|---|---|---|---|---|---|
+| 1 | `ishara/embed.py:embed` via `ishara/index.py:build` (`scripts/build_index.py`) | Build time, when anchors change | Anchor texts, batches of 32, no instruction | Vectors → `cache/vectors.npz` | ~89 batches for a full rebuild; only new texts afterwards |
+| 2 | `ishara/embed.py:embed` via `ishara/search.py:search` (called by `app.py`) | Each search, skipped on a cache hit | The user's normalised query, with the query instruction | 1 vector | ≤ 1 per query |
+| 3 | `ishara/embed.py:embed` via `eval/run_eval.py:embed_queries` | Evaluation time | Test and no-match queries, batches of 4 | Vectors (cached) | ~50 batches per first run, 0 on re-runs |
+| 4 | `ishara/embed.py:embed` via `scripts/probe_param2.py` | Once, before building (go/no-go probe) | 35 probe queries and 40 short documents (30 labels, 10 sentences) × 3 instructions × 2 sizes | Vectors (cached) | 15 (logged) |
+
+Endpoint: Param 2 Embedding `/v1/embeddings` only. The `/v1/rerank` and `/v1/score` endpoints are never called.
+
+**No other AI model, LLM, translation, speech, OCR, language-ID or re-ranking component is used.**
+- Script detection uses Unicode-range rules (`ishara/script_detect.py`).
+- Text normalisation uses string rules (`ishara/normalize.py`).
+- The lexical baseline uses rapidfuzz string similarity.
+- Dependencies: streamlit, numpy, pandas, requests, python-dotenv, rapidfuzz and matplotlib (`requirements.txt`).
+
+## Data and credits
+
+- **Sign videos © Indian Sign Language Research and Training Centre (ISLRTC), Govt. of India.**
+  - They are played from ISLRTC's public ISL Dictionary on Google Drive through Google's preview player. No copies are made.
+  - We listed the folder's metadata only: 15,463 video files.
+- **Signs (324 in 15 topics):** family, food, health, time, numbers, transport, emergency, money, school, places,
+  home, feelings, weather, actions, and questions and replies.
+  - We picked them from an everyday-word list and matched them to ISLRTC file names by rule (`scripts/select_signs.py`).
+  - Duplicate candidates were reviewed.
+- **Labels, meanings and anchors.** The Hindi labels, one-line meanings and all 1,944 multilingual anchor texts were
+  **drafted with an AI coding assistant (Claude Code)**. They are marked `author=ai_draft` in the data and are not yet
+  reviewed by native speakers. Param 2 is the only model at run time; the assistant was used only to write code and draft data files.
+- **Libraries:** Streamlit, NumPy, pandas, Requests, python-dotenv, RapidFuzz, Matplotlib.
+
+## Evaluation
+
+> **Pending.** The held-out test set (≥ 160 queries in Hindi, Hinglish, Marathi and English, plus ~30 no-match queries)
+> is being written by people, not by the AI that drafted the anchors. The numbers will appear here and in
+> [`eval/results.md`](eval/results.md).
+
+How it's measured (`python eval/run_eval.py`):
+- **Metrics:** top-1, top-3 and MRR for each language and script, on the **test** split. Thresholds are tuned on the **dev** split only.
+- **A fair baseline:** fuzzy string matching (RapidFuzz `token_set_ratio`) over the **same** anchor texts, plus exact label lookup, which is how
+  ISL dictionaries are searched today.
+- **Ablation:** label anchors only, versus no example anchors, versus all anchors.
+- **Abstain:** on no-match queries, how often the app wrongly shows a confident answer.
+- **Leakage check:** flags test queries that copy an anchor sentence.
+- **Also reported:** latency and error analysis.
+
+## Limitations and ethics
+
+- **It's a word-level aid, not a translator.** ISL has its own grammar. A sequence of signs is not an ISL sentence.
+- **Regional variants exist.** The videos show ISLRTC's standard signs, which may differ from signs used locally.
+- **No ISL-literate reviewer yet.** The videos are matched to words by ISLRTC's own file names, and a human check of 30 random videos is pending.
+- **AI-drafted text.** The labels, meanings and anchors are AI-drafted and 0% are reviewed so far. Mistakes are possible.
+- **Only 4 languages verified:** Hindi, Hinglish, Marathi and English. Others are unverified.
+- **Speed:** each new search needs the Param 2 API (median ~3.4 s per query in our logs). Repeated searches are served from the cache.
+- **Purpose:** this tool helps hearing people take a first step. It doesn't replace learning ISL, Deaf teachers or
+  interpreters. Deaf ISL users are the experts on their language.
+
+## Run locally
+
+```powershell
+python -m venv .venv; .\.venv\Scripts\Activate.ps1
+pip install -r requirements.txt
+copy .env.example .env      # then put your PARAM2_API_KEY (and GDRIVE_API_KEY for scripts) in .env
+streamlit run app.py
+```
+
+Other commands:
+- `python scripts/validate_data.py`: check all data files.
+- `python scripts/build_index.py`: re-embed the anchors after they change.
+- `python -m ishara.search "pani"`: search from the command line.
+- `python eval/run_eval.py`: run the evaluation.
+- Offline mode, served from the cache only: `$env:OFFLINE=1; streamlit run app.py`.
+
+## Team
+
+- **Piyush:** builder.
+- **Harshal Sukhdare:** research, data and evaluation.
+
+Code written with the help of Claude Code (an AI coding assistant). The product itself uses only Param 2 Embedding.
