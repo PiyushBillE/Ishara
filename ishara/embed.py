@@ -166,7 +166,7 @@ def embed(texts: list[str], kind: str, call_site: str = "unknown",
             try:
                 vecs = _call_api(batch, kind, instruction, dims, call_site)
             except EmbedError:
-                if breaker:
+                if breaker and len(texts) == 1:  # only a failed plain search trips it, not a big key-signs batch
                     global _api_down_until
                     _api_down_until = time.time() + config.API_COOLDOWN_S
                 raise

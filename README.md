@@ -121,7 +121,7 @@ but **they have not been verified** by native speakers.
   - `scripts/prewarm_cache.py` saves 155 showcase queries (`data/demo_queries.csv`) in advance.
   - If the Param 2 service stops answering, the app says so. It then offers those saved queries in a searchable picker, and their
     results are computed exactly as in live mode, from the saved vectors.
-  - After one failed call, unsaved queries fail fast for 2 minutes instead of making users wait.
+  - After a failed search, unsaved queries fail fast for 30 seconds instead of making users wait. A slow key-signs batch does not trigger this. `?debug=1` shows the last API error (never the key).
 - **Grouping without labels.** The Explore tab clusters the sign vectors (the mean of each sign's anchor vectors) with
   k-means++ plus spherical k-means in numpy (`ishara/clusters.py`, fixed seed, best of 10 restarts).
 - **One box, fixed routing.** `ishara/router.py` decides what to show: a High-confidence everyday-phrase match wins; otherwise one or two content words (filler words like *hai*, *ko*, *the* don't count) show single signs; longer text shows a Medium phrase match, else key signs. Sign and phrase search embed the same text with the same instruction, so they share one cached vector: a search costs one Param 2 call, plus one to three batched calls only when it falls through to key signs.
@@ -165,7 +165,7 @@ It never prints secrets. We tested it on purpose-planted violations: all 7 were 
 The call log also counts one-off development checks; all of them went through `embed()`.
 
 <!-- audit:start -->
-Audit of commit `352f5e6`: all checks passed. Output of `python scripts/audit_model_calls.py`:
+Audit of commit `db7e156`: all checks passed. Output of `python scripts/audit_model_calls.py`:
 
 | Result | Check | Detail |
 |---|---|---|
@@ -178,9 +178,9 @@ Audit of commit `352f5e6`: all checks passed. Output of `python scripts/audit_mo
 | INFO | embed() call sites (8) | eval/run_eval.py:embed_queries (call_site=eval); ishara/index.py:build (call_site=build_index); ishara/keyideas.py:key_ideas (call_site=(passed in)); ishara/phrases.py:build (call_site=build_phrase_index); ishara/phrases.py:search_phrases (call_site=(passed in)); ishara/search.py:search (call_site=(passed in)); scripts/probe_param2.py:main (call_site=probe_param2); scripts/probe_param2.py:run (call_site=probe_param2) |
 | PASS | FAKE_EMBED and OFFLINE off (env and .env) | both off |
 | PASS | .env is git-ignored and not tracked | ok |
-| PASS | No API key in git history or tracked files | 2 keys from .env searched (full value and prefix) across 43 commits and 76 tracked files |
+| PASS | No API key in git history or tracked files | 2 keys from .env searched (full value and prefix) across 46 commits and 76 tracked files |
 | PASS | Only eval/run_eval.py names the eval query files | checked string constants (docstrings excluded) |
-| INFO | Model call log: 527 API calls, 471 OK | prewarm 150, build_index 111, eval 82, search 59, calibration 42, phrase_smoke 30, probe_param2 15, t2_check 8, app 6, t_long_keyideas 4, keyideas 3, app_keyideas 3, timeout_test 2, phrases 2, diag 2, diag_keyideas 2, t_long 2, app_phrases 1, build_phrase_index 1, t23_health 1, prewarm_keyideas 1 |
+| INFO | Model call log: 532 API calls, 474 OK | prewarm 150, build_index 111, eval 82, search 59, calibration 42, phrase_smoke 30, probe_param2 15, t2_check 8, app 7, diag 5, app_keyideas 4, t_long_keyideas 4, keyideas 3, timeout_test 2, phrases 2, diag_keyideas 2, t_long 2, app_phrases 1, build_phrase_index 1, t23_health 1, prewarm_keyideas 1 |
 <!-- audit:end -->
 
 ## Data and credits

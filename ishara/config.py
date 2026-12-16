@@ -26,7 +26,7 @@ EMBED_TIMEOUT_S = 30
 QUERY_RETRIES = 2            # live queries: fail fast (worst case ~25 s), the UI shows "try again"
 QUERY_TIMEOUT_S = 10
 CONNECT_TIMEOUT_S = 5
-API_COOLDOWN_S = 120   # after a failed query call, serve only cached queries for this long (T15)
+API_COOLDOWN_S = 30    # after a failed single-query call, serve only cached queries for this long (T15; was 120 s)
 EMBED_DIM = 1024
 QUERY_INSTRUCTION = ("Given a word or short phrase in any Indian language or English, "
                      "find the dictionary entry with the same meaning.")  # T2 probe winner (top-3 100%)
