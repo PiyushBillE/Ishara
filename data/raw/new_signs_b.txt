@@ -1,0 +1,74 @@
+# word|category|gloss_hi|meaning_en|mr gloss|hinglish gloss|hi example|hinglish example|mr example|en example   (ai_draft, Claude)
+tree|nature|पेड़|tall plant with a trunk and branches|झाड|ped|पेड़ की छाँव में बैठो|ped kaatna mana hai|झाडाखाली बसू|sit under the tree
+flower|nature|फूल|colourful part of a plant|फूल|phool|गुलाब का फूल|phool mat todo|फुले उमलली|pick a flower
+leaf|nature|पत्ता|flat green part of a plant|पान|patta|पेड़ से पत्ते गिर रहे हैं|hara patta|झाडाचे पान|a green leaf fell
+grass|nature|घास|thin green plants covering the ground|गवत|ghaas|घास पर मत चलो|hari ghaas|गवतावर बसलो|walk on the grass
+forest|nature|जंगल|large area full of trees|जंगल|jungle|जंगल में जानवर रहते हैं|ghana jungle|जंगलात वाघ असतो|lost in the forest
+mountain|nature|पहाड़|very high land|डोंगर|pahaad|पहाड़ पर बर्फ़ है|pahaadon mein ghoomne chalo|डोंगर चढलो|climb the mountain
+hill|nature|पहाड़ी|small mountain|टेकडी|pahaadi|पहाड़ी पर मंदिर है|chhoti pahaadi|टेकडीवर चालायला जाऊ|a walk up the hill
+sea|nature|समुद्र|large body of salt water|समुद्र|samundar|समुद्र का पानी खारा है|samundar ki lehrein|समुद्रकिनारी फिरायला|swim in the sea
+lake|nature|झील|large body of fresh water surrounded by land|तलाव|jheel|झील में नाव चलाओ|jheel ke kinare|तलावात बदके आहेत|boating on the lake
+island|nature|द्वीप|land with water all around it|बेट|dweep|समुद्र के बीच द्वीप|tapu pe jaana hai|बेटावर बोटीने जा|a small island
+desert|nature|रेगिस्तान|dry sandy land with little rain|वाळवंट|registan|राजस्थान का रेगिस्तान|registan mein garmi|वाळवंटात पाणी नसते|the Thar desert
+sand|nature|रेत|tiny grains found on beaches and deserts|वाळू|ret|जूते में रेत भर गई|ret ka ghar|वाळूत खेळू|sand on the beach
+stone|nature|पत्थर|small piece of rock|दगड|patthar|पत्थर मत फेंको|bada patthar|दगड लागला|he threw a stone
+earth|nature|धरती|the planet we live on|पृथ्वी|dharti|धरती गोल है|dharti maa|पृथ्वी सूर्याभोवती फिरते|the earth goes round the sun
+moon|nature|चाँद|bright round thing in the night sky|चंद्र|chaand|आज पूरा चाँद है|chaand nikla|चंद्र दिसतो आहे|full moon tonight
+star|nature|तारा|small bright light in the night sky|तारा|taara|आसमान में तारे|taare chamak rahe hain|रात्री तारे दिसतात|stars in the night sky
+sunrise|nature|सूर्योदय|when the sun comes up in the morning|सूर्योदय|suraj nikalna|सूर्योदय देखने चलें|subah suraj ugta hai|सूर्योदय सुंदर होता|watch the sunrise
+sunset|nature|सूर्यास्त|when the sun goes down in the evening|सूर्यास्त|suraj dhalna|समुद्र पर सूर्यास्त|suraj doob raha hai|सूर्यास्त झाला|a beautiful sunset
+rainbow|nature|इंद्रधनुष|arc of colours in the sky after rain|इंद्रधनुष्य|indradhanush|आसमान में इंद्रधनुष|saat rang ka indradhanush|इंद्रधनुष्य दिसले|look, a rainbow
+lightning|nature|बिजली चमकना|flash of light in the sky during a storm|वीज चमकणे|bijli kadakna|बिजली चमक रही है|aasmaan mein bijli|वीज चमकली|lightning during the storm
+thunder|nature|गरज|loud sound in the sky during a storm|गडगडाट|baadal garajna|बादल गरज रहे हैं|garaj se dar lagta hai|ढगांचा गडगडाट|loud thunder at night
+fog|nature|कोहरा|thick cloud near the ground that is hard to see through|धुके|kohra|सुबह घना कोहरा है|kohre mein gaadi dheere|धुक्यामुळे काही दिसत नाही|thick fog on the road
+drizzle|nature|बूँदाबाँदी|very light rain|रिमझिम पाऊस|boonda baandi|हल्की बूँदाबाँदी हो रही है|rimjhim barish|रिमझिम पाऊस पडतो आहे|it is only drizzling
+smoke|nature|धुआँ|grey cloud from something burning|धूर|dhuaan|रसोई से धुआँ निकल रहा है|dhuaan bahut hai|धूर येतो आहे|smoke from the chimney
+dust|nature|धूल|tiny dry dirt in the air|धूळ|dhool|मेज़ पर धूल जमी है|dhool mitti|धुळीने शिंका येतात|wipe the dust off
+temperature|weather|तापमान|how hot or cold something is|तापमान|taapmaan|आज तापमान बहुत ज़्यादा है|bukhaar ka temperature naapo|आज तापमान किती आहे|what is the temperature today
+cool|weather|ठंडक|pleasantly cold|गार|thandak|शाम को ठंडक है|mausam thanda thanda hai|गार वारा|a cool breeze in the evening
+dry|weather|सूखा|without water or wetness|कोरडा|sookha|कपड़े सूख गए|sookhi zameen|कपडे कोरडे झाले|the clothes are dry
+wet|weather|गीला|covered with water|ओला|geela|मैं बारिश में गीला हो गया|kapde geele hain|मी भिजलो|my clothes are wet
+cloudy|weather|बादल छाए|sky full of clouds|ढगाळ|badli wala din|आज आसमान में बादल छाए हैं|mausam badli wala hai|आज ढगाळ हवामान|a cloudy day
+sunny|weather|धूप वाला|bright with sunshine|ऊन असलेला|dhoop nikli hai|आज अच्छी धूप है|dhoop mein baitho|आज छान ऊन आहे|a bright sunny day
+shirt|clothes|कमीज़|top with buttons and a collar|शर्ट|shirt|नई कमीज़ खरीदी|shirt press karo|शर्टचे बटण तुटले|a white shirt
+kurta|clothes|कुर्ता|long loose Indian shirt|कुर्ता|kurta|सफ़ेद कुर्ता पजामा|naya kurta|कुर्ता घाल|wear a kurta for the festival
+dress|clothes|पोशाक|piece of clothing, often for girls and women|ड्रेस|dress|लड़की की नई पोशाक|party wali dress|नवीन ड्रेस घेतला|a new dress
+sweater|clothes|स्वेटर|warm knitted top|स्वेटर|sweater|ठंड है, स्वेटर पहनो|oon ka sweater|स्वेटर घाल, थंडी आहे|wear a sweater, it's cold
+cap|clothes|टोपी|soft hat with a peak|टोपी|topi|धूप में टोपी पहनो|topi lagao|टोपी घाल|wear a cap in the sun
+shoes|clothes|जूते|covering for the feet|बूट|joote|जूते उतारो|naye joote chahiye|बूट घाल|take off your shoes
+slippers|clothes|चप्पल|light open shoes|चप्पल|chappal|घर में चप्पल पहनो|meri chappal kahan hai|चप्पल तुटली|my slippers are missing
+socks|clothes|मोज़े|cloth coverings worn inside shoes|मोजे|moze|मोज़े गंदे हैं|ek jodi moze|मोजे घाल|a pair of socks
+belt|clothes|पेटी|strap worn around the waist|पट्टा|belt|पैंट के साथ पेटी|belt tight hai|पट्टा लाव|wear a belt
+spectacles|clothes|चश्मा|glasses to help you see|चष्मा|chashma|मेरा चश्मा कहाँ है|chashma lagao|चष्मा हरवला|I can't read without my spectacles
+wallet|clothes|बटुआ|small case for money and cards|पाकीट|batua|मेरा बटुआ खो गया|batue mein paise|पाकीट चोरीला गेले|my wallet was stolen
+towel|clothes|तौलिया|cloth to dry yourself|टॉवेल|tauliya|नहाने के बाद तौलिया|tauliya do|टॉवेल दे|pass me a towel
+blanket|clothes|कंबल|thick warm cover for bed|घोंगडी|kambal|ठंड में कंबल ओढ़ो|ek aur kambal chahiye|घोंगडी पांघर|an extra blanket please
+jacket|clothes|जैकेट|short coat|जाकीट|jacket|जैकेट पहन लो|jacket ki zip|जाकीट घाल|put on your jacket
+roof|home|छत|top covering of a building|छप्पर|chhat|छत से पानी टपक रहा है|chhat pe chalo|छप्पर गळते आहे|the roof is leaking
+wall|home|दीवार|side of a room or building|भिंत|deewar|दीवार पर तस्वीर|deewar rangni hai|भिंतीवर घड्याळ|a picture on the wall
+floor|home|फ़र्श|surface you walk on inside|फरशी|farsh|फ़र्श गीला है|farsh pe mat baitho|फरशी पुसली|the floor is slippery
+stairs|home|सीढ़ियाँ|steps going up or down|जिना|seedhiyan|सीढ़ियाँ चढ़ो|seedhi se upar jao|जिना चढ|take the stairs
+gate|home|फाटक|door in a fence or wall|गेट|gate|गेट बंद करो|gate pe koi hai|गेट उघड|close the gate
+lock|home|ताला|device that keeps a door shut|कुलूप|taala|दरवाज़े पर ताला लगाओ|taale ki chaabi|कुलूप लाव|lock the door
+bell|home|घंटी|thing that rings to call someone|घंटा|ghanti|दरवाज़े की घंटी बजी|ghanti bajao|बेल वाजली|someone rang the bell
+clock|home|घड़ी|instrument that shows the time|घड्याळ|ghadi|दीवार घड़ी बंद है|ghadi mein kitne baje|घड्याळ बघ|look at the clock
+mirror|home|शीशा|glass that shows your reflection|आरसा|sheesha|शीशे में देखो|sheesha toot gaya|आरशात बघ|look in the mirror
+comb|home|कंघी|tool for tidying hair|फणी|kanghi|बालों में कंघी करो|meri kanghi do|फणी कुठे आहे|where is my comb
+toothpaste|home|टूथपेस्ट|paste for cleaning teeth|टूथपेस्ट|toothpaste|टूथपेस्ट ख़त्म हो गया|brush pe toothpaste|टूथपेस्ट आण|squeeze the toothpaste
+bottle|home|बोतल|container for liquids|बाटली|botal|पानी की बोतल भर दो|botal ka dhakkan|बाटली भर|a bottle of water
+glass|home|गिलास|cup made of glass for drinking|ग्लास|gilaas|एक गिलास दूध|gilaas toot gaya|ग्लास दे|a glass of milk
+plate|home|थाली|flat dish for food|ताट|thaali|थाली में खाना परोसो|plate dho do|ताट वाढ|a plate of food
+spoon|home|चम्मच|tool for eating or stirring|चमचा|chammach|चम्मच से खाओ|ek chammach cheeni|चमचा दे|give me a spoon
+knife|home|चाकू|sharp tool for cutting|सुरी|chaaku|चाकू से सब्ज़ी काटो|chaaku tez hai|सुरी नीट धर|a sharp knife
+bowl|home|कटोरी|small deep dish|वाटी|katori|कटोरी में दाल|ek katori dahi|वाटीत भाजी|a bowl of dal
+cup|home|कप|small container for tea|कप|cup|मेरे लिए कप ले आओ|cup mein coffee|कपभर चहा|a cup of tea
+refrigerator|home|फ्रिज|machine that keeps food cold|फ्रीज|fridge|दूध फ्रिज में रखो|fridge band karo|फ्रीजमध्ये ठेव|put it in the fridge
+bulb|home|बल्ब|glass lamp that gives light|बल्ब|bulb|बल्ब फ्यूज़ हो गया|naya bulb lagao|बल्ब बदल|the bulb has gone
+tap|home|नल|thing that water comes out of|नळ|nal|नल बंद करो|nal se paani nahi aa raha|नळ चालू कर|turn off the tap
+broom|home|झाड़ू|brush for sweeping the floor|झाडू|jhaadu|झाड़ू लगाओ|jhaadu kahan hai|झाडू मार|sweep with the broom
+dustbin|home|कूड़ेदान|bin for rubbish|कचराकुंडी|kooda daan|कचरा कूड़ेदान में डालो|dustbin bhar gaya|कचरा डब्यात टाक|throw it in the dustbin
+sofa|home|सोफ़ा|soft seat for several people|सोफा|sofa|सोफ़े पर बैठिए|naya sofa|सोफ्यावर बस|sit on the sofa
+box|home|डिब्बा|container with flat sides|डबा|dibba|डिब्बे में क्या है|dibba khol do|डबा भर|a cardboard box
+candle|home|मोमबत्ती|wax stick that burns for light|मेणबत्ती|mombatti|लाइट गई, मोमबत्ती जलाओ|mombatti kahan hai|मेणबत्ती लाव|light a candle
+scissors|home|कैंची|tool for cutting paper or cloth|कात्री|kainchi|कैंची से काटो|kainchi do|कात्री कुठे आहे|a pair of scissors
+ladder|home|सीढ़ी|frame with steps to climb up|शिडी|seedhi|छत पर जाने के लिए सीढ़ी|seedhi pakdo|शिडी लाव|climb the ladder
