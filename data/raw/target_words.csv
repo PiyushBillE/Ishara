@@ -292,7 +292,7 @@ hello,hello|hi|namaste|namaskar,questions_replies,नमस्ते,greeting wh
 thank you,thank you|thanks,questions_replies,धन्यवाद,words of gratitude
 sorry,,questions_replies,माफ़ कीजिए,words of apology
 please,,questions_replies,कृपया,polite word when asking
-welcome,,questions_replies,स्वागत,greeting to a guest
+welcome,,questions_replies,कोई बात नहीं,reply to thanks; you are welcome
 goodbye,goodbye|bye,questions_replies,अलविदा,words when leaving
 good morning,,questions_replies,सुप्रभात,morning greeting
 good night,,questions_replies,शुभ रात्रि,greeting before sleeping
