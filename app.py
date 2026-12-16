@@ -10,11 +10,18 @@ import streamlit as st
 from ishara import config
 from ishara.embed import EmbedError, NotCached
 from ishara.index import load_index, load_signs
+from ishara.phrases import load_phrase_index, search_phrases
 from ishara.search import is_confident, search
 
 st.set_page_config(page_title="Ishara Setu · ISL sign finder", page_icon="🤟", layout="centered")
 
 EXAMPLES = ["पानी", "doctor ko bulao", "मुझे भूख लगी है", "पाऊस", "where is the toilet", "मदद करो"]
+PHRASE_EXAMPLES = ["bus stop kahan milega", "मुझे तेज़ बुखार है", "पोलिसांना फोन करा", "how much does this cost",
+                   "pet mein dard hai", "please close the door"]
+ORDER_NOTE = ("Key signs for this sentence, one after another. ISL word order not certified: ISL has its own "
+              "grammar, and no ISL expert has checked these sequences yet.")
+CONTEXTS = {"home": "At home", "school": "At school", "hospital": "At the hospital", "shop": "At a shop",
+            "travel": "Travel", "emergency": "Emergency"}
 CREDIT = ("Sign videos © Indian Sign Language Research and Training Centre (ISLRTC), Govt. of India, "
           "played from ISLRTC's public ISL Dictionary on Google Drive.")
 LANG_NAMES = {"en": "English", "hi": "Hindi", "hi-Latn": "Hinglish", "mr": "Marathi"}
@@ -26,12 +33,18 @@ CONFIDENCE = {"high": ("High confidence", "green"), "medium": ("Medium confidenc
 @st.cache_resource(show_spinner=False)
 def warm() -> int:
     load_index()
+    load_phrase_index()
     return len(load_signs())
 
 
 @st.cache_data(show_spinner=False, ttl=3600)
 def cached_search(q: str) -> list[dict]:
     return search(q, call_site="app")
+
+
+@st.cache_data(show_spinner=False, ttl=3600)
+def cached_phrases(q: str) -> list[dict]:
+    return search_phrases(q, call_site="app_phrases")
 
 
 def video(r: dict) -> None:
@@ -100,6 +113,83 @@ def find_tab() -> None:
         result_card(i, r)
 
 
+def phrase_card(r: dict) -> None:
+    seq, n = r["sequence"], len(r["sequence"])
+    step = min(st.session_state.get("ph_step", 0), n - 1)
+    with st.container(border=True):
+        st.markdown(f"### “{r['text_en']}”")
+        st.caption(CONTEXTS.get(r["context"], r["context"]))
+        label, color = CONFIDENCE[r["confidence"]]
+        st.badge(label, color=color)
+        score = max(0.0, min(1.0, r["score"]))
+        st.progress(score, text=f"Match {score:.0%}")
+        lang = LANG_NAMES.get(r["why_lang"], r["why_lang"])
+        st.caption(f"Why this phrase: your words matched the {lang} version “{r['why_text']}”.")
+        st.info(ORDER_NOTE)
+        cols = st.columns(n)
+        for i, s in enumerate(seq):
+            cols[i].button(f"{i + 1}. {s['gloss_en'].upper()}", key=f"chip_{i}", width="stretch",
+                           type="primary" if i == step else "secondary",
+                           on_click=st.session_state.update, kwargs={"ph_step": i})
+        if st.toggle("Show all signs at once", key="ph_all"):
+            for i, s in enumerate(seq):
+                st.markdown(f"**{i + 1}. {s['gloss_en'].capitalize()} · {s['gloss_hi']}**: {s['meaning_en']}")
+                video(s)
+            return
+        s = seq[step]
+        st.markdown(f"**Sign {step + 1} of {n}: {s['gloss_en'].capitalize()} · {s['gloss_hi']}**")
+        st.caption(s["meaning_en"])
+        video(s)
+        prev, nxt = st.columns(2)
+        prev.button("← Previous sign", key="ph_prev", width="stretch", disabled=step == 0,
+                    on_click=st.session_state.update, kwargs={"ph_step": step - 1})
+        nxt.button("Next sign →", key="ph_next", width="stretch", disabled=step >= n - 1,
+                   on_click=st.session_state.update, kwargs={"ph_step": step + 1})
+
+
+def phrases_tab() -> None:
+    st.write("Type a whole everyday sentence (at home, school, the hospital, a shop, while travelling or in an "
+             "emergency). See its key signs one by one.")
+    if "pq" not in st.session_state:
+        st.session_state.pq = ""
+    cols = st.columns(3)
+    for i, ex in enumerate(PHRASE_EXAMPLES):
+        cols[i % 3].button(ex, key=f"ph{i}", width="stretch", on_click=st.session_state.update, kwargs={"pq": ex})
+    pq = st.text_input("Your sentence", key="pq", placeholder="e.g. bus kahan rukti hai, मला ताप आला आहे").strip()
+    if not pq:
+        return
+    try:
+        with st.spinner("Finding the phrase…"):
+            results = cached_phrases(pq)
+    except NotCached:
+        st.warning("This app is in offline demo mode, and this sentence was not prepared in advance. "
+                   "Try one of the examples above.")
+        return
+    except EmbedError:
+        st.error("The search service is not responding right now. Please try again in a minute.")
+        return
+    if not results:
+        st.info("Type a short everyday sentence.")
+        return
+    if results[0]["confidence"] == "low":
+        st.warning("No matching everyday phrase. For single words, try the Find a sign tab.")
+        with st.expander("Closest phrases (not confident)"):
+            for r in results:
+                st.markdown(f"- “{r['text_en']}” ({r['score']:.0%})")
+        return
+    candidates = [r for r in results if r["confidence"] != "low"]
+    if st.session_state.get("ph_q") != pq:  # new sentence: start at the best phrase, first sign
+        st.session_state.update(ph_q=pq, ph_pick=candidates[0]["phrase_id"], ph_step=0)
+    by_id = {r["phrase_id"]: r for r in candidates}
+    if len(candidates) > 1:
+        pick = st.radio("Closest everyday phrases", list(by_id), key="ph_pick",
+                        format_func=lambda pid: f"“{by_id[pid]['text_en']}” ({by_id[pid]['score']:.0%})",
+                        on_change=st.session_state.update, kwargs={"ph_step": 0})
+    else:
+        pick = candidates[0]["phrase_id"]
+    phrase_card(by_id.get(pick, candidates[0]))
+
+
 def about_tab(n_signs: int) -> None:
     st.markdown(
         f"""
@@ -115,6 +205,10 @@ whose texts are closest in meaning. Param 2 is the only AI model used, and it ne
 *No confident match* instead of guessing. "Close but different" lists signs with a nearby meaning,
 so you can check you picked the right one (for example *yesterday* and *tomorrow*, both "kal").
 
+**Everyday phrases.** 120 common sentences for home, school, the hospital, shops, travel and emergencies.
+Your whole sentence is matched to the closest one, and the app shows that phrase's key signs one by one.
+The sign order is **not certified**: ISL has its own grammar and no ISL expert has checked these sequences yet.
+
 **Limits.** This is a word-level aid, not a translator: ISL has its own grammar. Regional sign variants
 exist. Hindi labels and meanings were drafted with an AI coding assistant.
 Designed for Hindi, Hinglish, Marathi and English. Other Indian languages may work but are not verified.
@@ -129,9 +223,11 @@ def main() -> None:
         st.warning("FAKE_EMBED is on: results are random (development mode only).")
     with st.spinner("Loading signs…"):
         n_signs = warm()
-    tab_find, tab_about = st.tabs(["Find a sign", "About"])
+    tab_find, tab_phrases, tab_about = st.tabs(["Find a sign", "Everyday phrases", "About"])
     with tab_find:
         find_tab()
+    with tab_phrases:
+        phrases_tab()
     with tab_about:
         about_tab(n_signs)
     st.divider()

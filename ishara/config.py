@@ -11,6 +11,7 @@ SIGNS_CSV = DATA_DIR / "signs.csv"
 PHRASES_CSV = DATA_DIR / "phrases.csv"
 CACHE_DIR = ROOT / "cache"
 VECTORS_NPZ = CACHE_DIR / "vectors.npz"
+PHRASE_VECTORS_NPZ = CACHE_DIR / "phrase_vectors.npz"
 EMB_CACHE_DB = CACHE_DIR / "emb_cache.sqlite"
 LOGS_DIR = ROOT / "logs"
 MODEL_CALLS_LOG = LOGS_DIR / "model_calls.jsonl"
@@ -40,6 +41,11 @@ LOW_THRESHOLD = 0.72         # < Low: the app abstains ("No confident match")
 # "Close but different": other signs whose anchor centroid is at least this similar to a result.
 CLOSE_SIM = 0.88
 CLOSE_MAX = 2
+# Everyday phrases (T14). PROVISIONAL: set from Claude's own calibration sentences; re-tune on the human
+# phrase dev split. Phrase scores run lower than sign scores (whole sentences vs short anchors).
+PHRASE_HIGH = 0.80
+PHRASE_LOW = 0.68             # below: "No matching everyday phrase" (Claude calib: in min 0.699, out max 0.725, next 0.657)
+PHRASE_TOP_K = 3
 
 # Modes (FAKE_EMBED is local development only, never deployed)
 FAKE_EMBED = os.getenv("FAKE_EMBED") == "1"

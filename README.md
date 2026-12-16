@@ -40,6 +40,11 @@ Each result shows:
 - **why it matched**, e.g. *your words matched the Hindi example "मुझे भूख लगी है"*;
 - up to two **close but different** signs, so you can tell YESTERDAY from TOMORROW.
 
+**Everyday phrases tab.** Type a whole sentence, like `bus stop kahan milega`, `मुझे तेज़ बुखार है` or `पोलिसांना फोन करा`.
+- The app matches it, as a whole, to one of **120 curated everyday phrases**. They cover home, school, the hospital, shops, travel and emergencies.
+- It then steps you through that phrase's key signs, e.g. BUS → STATION → WHERE, with Previous/Next buttons or all at once.
+- The sequences are fixed in the data, never generated, and are labelled **"ISL word order not certified"**.
+
 Tamil, Bengali and other Indian languages may also work through Param 2's cross-lingual matching,
 but **they have not been verified** by native speakers.
 
@@ -75,6 +80,9 @@ but **they have not been verified** by native speakers.
 - **Confidence gate.** Below a threshold the app shows *"No confident match"*. The thresholds are tuned on the
   dev split of the test set only.
 - **Close but different.** These are signs whose anchors are, on average, very close to a result's anchors, for example left/right or headache/pain.
+- **Phrases are matched as a whole.** Each phrase has 4 anchors (its Hindi, Hinglish, Marathi and English wording) in a
+  separate index (`cache/phrase_vectors.npz`), scored the same way, with its own threshold. Below it the app says
+  *"No matching everyday phrase"*.
 - **Nothing is generated.** Every word on screen comes from a data file or a fixed UI string.
 
 ## Every model call
@@ -84,8 +92,9 @@ to `logs/model_calls.jsonl`: call site, kind, number of texts, dimensions, laten
 
 | # | Where (file:function) | When | Input | Output | Approx. calls |
 |---|---|---|---|---|---|
-| 1 | `ishara/embed.py:embed` via `ishara/index.py:build` (`scripts/build_index.py`) | Build time, when anchors change | Anchor texts, batches of 32, no instruction | Vectors → `cache/vectors.npz` | ~89 batches for a full rebuild; only new texts afterwards |
+| 1 | `ishara/embed.py:embed` via `ishara/index.py:build` and `ishara/phrases.py:build` (`scripts/build_index.py`) | Build time, when anchors change | Sign anchor texts (2,826) and phrase anchor texts (480), batches of 32, no instruction | Vectors → `cache/vectors.npz`, `cache/phrase_vectors.npz` | ~104 batches for a full rebuild; only new texts afterwards |
 | 2 | `ishara/embed.py:embed` via `ishara/search.py:search` (called by `app.py`) | Each search, skipped on a cache hit | The user's normalised query, with the query instruction | 1 vector | ≤ 1 per query |
+| 2b | `ishara/embed.py:embed` via `ishara/phrases.py:search_phrases` (called by `app.py`) | Each phrase search, skipped on a cache hit | The user's normalised sentence, with the query instruction | 1 vector | ≤ 1 per query |
 | 3 | `ishara/embed.py:embed` via `eval/run_eval.py:embed_queries` | Evaluation time | Test and no-match queries, batches of 4 | Vectors (cached) | ~50 batches per first run, 0 on re-runs |
 | 4 | `ishara/embed.py:embed` via `scripts/probe_param2.py` | Once, before building (go/no-go probe) | 35 probe queries and 40 short documents (30 labels, 10 sentences) × 3 instructions × 2 sizes | Vectors (cached) | 15 (logged) |
 
