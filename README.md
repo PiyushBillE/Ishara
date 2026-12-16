@@ -127,6 +127,23 @@ Endpoint: Param 2 Embedding `/v1/embeddings` only. The `/v1/rerank` and `/v1/sco
 - The lexical baseline uses rapidfuzz string similarity.
 - Dependencies: streamlit, numpy, pandas, requests, python-dotenv, rapidfuzz and matplotlib (`requirements.txt`).
 
+### Compliance audit
+
+`scripts/audit_model_calls.py` checks the rules automatically:
+- banned packages, in imports (parsed from the code), in `requirements.txt` and in the environment;
+- a single model gateway;
+- no `/rerank` or `/score` calls;
+- every `embed()` call site, read from the code;
+- development switches are off;
+- no API key in the git history or in tracked files;
+- the test-set files are read only by the eval runner.
+
+It never prints secrets. We tested it on purpose-planted violations: all 7 were caught.
+The call log also counts one-off development checks; all of them went through `embed()`.
+
+<!-- audit:start -->
+<!-- audit:end -->
+
 ## Data and credits
 
 - **Sign videos © Indian Sign Language Research and Training Centre (ISLRTC), Govt. of India.**
