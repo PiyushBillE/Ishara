@@ -1,1 +1,63 @@
-"""ishara.index: placeholder (filled in by a later task card)."""
+"""Anchor index: every anchor text (gloss, meaning, examples) of every sign -> one row of a vector matrix.
+
+Anchors come from data/signs.csv (gloss_en, gloss_hi, meaning_en) and data/anchors/*.csv (T7).
+Anchors are embedded as DOCUMENTS (no instruction). Saved to cache/vectors.npz.
+"""
+from functools import lru_cache
+
+import numpy as np
+import pandas as pd
+
+from ishara import config
+from ishara.embed import embed
+from ishara.normalize import normalize
+
+ANCHOR_COLUMNS = ["sign_id", "lang", "script", "kind", "text"]
+
+
+def load_signs() -> pd.DataFrame:
+    return pd.read_csv(config.SIGNS_CSV, keep_default_na=False, dtype=str)
+
+
+def load_anchors() -> pd.DataFrame:
+    signs = load_signs()
+    rows = []
+    for s in signs.itertuples(index=False):
+        rows.append((s.sign_id, "en", "Latn", "gloss", s.gloss_en))
+        rows.append((s.sign_id, "hi", "Deva", "gloss", s.gloss_hi))
+        rows.append((s.sign_id, "en", "Latn", "meaning", f"{s.gloss_en}: {s.meaning_en}"))
+    df = pd.DataFrame(rows, columns=ANCHOR_COLUMNS)
+    files = sorted(config.ANCHORS_DIR.glob("*.csv"))
+    if files:
+        extra = pd.concat([pd.read_csv(f, keep_default_na=False, dtype=str) for f in files], ignore_index=True)
+        extra = extra[extra.sign_id.isin(set(signs.sign_id))]
+        df = pd.concat([df, extra[ANCHOR_COLUMNS]], ignore_index=True)
+    df["text"] = df.text.map(normalize)
+    df = df[df.text != ""].drop_duplicates(["sign_id", "text"]).reset_index(drop=True)
+    return df
+
+
+def build() -> dict:
+    anchors = load_anchors()
+    vecs = embed(anchors.text.tolist(), "document", call_site="build_index")
+    config.CACHE_DIR.mkdir(parents=True, exist_ok=True)
+    np.savez_compressed(
+        config.VECTORS_NPZ,
+        vectors=vecs.astype(np.float16),
+        sign_id=anchors.sign_id.to_numpy(str), lang=anchors.lang.to_numpy(str),
+        kind=anchors.kind.to_numpy(str), text=anchors.text.to_numpy(str),
+        dims=np.array(vecs.shape[1]),
+    )
+    load_index.cache_clear()
+    return {"anchors": len(anchors), "signs": anchors.sign_id.nunique(), "dims": vecs.shape[1]}
+
+
+@lru_cache(maxsize=1)
+def load_index() -> dict:
+    z = np.load(config.VECTORS_NPZ, allow_pickle=False)
+    sign_id = z["sign_id"]
+    uniq, sign_idx = np.unique(sign_id, return_inverse=True)
+    return {
+        "vectors": z["vectors"].astype(np.float32), "sign_id": sign_id, "lang": z["lang"],
+        "kind": z["kind"], "text": z["text"], "signs": uniq, "sign_idx": sign_idx, "dims": int(z["dims"]),
+    }
