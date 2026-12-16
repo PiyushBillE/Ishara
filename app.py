@@ -28,7 +28,15 @@ UI_LANGS = {"English": "en", "हिन्दी": "hi"}
 TAB_KEYS = ["tab_search", "tab_explore", "tab_about"]
 # Captions carry real content (meanings, "why this sign"): Streamlit fades them (grey at opacity 0.6, 3.9:1 on white),
 # below WCAG AA. #4B5060 is 7.9:1.
-BASE_CSS = """<style>.stApp [data-testid="stCaptionContainer"] { color: #4B5060 !important; opacity: 1 !important; }</style>"""
+BASE_CSS = """<style>.stApp [data-testid="stCaptionContainer"] { color: #4B5060 !important; opacity: 1 !important; }
+/* Sign videos are 16:9: size the Drive player to the video, so no grey bars and Drive's controls cover less of it */
+.stApp iframe[src*="drive.google.com/file"] { height: auto !important; aspect-ratio: 16 / 9; max-width: 640px; }
+.stApp [data-testid="stElementContainer"]:has(> iframe[src*="drive.google.com/file"]) { height: auto !important; }
+@media (max-width: 640px) {  /* phones: the video runs to the card's edges */
+  .stApp [data-testid="stElementContainer"]:has(> iframe[src*="drive.google.com/file"])
+    { margin: 0 -15px; width: calc(100% + 30px) !important; max-width: none !important; }
+  .stApp iframe[src*="drive.google.com/file"] { width: 100% !important; max-width: none; }
+}</style>"""
 LARGE_TEXT_CSS = """<style>
 .stApp p, .stApp li, .stApp label, .stApp input, .stApp button p, .stApp [data-testid="stCaptionContainer"] p
   { font-size: 1.25rem !important; line-height: 1.6 !important; }
@@ -111,6 +119,9 @@ def video(r: dict) -> None:
     fid = r["drive_file_id"]
     if re.fullmatch(r"[A-Za-z0-9_-]+", fid):  # Drive ids only: never pass anything else to an iframe
         st.iframe(f"https://drive.google.com/file/d/{fid}/preview", height=300)
+        # Drive's embedded controls are large on a phone: this opens its own full-width player
+        st.link_button(T("watch_full"), f"https://drive.google.com/file/d/{fid}/view", icon=":material/fullscreen:",
+                       width="stretch")
 
 
 def confidence_badge(level: str, score: float) -> None:
@@ -124,7 +135,6 @@ def result_card(rank: int, r: dict) -> None:
         st.markdown(f"### {rank}. {r['gloss_en'].capitalize()} · {r['gloss_hi']}")
         st.caption(r["meaning_en"])
         video(r)
-        st.markdown(f"[{T('open_drive')}](https://drive.google.com/file/d/{r['drive_file_id']}/view)")
         confidence_badge(r["confidence"], r["score"])
         st.caption(T("why_sign", lang=lang_name(r["why_lang"]), kind=T(f"kind_{r['why_kind']}"), text=r["why_text"]))
         if r["close"]:

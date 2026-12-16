@@ -138,3 +138,4 @@ why_route_phrase,Best match: one of 120 everyday phrases. Not what you meant? Pi
 why_route_keys,"Best match: key signs. No everyday phrase matched closely, so the app picked the words it has signs for.","सबसे सही: मुख्य संकेत। कोई रोज़मर्रा का वाक्य ठीक से नहीं मिला, इसलिए ऐप ने वे शब्द चुने जिनके संकेत उसके पास हैं।",ai_draft
 key_missing,No sign in this dictionary for: {words}. Idioms and rarer words are left out.,इस शब्दकोश में इनका संकेत नहीं है: {words}। मुहावरे और कम आम शब्द छूट जाते हैं।,ai_draft
 key_truncated,Only the first {n} words were used. Shorter sentences work better.,सिर्फ़ पहले {n} शब्द इस्तेमाल हुए। छोटे वाक्य बेहतर काम करते हैं।,ai_draft
+watch_full,Watch full screen (Google Drive),पूरी स्क्रीन पर देखें (Google Drive),ai_draft
