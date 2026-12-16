@@ -4,7 +4,11 @@
 
 Live app: **https://ishara-i95y57x5phbrnjflvnltsv.streamlit.app/**
 
-<!-- TODO (T16): screenshot or GIF + demo video link -->
+<img src="docs/screenshot.jpg" alt="Ishara Setu: typing kal shows the ISL signs for yesterday and tomorrow" width="520">
+
+*Typing* `kal` *shows YESTERDAY (and TOMORROW below it), with the ISLRTC video, a confidence level and why it matched.* Try it: [`?q=kal`](https://ishara-i95y57x5phbrnjflvnltsv.streamlit.app/?q=kal)
+
+<!-- DEMO VIDEO: paste the link on the next line, e.g. **Demo video (2 min):** https://... -->
 
 Built for the BharatGen Embeddathon 2026. The only AI model in the product is **Param 2 Embedding**.
 
@@ -31,7 +35,7 @@ communicating with a Deaf person, in their own language.
 | `पाऊस` (Marathi) | RAIN |
 | `where is the toilet` (English) | TOILET |
 | `doctor ko bulao` | DOCTOR |
-| `kal` | YESTERDAY and TOMORROW, both shown, because "kal" means both |
+| `kal` | YESTERDAY and TOMORROW, both shown, because "kal" means both ([open this search](https://ishara-i95y57x5phbrnjflvnltsv.streamlit.app/?q=kal)) |
 | `photosynthesis` | *No confident match*: the app says so instead of guessing |
 
 Each result shows:
@@ -61,6 +65,7 @@ in numpy). Our topic labels are not used. Each group is named after its most cen
 - A switch at the top changes the whole interface to Hindi. All UI text comes from `data/ui_strings.csv` (72 strings, English + Hindi), never from a model.
 - A **Large text** switch raises body text to 20 px.
 - Example queries are chips that wrap on a narrow screen, below the input box.
+- A search can be shared as a link: `…streamlit.app/?q=पानी` opens with it filled in.
 - Every text passes the WCAG AA contrast ratio of 4.5:1, measured in the browser: lowest 5.2:1, captions 8:1, body 13.7:1.
 
 Tamil, Bengali and other Indian languages may also work through Param 2's cross-lingual matching,
@@ -87,7 +92,7 @@ but **they have not been verified** by native speakers.
   - Marathi and Hinglish labels;
   - everyday example sentences in Hindi, Hinglish, Marathi and English.
 
-  That makes 2,826 anchors in total.
+  That makes 2,828 anchors in total.
 - **Max, not average.** A sign's score is its *best* anchor's score. One good match is enough, and that
   anchor becomes the "why" shown to the user.
 - **Queries get an instruction; documents don't.** We use Param 2's asymmetric retrieval mode:
@@ -117,11 +122,11 @@ to `logs/model_calls.jsonl`: call site, kind, number of texts, dimensions, laten
 
 | # | Where (file:function) | When | Input | Output | Approx. calls |
 |---|---|---|---|---|---|
-| 1 | `ishara/embed.py:embed` via `ishara/index.py:build` and `ishara/phrases.py:build` (`scripts/build_index.py`) | Build time, when anchors change | Sign anchor texts (2,826) and phrase anchor texts (480), batches of 32, no instruction | Vectors → `cache/vectors.npz`, `cache/phrase_vectors.npz` | ~104 batches for a full rebuild; only new texts afterwards |
+| 1 | `ishara/embed.py:embed` via `ishara/index.py:build` and `ishara/phrases.py:build` (`scripts/build_index.py`) | Build time, when anchors change | Sign anchor texts (2,828) and phrase anchor texts (483), batches of 32, no instruction | Vectors → `cache/vectors.npz`, `cache/phrase_vectors.npz` | ~104 batches for a full rebuild; only new texts afterwards |
 | 2 | `ishara/embed.py:embed` via `ishara/search.py:search` (called by `app.py`) | Each search, skipped on a cache hit | The user's normalised query, with the query instruction | 1 vector | ≤ 1 per query |
 | 2b | `ishara/embed.py:embed` via `ishara/phrases.py:search_phrases` (called by `app.py`) | Each phrase search, skipped on a cache hit | The user's normalised sentence, with the query instruction | 1 vector | ≤ 1 per query |
 | 2c | `ishara/embed.py:embed` via `ishara/keyideas.py:key_ideas` (called by `app.py`) | Each key-signs search, skipped on a cache hit | All 1–3-word spans of the sentence (≤ 27), with the query instruction, in **one** batched request | 1 vector per span | ≤ 1 per query |
-| 3 | `ishara/embed.py:embed` via `eval/run_eval.py:embed_queries` | Evaluation time | Test and no-match queries, batches of 4 | Vectors (cached) | ~50 batches per first run, 0 on re-runs |
+| 3 | `ishara/embed.py:embed` via `eval/run_eval.py:embed_queries` | Evaluation time | Test, no-match and phrase queries (297), batches of 4 | Vectors (cached) | ~75 batches per first run, 0 on re-runs |
 | 3b | `ishara/embed.py:embed` via `scripts/prewarm_cache.py` (through `search` and `search_phrases`) | Before the demo | The 154 saved showcase queries (words, phrases, key-sign sentences) | Vectors (cached) | ≤ 154 on the first run, 0 afterwards |
 | 4 | `ishara/embed.py:embed` via `scripts/probe_param2.py` | Once, before building (go/no-go probe) | 35 probe queries and 40 short documents (30 labels, 10 sentences) × 3 instructions × 2 sizes | Vectors (cached) | 15 (logged) |
 
@@ -148,7 +153,7 @@ It never prints secrets. We tested it on purpose-planted violations: all 7 were 
 The call log also counts one-off development checks; all of them went through `embed()`.
 
 <!-- audit:start -->
-Audit of commit `6f6bf6d`: all checks passed. Output of `python scripts/audit_model_calls.py`:
+Audit of commit `ef3eb2e`: all checks passed. Output of `python scripts/audit_model_calls.py`:
 
 | Result | Check | Detail |
 |---|---|---|
@@ -161,7 +166,7 @@ Audit of commit `6f6bf6d`: all checks passed. Output of `python scripts/audit_mo
 | INFO | embed() call sites (8) | eval/run_eval.py:embed_queries (call_site=eval); ishara/index.py:build (call_site=build_index); ishara/keyideas.py:key_ideas (call_site=(passed in)); ishara/phrases.py:build (call_site=build_phrase_index); ishara/phrases.py:search_phrases (call_site=(passed in)); ishara/search.py:search (call_site=(passed in)); scripts/probe_param2.py:main (call_site=probe_param2); scripts/probe_param2.py:run (call_site=probe_param2) |
 | PASS | FAKE_EMBED and OFFLINE off (env and .env) | both off |
 | PASS | .env is git-ignored and not tracked | ok |
-| PASS | No API key in git history or tracked files | 2 keys from .env searched (full value and prefix) across 35 commits and 68 tracked files |
+| PASS | No API key in git history or tracked files | 2 keys from .env searched (full value and prefix) across 37 commits and 73 tracked files |
 | PASS | Only eval/run_eval.py names the eval query files | checked string constants (docstrings excluded) |
 | INFO | Model call log: 495 API calls, 442 OK | prewarm 132, build_index 111, eval 82, search 59, calibration 42, phrase_smoke 30, probe_param2 15, t2_check 8, app 5, keyideas 3, timeout_test 2, phrases 2, app_phrases 1, build_phrase_index 1, app_keyideas 1, t23_health 1 |
 <!-- audit:end -->
@@ -175,7 +180,7 @@ Audit of commit `6f6bf6d`: all checks passed. Output of `python scripts/audit_mo
   home, feelings, weather, actions, and questions and replies.
   - We picked them from an everyday-word list and matched them to ISLRTC file names by rule (`scripts/select_signs.py`).
   - Duplicate candidates were reviewed.
-- **Labels, meanings, anchors and the Hindi interface.** The Hindi labels, one-line meanings, all 1,944 multilingual anchor texts and the Hindi UI strings were
+- **Labels, meanings, anchors and the Hindi interface.** The Hindi labels, one-line meanings, all 1,946 multilingual anchor texts and the Hindi UI strings were
   **drafted with an AI coding assistant (Claude Code)**. They are marked `author=ai_draft` in the data and are not yet
   reviewed by native speakers. Param 2 is the only model at run time; the assistant was used only to write code and draft data files.
 - **Libraries:** Streamlit, NumPy, pandas, Requests, python-dotenv, RapidFuzz, Matplotlib.

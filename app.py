@@ -160,8 +160,8 @@ def examples(opts: list[str], target: str) -> None:
 
 def find_tab() -> None:
     st.write(T("find_intro"))
-    if "q" not in st.session_state:
-        st.session_state.q = ""
+    if "q" not in st.session_state:  # a shared link like ?q=kal opens with that search filled in
+        st.session_state.q = str(st.query_params.get("q", ""))[:100]
     off = live_search_off()
     if off:
         saved_queries("sign", "q")
