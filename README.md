@@ -220,8 +220,9 @@ Audit of commit `39ed94f`: all checks passed. Output of `python scripts/audit_mo
 ## Evaluation
 
 Full results are in [`eval/results.md`](eval/results.md); reproduce them with `python eval/run_eval.py`.
-> **Note:** the test queries were written by Claude Code, the same AI assistant that drafted the anchors, not by native
-> speakers. We rewrote every query that copied an anchor sentence (the leakage check now finds 0 copies in 297 queries).
+> **Note:** the test queries were drafted by Claude Code, the same AI assistant that drafted the anchors, and then
+> **reviewed by a team member (Harshal Sukhdare)**; they were not written by native speakers or real users. We rewrote every
+> query that copied an anchor sentence (the leakage check now finds 0 copies in 297 queries).
 > Even so, treat these scores as optimistic; the comparison with the baselines on the same queries is the fairer signal.
 > When the dictionary grew from 324 to 626 signs, 10 no-match queries gained a real sign (cat, dog, lion, horse, elephant,
 > butterfly in Hindi, Hinglish and Marathi, and "cricket ka bat"), so they were moved to the sign test set with the same dev/test split.
