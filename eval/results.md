@@ -1,6 +1,6 @@
 # Samvaad: evaluation results
 
-Run 2026-12-17 11:55 · commit `3ddf4f5` · 5789 anchors for 626 signs · Param 2 Embedding, 1024 dims · query instruction: *Given a word or short phrase in any Indian language or English, find the dictionary entry with the same meaning.*
+Run 2026-12-17 14:01 · commit `d87f0cf` · 5789 anchors for 626 signs · Param 2 Embedding, 1024 dims · query instruction: *Given a word or short phrase in any Indian language or English, find the dictionary entry with the same meaning.*
 
 Reported numbers use the **test split** (150 sign queries, 14 no-match queries). Thresholds are chosen on the dev split (65 + 7) only.
 

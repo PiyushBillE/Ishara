@@ -1,216 +1,216 @@
 query_id,query,lang,script,expected_sign_ids,author,split
-s001,प्यास लगी है,hi,Deva,thirsty|water,claude,dev
-s002,pyaas lagi h,hi-Latn,Latn,thirsty|water,claude,test
-s003,"घसा कोरडा पडलाय, काहीतरी प्यायला दे",mr,Deva,thirsty|water,claude,test
-s004,im so thirsty,en,Latn,thirsty|water,claude,dev
-s005,मुझे बहुत भूख लग रही है,hi,Deva,hungry,claude,test
-s006,bhuk lagi hai yaar,hi-Latn,Latn,hungry,claude,test
-s007,भूक लागली,mr,Deva,hungry,claude,dev
-s008,starving,en,Latn,hungry,claude,test
-s009,डॉक्टर को बुलाइए,hi,Deva,doctor,claude,test
-s010,khana khaya?,hi-Latn,Latn,food|eat,claude,test
-s011,जेवण झालं का,mr,Deva,food|eat|lunch|dinner,claude,dev
-s012,can u call a doctor,en,Latn,doctor|call,claude,test
-s013,पेट में बहुत दर्द हो रहा है,hi,Deva,stomach|pain,claude,test
-s014,paani dedo,hi-Latn,Latn,water,claude,dev
-s015,पाणी दे ना,mr,Deva,water,claude,test
-s016,my tummy hurts,en,Latn,stomach|pain,claude,test
-s017,सिर फटा जा रहा है,hi,Deva,headache,claude,dev
-s018,chai banao na,hi-Latn,Latn,tea,claude,test
-s019,थोडा कडक चहा करू का तुमच्यासाठी,mr,Deva,tea,claude,test
-s020,splitting headache,en,Latn,headache,claude,test
-s021,बुखार है क्या,hi,Deva,fever,claude,dev
-s022,anda bhurji,hi-Latn,Latn,egg,claude,test
-s023,भाजी आणायची आहे,mr,Deva,vegetable,claude,test
-s024,running a temperature,en,Latn,fever,claude,dev
-s025,दवाई कब लेनी है,hi,Deva,medicine|tablet,claude,test
-s026,aloo,hi-Latn,Latn,potato,claude,test
-s027,भात खाल्ला,mr,Deva,rice|eat,claude,dev
-s028,where's the loo,en,Latn,toilet,claude,test
-s029,सबसे नज़दीकी सरकारी अस्पताल किस तरफ़ है,hi,Deva,hospital,claude,test
-s030,namak kam hai,hi-Latn,Latn,salt,claude,test
-s031,पोळी,mr,Deva,roti,claude,dev
-s032,need painkillers,en,Latn,medicine|tablet,claude,test
-s033,माँ कहाँ है,hi,Deva,mother,claude,test
-s034,cheeni dalo,hi-Latn,Latn,sugar,claude,dev
-s035,आई कुठे आहे,mr,Deva,mother,claude,test
-s036,she's expecting a baby,en,Latn,pregnant,claude,test
-s037,पिताजी सुबह से दफ़्तर में हैं,hi,Deva,father|office,claude,dev
-s038,mummy kahan hai,hi-Latn,Latn,mother,claude,test
-s039,माझा भाऊ,mr,Deva,brother,claude,test
-s040,feeling sick,en,Latn,sick|vomit,claude,test
-s041,मेरा छोटा भाई,hi,Deva,brother,claude,dev
-s042,papa ghar pe hai,hi-Latn,Latn,father,claude,test
-s043,माझी बहीण,mr,Deva,sister,claude,test
-s044,mom,en,Latn,mother,claude,dev
-s045,बहन की शादी है,hi,Deva,sister|marriage,claude,test
-s046,bhaiya,hi-Latn,Latn,brother,claude,test
-s047,आजी,mr,Deva,grandmother,claude,dev
-s048,dad,en,Latn,father,claude,test
-s049,दादी जी आ गईं,hi,Deva,grandmother,claude,test
-s050,didi,hi-Latn,Latn,sister,claude,test
-s051,आजोबा,mr,Deva,grandfather,claude,dev
-s052,my bro,en,Latn,brother,claude,test
-s053,छोटू कब से रोए जा रहा है,hi,Deva,baby|child|cry,claude,test
-s054,dost se milne jaa raha hu,hi-Latn,Latn,friend|meet,claude,dev
-s055,माझा मित्र,mr,Deva,friend,claude,test
-s056,grandma,en,Latn,grandmother,claude,test
-s057,चाय पिओगे?,hi,Deva,tea,claude,dev
-s058,sir bhaari bhaari lag raha h,hi-Latn,Latn,headache,claude,test
-s059,डोकं दुखतंय,mr,Deva,headache|pain,claude,test
-s060,hubby,en,Latn,husband,claude,test
-s061,दूध गरम कर दो,hi,Deva,milk,claude,dev
-s062,bukhar hai,hi-Latn,Latn,fever,claude,test
-s063,ताप आला आहे,mr,Deva,fever,claude,test
-s064,cuppa tea,en,Latn,tea,claude,dev
-s065,रोटी और सब्ज़ी,hi,Deva,roti|vegetable,claude,test
-s066,khansi ruk nahi rahi,hi-Latn,Latn,cough,claude,test
-s067,पोट दुखतंय,mr,Deva,stomach|pain,claude,dev
-s068,breakfast time,en,Latn,breakfast,claude,test
-s069,आम बहुत मीठा है,hi,Deva,mango|sweet,claude,test
-s070,ulti ho rahi hai,hi-Latn,Latn,vomit,claude,test
-s071,दवाखान्यात जायचं आहे,mr,Deva,hospital|doctor,claude,dev
-s072,veggies,en,Latn,vegetable,claude,test
-s073,बारिश हो रही है,hi,Deva,rain,claude,test
-s074,chakkar aa raha hai,hi-Latn,Latn,dizzy,claude,dev
-s075,औषध घे,mr,Deva,medicine,claude,test
-s076,it's pouring,en,Latn,rain,claude,test
-s077,आज तो हाड़ कँपा देने वाली सर्दी है,hi,Deva,cold|winter,claude,dev
-s078,chot lag gayi,hi-Latn,Latn,injury|pain,claude,test
-s079,कोणीतरी डॉक्टर साहेबांना फोन लावा,mr,Deva,doctor|call,claude,test
-s080,freezing outside,en,Latn,cold,claude,test
-s081,गर्मी बहुत है,hi,Deva,hot|summer,claude,dev
-s082,dawai do,hi-Latn,Latn,medicine,claude,test
-s083,पाऊस पडतोय,mr,Deva,rain,claude,test
-s084,scorching heat,en,Latn,hot|summer,claude,dev
-s085,कल मिलते हैं,hi,Deva,tomorrow|meet,claude,test
-s086,ambulance bulao jaldi,hi-Latn,Latn,ambulance,claude,test
-s087,खूप थंडी आहे,mr,Deva,cold|winter,claude,dev
-s088,catch you tmrw then,en,Latn,tomorrow|meet,claude,test
-s089,फ़ौरन यहाँ आ जाओ,hi,Deva,now|come,claude,test
-s090,madad karo,hi-Latn,Latn,help,claude,test
-s091,उन्हाळा सुरू झाला,mr,Deva,summer|hot,claude,dev
-s092,right now,en,Latn,now,claude,test
-s093,बाद में बात करेंगे,hi,Deva,later,claude,test
-s094,"100 number pe call lagao, police chahiye",hi-Latn,Latn,police|call,claude,dev
-s095,उद्या सकाळी परत भेटूया,mr,Deva,tomorrow|meet,claude,test
-s096,in the evening,en,Latn,evening,claude,test
-s097,सुबह जल्दी उठना है,hi,Deva,morning|early,claude,dev
-s098,"zameen hil rahi hai, bhukamp lag raha",hi-Latn,Latn,earthquake,claude,test
-s099,आज,mr,Deva,today,claude,test
-s100,got the time?,en,Latn,time,claude,test
-s101,रात हो गई,hi,Deva,night,claude,dev
-s102,baadh aa gayi,hi-Latn,Latn,flood,claude,test
-s103,संध्याकाळी,mr,Deva,evening,claude,test
-s104,how much does it cost,en,Latn,how_much|price,claude,dev
-s105,ये कितने का है,hi,Deva,how_much|price,claude,test
-s106,kal,hi-Latn,Latn,yesterday|tomorrow,claude,test
-s107,रात्र झाली,mr,Deva,night,claude,dev
-s108,too pricey,en,Latn,expensive,claude,test
-s109,बहुत महंगा है,hi,Deva,expensive,claude,test
-s110,aaj ka din,hi-Latn,Latn,today|day,claude,test
-s111,किती पैसे झाले,mr,Deva,how_much|money|price,claude,dev
-s112,cash,en,Latn,money,claude,test
-s113,"जेब बिल्कुल खाली है, एक रुपया नहीं",hi,Deva,money,claude,test
-s114,sham 6 baje milna pakka,hi-Latn,Latn,evening|meet,claude,dev
-s115,खूप महाग आहे,mr,Deva,expensive,claude,test
-s116,pay the bill,en,Latn,bill|pay,claude,test
-s117,आज दुकान का शटर गिरा हुआ है,hi,Deva,shop|close,claude,dev
-s118,kitne ka hai,hi-Latn,Latn,how_much|price,claude,test
-s119,बाजारात जायचं आहे,mr,Deva,market,claude,test
-s120,grocery store,en,Latn,shop|market,claude,test
-s121,बस कब आएगी,hi,Deva,bus,claude,dev
-s122,bahut mehenga hai bhai,hi-Latn,Latn,expensive,claude,test
-s123,बस कधी येणार,mr,Deva,bus|when,claude,test
-s124,when's the next bus,en,Latn,bus|when,claude,dev
-s125,गाड़ी दो घंटे देरी से चल रही है,hi,Deva,train|late,claude,test
-s126,thoda sasta do,hi-Latn,Latn,cheap,claude,test
-s127,रेल्वे स्टेशन,mr,Deva,station|train,claude,dev
-s128,train station,en,Latn,station|train,claude,test
-s129,टिकट कहाँ मिलेगा,hi,Deva,ticket,claude,test
-s130,bill dedo,hi-Latn,Latn,bill,claude,test
-s131,मदत करा,mr,Deva,help,claude,dev
-s132,cab,en,Latn,taxi,claude,test
-s133,बचाओ!,hi,Deva,help,claude,test
-s134,atm kidhar hai,hi-Latn,Latn,atm,claude,dev
-s135,कोणी पोलीस बोलवा रे,mr,Deva,police,claude,test
-s136,hang a left at the signal,en,Latn,left,claude,test
-s137,आग लग गई,hi,Deva,fire,claude,dev
-s138,bus stop kaha hai,hi-Latn,Latn,bus,claude,test
-s139,आग लागली,mr,Deva,fire,claude,test
-s140,somebody dial 100,en,Latn,police|call,claude,test
-s141,पुलिस बुलाओ,hi,Deva,police,claude,dev
-s142,auto bulao,hi-Latn,Latn,auto_rickshaw,claude,test
-s143,मला खूप घाबरल्यासारखं होतंय,mr,Deva,afraid,claude,test
-s144,my purse got nicked on the bus,en,Latn,thief,claude,dev
-s145,चोर भाग गया,hi,Deva,thief,claude,test
-s146,tikat,hi-Latn,Latn,ticket,claude,test
-s147,मी खूप आनंदी आहे,mr,Deva,happy,claude,dev
-s148,i'm scared,en,Latn,afraid,claude,test
-s149,मुझे डर लग रहा है,hi,Deva,afraid,claude,test
-s150,seedha jao,hi-Latn,Latn,straight,claude,test
-s151,दमलो,mr,Deva,tired,claude,dev
-s152,i'm exhausted,en,Latn,tired,claude,test
-s153,मैं बहुत खुश हूँ,hi,Deva,happy,claude,test
-s154,left lo,hi-Latn,Latn,left,claude,dev
-s155,धन्यवाद,mr,Deva,thank_you,claude,test
-s156,thx so much!!,en,Latn,thank_you,claude,test
-s157,थक गया हूँ,hi,Deva,tired,claude,dev
-s158,baarish,hi-Latn,Latn,rain,claude,test
-s159,माफ करा,mr,Deva,sorry,claude,test
-s160,my bad,en,Latn,sorry,claude,test
-s161,बहुत बहुत धन्यवाद,hi,Deva,thank_you,claude,dev
-s162,"bahut thandi hawa chal rahi h, kaanp raha hu",hi-Latn,Latn,cold,claude,test
-s163,हो,mr,Deva,yes,claude,test
-s164,yep,en,Latn,yes,claude,dev
-s165,माफ़ कीजिए,hi,Deva,sorry,claude,test
-s166,gussa mat karo,hi-Latn,Latn,angry,claude,test
-s167,नाही,mr,Deva,no,claude,dev
-s168,nope,en,Latn,no,claude,test
-s169,फिर से बोलो,hi,Deva,again,claude,test
-s170,bahut khush hu,hi-Latn,Latn,happy,claude,test
-s171,कुठे,mr,Deva,where,claude,dev
-s172,bye,en,Latn,goodbye,claude,test
-s173,ज़रा धीरे बोलिए,hi,Deva,slow,claude,test
-s174,udaas kyu ho,hi-Latn,Latn,sad,claude,dev
-s175,का?,mr,Deva,why,claude,test
-s176,heyyy,en,Latn,hello,claude,test
-s177,शौचालय किधर है,hi,Deva,toilet,claude,dev
-s178,shukriya,hi-Latn,Latn,thank_you,claude,test
-s179,शाळेत जायचं,mr,Deva,school,claude,test
-s180,the teacher,en,Latn,teacher,claude,test
-s181,चाबी नहीं मिल रही,hi,Deva,key,claude,dev
-s182,haan,hi-Latn,Latn,yes,claude,test
-s183,पुस्तक वाच,mr,Deva,book|read,claude,test
-s184,switch on the fan,en,Latn,fan,claude,dev
-s185,बत्ती चली गई,hi,Deva,electricity|light,claude,test
-s186,nahi,hi-Latn,Latn,no,claude,test
-s187,दार बंद कर,mr,Deva,door|close,claude,dev
-s188,lights went out,en,Latn,electricity|light,claude,test
-s189,ज़रा पंखे का स्विच ऑन कर दो,hi,Deva,fan,claude,test
-s190,kaun hai,hi-Latn,Latn,who,claude,test
-s191,झोप आली आहे,mr,Deva,sleep|tired,claude,dev
-s192,watch tv,en,Latn,television,claude,test
-s193,परीक्षा कब है,hi,Deva,exam,claude,test
-s194,padhai karo,hi-Latn,Latn,study|read|learn,claude,dev
-s195,अंघोळ कर,mr,Deva,bath,claude,test
-s196,go scrub your hands with soap,en,Latn,wash|hand,claude,test
-s197,मंदिर जाना है,hi,Deva,temple,claude,dev
-s198,darwaza band karo,hi-Latn,Latn,door|close,claude,test
-s199,bedtime,en,Latn,sleep|night,claude,test
-s200,इतवार को छुट्टी है,hi,Deva,sunday|holiday,claude,test
-s201,khidki kholo,hi-Latn,Latn,window|open,claude,dev
-s202,phone kahan rakha,hi-Latn,Latn,mobile_phone,claude,test
-s203,nahana hai,hi-Latn,Latn,bath,claude,test
-s204,aaj saare kapde dhulne daalne hain,hi-Latn,Latn,clothes|wash,claude,dev
-s205,soja ab,hi-Latn,Latn,sleep,claude,test
-s_moved_01,फुलपाखरू,mr,Deva,butterfly,claude,test
-s_moved_02,हत्ती,mr,Deva,elephant,claude,dev
-s_moved_03,तितली,hi,Deva,butterfly,claude,test
-s_moved_04,billi,hi-Latn,Latn,cat,claude,test
-s_moved_05,हाथी,hi,Deva,elephant,claude,dev
-s_moved_06,मांजर,mr,Deva,cat,claude,test
-s_moved_07,कुत्ता,hi,Deva,dog,claude,test
-s_moved_08,sher,hi-Latn,Latn,lion,claude,test
-s_moved_09,घोडा,mr,Deva,horse,claude,dev
-s_moved_10,cricket ka bat,hi-Latn,Latn,cricket_bat,claude,test
+s001,प्यास लगी है,hi,Deva,thirsty|water,ai_draft,dev
+s002,pyaas lagi h,hi-Latn,Latn,thirsty|water,ai_draft,test
+s003,"घसा कोरडा पडलाय, काहीतरी प्यायला दे",mr,Deva,thirsty|water,ai_draft,test
+s004,im so thirsty,en,Latn,thirsty|water,ai_draft,dev
+s005,मुझे बहुत भूख लग रही है,hi,Deva,hungry,ai_draft,test
+s006,bhuk lagi hai yaar,hi-Latn,Latn,hungry,ai_draft,test
+s007,भूक लागली,mr,Deva,hungry,ai_draft,dev
+s008,starving,en,Latn,hungry,ai_draft,test
+s009,डॉक्टर को बुलाइए,hi,Deva,doctor,ai_draft,test
+s010,khana khaya?,hi-Latn,Latn,food|eat,ai_draft,test
+s011,जेवण झालं का,mr,Deva,food|eat|lunch|dinner,ai_draft,dev
+s012,can u call a doctor,en,Latn,doctor|call,ai_draft,test
+s013,पेट में बहुत दर्द हो रहा है,hi,Deva,stomach|pain,ai_draft,test
+s014,paani dedo,hi-Latn,Latn,water,ai_draft,dev
+s015,पाणी दे ना,mr,Deva,water,ai_draft,test
+s016,my tummy hurts,en,Latn,stomach|pain,ai_draft,test
+s017,सिर फटा जा रहा है,hi,Deva,headache,ai_draft,dev
+s018,chai banao na,hi-Latn,Latn,tea,ai_draft,test
+s019,थोडा कडक चहा करू का तुमच्यासाठी,mr,Deva,tea,ai_draft,test
+s020,splitting headache,en,Latn,headache,ai_draft,test
+s021,बुखार है क्या,hi,Deva,fever,ai_draft,dev
+s022,anda bhurji,hi-Latn,Latn,egg,ai_draft,test
+s023,भाजी आणायची आहे,mr,Deva,vegetable,ai_draft,test
+s024,running a temperature,en,Latn,fever,ai_draft,dev
+s025,दवाई कब लेनी है,hi,Deva,medicine|tablet,ai_draft,test
+s026,aloo,hi-Latn,Latn,potato,ai_draft,test
+s027,भात खाल्ला,mr,Deva,rice|eat,ai_draft,dev
+s028,where's the loo,en,Latn,toilet,ai_draft,test
+s029,सबसे नज़दीकी सरकारी अस्पताल किस तरफ़ है,hi,Deva,hospital,ai_draft,test
+s030,namak kam hai,hi-Latn,Latn,salt,ai_draft,test
+s031,पोळी,mr,Deva,roti,ai_draft,dev
+s032,need painkillers,en,Latn,medicine|tablet,ai_draft,test
+s033,माँ कहाँ है,hi,Deva,mother,ai_draft,test
+s034,cheeni dalo,hi-Latn,Latn,sugar,ai_draft,dev
+s035,आई कुठे आहे,mr,Deva,mother,ai_draft,test
+s036,she's expecting a baby,en,Latn,pregnant,ai_draft,test
+s037,पिताजी सुबह से दफ़्तर में हैं,hi,Deva,father|office,ai_draft,dev
+s038,mummy kahan hai,hi-Latn,Latn,mother,ai_draft,test
+s039,माझा भाऊ,mr,Deva,brother,ai_draft,test
+s040,feeling sick,en,Latn,sick|vomit,ai_draft,test
+s041,मेरा छोटा भाई,hi,Deva,brother,ai_draft,dev
+s042,papa ghar pe hai,hi-Latn,Latn,father,ai_draft,test
+s043,माझी बहीण,mr,Deva,sister,ai_draft,test
+s044,mom,en,Latn,mother,ai_draft,dev
+s045,बहन की शादी है,hi,Deva,sister|marriage,ai_draft,test
+s046,bhaiya,hi-Latn,Latn,brother,ai_draft,test
+s047,आजी,mr,Deva,grandmother,ai_draft,dev
+s048,dad,en,Latn,father,ai_draft,test
+s049,दादी जी आ गईं,hi,Deva,grandmother,ai_draft,test
+s050,didi,hi-Latn,Latn,sister,ai_draft,test
+s051,आजोबा,mr,Deva,grandfather,ai_draft,dev
+s052,my bro,en,Latn,brother,ai_draft,test
+s053,छोटू कब से रोए जा रहा है,hi,Deva,baby|child|cry,ai_draft,test
+s054,dost se milne jaa raha hu,hi-Latn,Latn,friend|meet,ai_draft,dev
+s055,माझा मित्र,mr,Deva,friend,ai_draft,test
+s056,grandma,en,Latn,grandmother,ai_draft,test
+s057,चाय पिओगे?,hi,Deva,tea,ai_draft,dev
+s058,sir bhaari bhaari lag raha h,hi-Latn,Latn,headache,ai_draft,test
+s059,डोकं दुखतंय,mr,Deva,headache|pain,ai_draft,test
+s060,hubby,en,Latn,husband,ai_draft,test
+s061,दूध गरम कर दो,hi,Deva,milk,ai_draft,dev
+s062,bukhar hai,hi-Latn,Latn,fever,ai_draft,test
+s063,ताप आला आहे,mr,Deva,fever,ai_draft,test
+s064,cuppa tea,en,Latn,tea,ai_draft,dev
+s065,रोटी और सब्ज़ी,hi,Deva,roti|vegetable,ai_draft,test
+s066,khansi ruk nahi rahi,hi-Latn,Latn,cough,ai_draft,test
+s067,पोट दुखतंय,mr,Deva,stomach|pain,ai_draft,dev
+s068,breakfast time,en,Latn,breakfast,ai_draft,test
+s069,आम बहुत मीठा है,hi,Deva,mango|sweet,ai_draft,test
+s070,ulti ho rahi hai,hi-Latn,Latn,vomit,ai_draft,test
+s071,दवाखान्यात जायचं आहे,mr,Deva,hospital|doctor,ai_draft,dev
+s072,veggies,en,Latn,vegetable,ai_draft,test
+s073,बारिश हो रही है,hi,Deva,rain,ai_draft,test
+s074,chakkar aa raha hai,hi-Latn,Latn,dizzy,ai_draft,dev
+s075,औषध घे,mr,Deva,medicine,ai_draft,test
+s076,it's pouring,en,Latn,rain,ai_draft,test
+s077,आज तो हाड़ कँपा देने वाली सर्दी है,hi,Deva,cold|winter,ai_draft,dev
+s078,chot lag gayi,hi-Latn,Latn,injury|pain,ai_draft,test
+s079,कोणीतरी डॉक्टर साहेबांना फोन लावा,mr,Deva,doctor|call,ai_draft,test
+s080,freezing outside,en,Latn,cold,ai_draft,test
+s081,गर्मी बहुत है,hi,Deva,hot|summer,ai_draft,dev
+s082,dawai do,hi-Latn,Latn,medicine,ai_draft,test
+s083,पाऊस पडतोय,mr,Deva,rain,ai_draft,test
+s084,scorching heat,en,Latn,hot|summer,ai_draft,dev
+s085,कल मिलते हैं,hi,Deva,tomorrow|meet,ai_draft,test
+s086,ambulance bulao jaldi,hi-Latn,Latn,ambulance,ai_draft,test
+s087,खूप थंडी आहे,mr,Deva,cold|winter,ai_draft,dev
+s088,catch you tmrw then,en,Latn,tomorrow|meet,ai_draft,test
+s089,फ़ौरन यहाँ आ जाओ,hi,Deva,now|come,ai_draft,test
+s090,madad karo,hi-Latn,Latn,help,ai_draft,test
+s091,उन्हाळा सुरू झाला,mr,Deva,summer|hot,ai_draft,dev
+s092,right now,en,Latn,now,ai_draft,test
+s093,बाद में बात करेंगे,hi,Deva,later,ai_draft,test
+s094,"100 number pe call lagao, police chahiye",hi-Latn,Latn,police|call,ai_draft,dev
+s095,उद्या सकाळी परत भेटूया,mr,Deva,tomorrow|meet,ai_draft,test
+s096,in the evening,en,Latn,evening,ai_draft,test
+s097,सुबह जल्दी उठना है,hi,Deva,morning|early,ai_draft,dev
+s098,"zameen hil rahi hai, bhukamp lag raha",hi-Latn,Latn,earthquake,ai_draft,test
+s099,आज,mr,Deva,today,ai_draft,test
+s100,got the time?,en,Latn,time,ai_draft,test
+s101,रात हो गई,hi,Deva,night,ai_draft,dev
+s102,baadh aa gayi,hi-Latn,Latn,flood,ai_draft,test
+s103,संध्याकाळी,mr,Deva,evening,ai_draft,test
+s104,how much does it cost,en,Latn,how_much|price,ai_draft,dev
+s105,ये कितने का है,hi,Deva,how_much|price,ai_draft,test
+s106,kal,hi-Latn,Latn,yesterday|tomorrow,ai_draft,test
+s107,रात्र झाली,mr,Deva,night,ai_draft,dev
+s108,too pricey,en,Latn,expensive,ai_draft,test
+s109,बहुत महंगा है,hi,Deva,expensive,ai_draft,test
+s110,aaj ka din,hi-Latn,Latn,today|day,ai_draft,test
+s111,किती पैसे झाले,mr,Deva,how_much|money|price,ai_draft,dev
+s112,cash,en,Latn,money,ai_draft,test
+s113,"जेब बिल्कुल खाली है, एक रुपया नहीं",hi,Deva,money,ai_draft,test
+s114,sham 6 baje milna pakka,hi-Latn,Latn,evening|meet,ai_draft,dev
+s115,खूप महाग आहे,mr,Deva,expensive,ai_draft,test
+s116,pay the bill,en,Latn,bill|pay,ai_draft,test
+s117,आज दुकान का शटर गिरा हुआ है,hi,Deva,shop|close,ai_draft,dev
+s118,kitne ka hai,hi-Latn,Latn,how_much|price,ai_draft,test
+s119,बाजारात जायचं आहे,mr,Deva,market,ai_draft,test
+s120,grocery store,en,Latn,shop|market,ai_draft,test
+s121,बस कब आएगी,hi,Deva,bus,ai_draft,dev
+s122,bahut mehenga hai bhai,hi-Latn,Latn,expensive,ai_draft,test
+s123,बस कधी येणार,mr,Deva,bus|when,ai_draft,test
+s124,when's the next bus,en,Latn,bus|when,ai_draft,dev
+s125,गाड़ी दो घंटे देरी से चल रही है,hi,Deva,train|late,ai_draft,test
+s126,thoda sasta do,hi-Latn,Latn,cheap,ai_draft,test
+s127,रेल्वे स्टेशन,mr,Deva,station|train,ai_draft,dev
+s128,train station,en,Latn,station|train,ai_draft,test
+s129,टिकट कहाँ मिलेगा,hi,Deva,ticket,ai_draft,test
+s130,bill dedo,hi-Latn,Latn,bill,ai_draft,test
+s131,मदत करा,mr,Deva,help,ai_draft,dev
+s132,cab,en,Latn,taxi,ai_draft,test
+s133,बचाओ!,hi,Deva,help,ai_draft,test
+s134,atm kidhar hai,hi-Latn,Latn,atm,ai_draft,dev
+s135,कोणी पोलीस बोलवा रे,mr,Deva,police,ai_draft,test
+s136,hang a left at the signal,en,Latn,left,ai_draft,test
+s137,आग लग गई,hi,Deva,fire,ai_draft,dev
+s138,bus stop kaha hai,hi-Latn,Latn,bus,ai_draft,test
+s139,आग लागली,mr,Deva,fire,ai_draft,test
+s140,somebody dial 100,en,Latn,police|call,ai_draft,test
+s141,पुलिस बुलाओ,hi,Deva,police,ai_draft,dev
+s142,auto bulao,hi-Latn,Latn,auto_rickshaw,ai_draft,test
+s143,मला खूप घाबरल्यासारखं होतंय,mr,Deva,afraid,ai_draft,test
+s144,my purse got nicked on the bus,en,Latn,thief,ai_draft,dev
+s145,चोर भाग गया,hi,Deva,thief,ai_draft,test
+s146,tikat,hi-Latn,Latn,ticket,ai_draft,test
+s147,मी खूप आनंदी आहे,mr,Deva,happy,ai_draft,dev
+s148,i'm scared,en,Latn,afraid,ai_draft,test
+s149,मुझे डर लग रहा है,hi,Deva,afraid,ai_draft,test
+s150,seedha jao,hi-Latn,Latn,straight,ai_draft,test
+s151,दमलो,mr,Deva,tired,ai_draft,dev
+s152,i'm exhausted,en,Latn,tired,ai_draft,test
+s153,मैं बहुत खुश हूँ,hi,Deva,happy,ai_draft,test
+s154,left lo,hi-Latn,Latn,left,ai_draft,dev
+s155,धन्यवाद,mr,Deva,thank_you,ai_draft,test
+s156,thx so much!!,en,Latn,thank_you,ai_draft,test
+s157,थक गया हूँ,hi,Deva,tired,ai_draft,dev
+s158,baarish,hi-Latn,Latn,rain,ai_draft,test
+s159,माफ करा,mr,Deva,sorry,ai_draft,test
+s160,my bad,en,Latn,sorry,ai_draft,test
+s161,बहुत बहुत धन्यवाद,hi,Deva,thank_you,ai_draft,dev
+s162,"bahut thandi hawa chal rahi h, kaanp raha hu",hi-Latn,Latn,cold,ai_draft,test
+s163,हो,mr,Deva,yes,ai_draft,test
+s164,yep,en,Latn,yes,ai_draft,dev
+s165,माफ़ कीजिए,hi,Deva,sorry,ai_draft,test
+s166,gussa mat karo,hi-Latn,Latn,angry,ai_draft,test
+s167,नाही,mr,Deva,no,ai_draft,dev
+s168,nope,en,Latn,no,ai_draft,test
+s169,फिर से बोलो,hi,Deva,again,ai_draft,test
+s170,bahut khush hu,hi-Latn,Latn,happy,ai_draft,test
+s171,कुठे,mr,Deva,where,ai_draft,dev
+s172,bye,en,Latn,goodbye,ai_draft,test
+s173,ज़रा धीरे बोलिए,hi,Deva,slow,ai_draft,test
+s174,udaas kyu ho,hi-Latn,Latn,sad,ai_draft,dev
+s175,का?,mr,Deva,why,ai_draft,test
+s176,heyyy,en,Latn,hello,ai_draft,test
+s177,शौचालय किधर है,hi,Deva,toilet,ai_draft,dev
+s178,shukriya,hi-Latn,Latn,thank_you,ai_draft,test
+s179,शाळेत जायचं,mr,Deva,school,ai_draft,test
+s180,the teacher,en,Latn,teacher,ai_draft,test
+s181,चाबी नहीं मिल रही,hi,Deva,key,ai_draft,dev
+s182,haan,hi-Latn,Latn,yes,ai_draft,test
+s183,पुस्तक वाच,mr,Deva,book|read,ai_draft,test
+s184,switch on the fan,en,Latn,fan,ai_draft,dev
+s185,बत्ती चली गई,hi,Deva,electricity|light,ai_draft,test
+s186,nahi,hi-Latn,Latn,no,ai_draft,test
+s187,दार बंद कर,mr,Deva,door|close,ai_draft,dev
+s188,lights went out,en,Latn,electricity|light,ai_draft,test
+s189,ज़रा पंखे का स्विच ऑन कर दो,hi,Deva,fan,ai_draft,test
+s190,kaun hai,hi-Latn,Latn,who,ai_draft,test
+s191,झोप आली आहे,mr,Deva,sleep|tired,ai_draft,dev
+s192,watch tv,en,Latn,television,ai_draft,test
+s193,परीक्षा कब है,hi,Deva,exam,ai_draft,test
+s194,padhai karo,hi-Latn,Latn,study|read|learn,ai_draft,dev
+s195,अंघोळ कर,mr,Deva,bath,ai_draft,test
+s196,go scrub your hands with soap,en,Latn,wash|hand,ai_draft,test
+s197,मंदिर जाना है,hi,Deva,temple,ai_draft,dev
+s198,darwaza band karo,hi-Latn,Latn,door|close,ai_draft,test
+s199,bedtime,en,Latn,sleep|night,ai_draft,test
+s200,इतवार को छुट्टी है,hi,Deva,sunday|holiday,ai_draft,test
+s201,khidki kholo,hi-Latn,Latn,window|open,ai_draft,dev
+s202,phone kahan rakha,hi-Latn,Latn,mobile_phone,ai_draft,test
+s203,nahana hai,hi-Latn,Latn,bath,ai_draft,test
+s204,aaj saare kapde dhulne daalne hain,hi-Latn,Latn,clothes|wash,ai_draft,dev
+s205,soja ab,hi-Latn,Latn,sleep,ai_draft,test
+s_moved_01,फुलपाखरू,mr,Deva,butterfly,ai_draft,test
+s_moved_02,हत्ती,mr,Deva,elephant,ai_draft,dev
+s_moved_03,तितली,hi,Deva,butterfly,ai_draft,test
+s_moved_04,billi,hi-Latn,Latn,cat,ai_draft,test
+s_moved_05,हाथी,hi,Deva,elephant,ai_draft,dev
+s_moved_06,मांजर,mr,Deva,cat,ai_draft,test
+s_moved_07,कुत्ता,hi,Deva,dog,ai_draft,test
+s_moved_08,sher,hi-Latn,Latn,lion,ai_draft,test
+s_moved_09,घोडा,mr,Deva,horse,ai_draft,dev
+s_moved_10,cricket ka bat,hi-Latn,Latn,cricket_bat,ai_draft,test

@@ -1,4 +1,4 @@
-"""Evaluation runner. The ONLY code allowed to read eval/queries_*.csv (CLAUDE.md rule 6).
+"""Evaluation runner. The ONLY code allowed to read eval/queries_*.csv (test-set rule: the queries stay unseen by the rest of the code).
 
   python eval/run_eval.py --check   validate the human-written query files; prints counts and query_ids only,
                                     never query text

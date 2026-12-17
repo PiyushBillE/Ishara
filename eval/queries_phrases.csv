@@ -1,62 +1,62 @@
 query_id,query,lang,script,expected_sign_ids,author,split
-p001,yaar bahut bhookh lagi hai kuch khane ko do,hi-Latn,Latn,home_01,claude,dev
-p002,"गला सूख रहा है, एक गिलास पानी लाओ",hi,Deva,home_03,claude,test
-p003,"मला भूक लागली आहे, जेवायला दे",mr,Deva,home_01,claude,test
-p004,could you make some tea,en,Latn,home_04,claude,dev
-p005,aaj dinner mein kya bana hai,hi-Latn,Latn,home_02,claude,test
-p006,दरवाज़ा बंद कर दो,hi,Deva,home_08,claude,test
-p007,बाहेरचं दार लावून घे,mr,Deva,home_08,claude,dev
-p008,power cut again,en,Latn,home_10,claude,test
-p009,ek glass paani milega,hi-Latn,Latn,home_03,claude,test
-p010,"कमरे में घुटन है, खिड़की ज़रा खोलो",hi,Deva,home_09,claude,test
-p011,मला ताप आलाय,mr,Deva,hospital_03,claude,dev
-p012,where did I put my keys,en,Latn,home_12,claude,test
-p013,maa chai bana do please,hi-Latn,Latn,home_04,claude,test
-p014,"सिर घूम रहा है, खड़ा नहीं हो पा रहा",hi,Deva,hospital_05,claude,dev
-p015,डोकं दुखतंय,mr,Deva,hospital_02,claude,test
-p016,apologies for coming late,en,Latn,school_20,claude,test
-p017,main so raha hu ab,hi-Latn,Latn,home_05,claude,dev
-p018,पेट में दर्द है,hi,Deva,hospital_04,claude,test
-p019,हे किती रुपयांचं आहे,mr,Deva,shop_01|shop_02,claude,test
-p020,my head is killing me,en,Latn,hospital_02,claude,test
-p021,light gayi kya,hi-Latn,Latn,home_10,claude,dev
-p022,ये दवाई खाने के बाद लेना,hi,Deva,hospital_09,claude,test
-p023,स्टेशन कुठे आहे,mr,Deva,travel_05,claude,test
-p024,how much for this one,en,Latn,shop_01|shop_02,claude,dev
-p025,mera phone kidhar gaya,hi-Latn,Latn,home_11,claude,test
-p026,दुकान कब बंद होगी,hi,Deva,shop_11,claude,test
-p027,मदत करा,mr,Deva,emergency_01,claude,dev
-p028,which way to the train station,en,Latn,travel_05,claude,test
-p029,ghar ki chaabi kisne uthayi,hi-Latn,Latn,home_12,claude,test
-p030,"भैया हिसाब बना दो, कितना हुआ",hi,Deva,shop_13,claude,test
-p031,लवकर पोलिसांना फोन करा कोणीतरी,mr,Deva,emergency_02,claude,dev
-p032,somebody help,en,Latn,emergency_01,claude,test
-p033,pehle haath saaf karo phir khana milega,hi-Latn,Latn,home_13,claude,test
-p034,स्टेशन जाने का रास्ता बता दीजिए,hi,Deva,travel_05,claude,dev
-p035,there's been a crash,en,Latn,emergency_05,claude,test
-p036,tumhara naam kya hai,hi-Latn,Latn,school_01,claude,test
-p037,"जल्दी 108 पर फ़ोन करो, गाड़ी भेजें",hi,Deva,emergency_03,claude,dev
-p038,I'm totally lost,en,Latn,travel_10,claude,test
-p039,kuch palle nahi pada,hi-Latn,Latn,school_03,claude,test
-p040,दुर्घटना हो गई है,hi,Deva,emergency_05,claude,test
-p041,thoda dheere bolo,hi-Latn,Latn,school_05,claude,dev
-p042,paper kab se shuru ho rahe hain,hi-Latn,Latn,school_07,claude,test
-p043,school ka kaam pura kiya ya nahi,hi-Latn,Latn,school_08,claude,test
-p044,doctor ko bulao jaldi,hi-Latn,Latn,hospital_01,claude,dev
-p045,sar me dard hai,hi-Latn,Latn,hospital_02,claude,test
-p046,"badan tap raha hai, temperature hai shayad",hi-Latn,Latn,hospital_03,claude,test
-p047,ye kitne ka hai bhaiya,hi-Latn,Latn,shop_01|shop_02,claude,dev
-p048,bahut mehenga hai,hi-Latn,Latn,shop_03,claude,test
-p049,thoda kam karo na,hi-Latn,Latn,shop_04,claude,test
-p050,atm kidhar hai,hi-Latn,Latn,shop_15,claude,test
-p051,bus pakadne ke liye kahan khada hona hai,hi-Latn,Latn,travel_01,claude,dev
-p052,gaadi platform pe kitne baje lagegi,hi-Latn,Latn,travel_02,claude,test
-p053,mumbai ka ek ticket dena,hi-Latn,Latn,travel_03,claude,test
-p054,seedha jao fir left,hi-Latn,Latn,travel_06,claude,dev
-p055,yahin rok do,hi-Latn,Latn,travel_08,claude,test
-p056,pata nahi main kahan aa gaya hu,hi-Latn,Latn,travel_10,claude,test
-p057,bachao,hi-Latn,Latn,emergency_01,claude,dev
-p058,police ko bulao,hi-Latn,Latn,emergency_02,claude,test
-p059,"dhuan hi dhuan hai, aag lagi hai shayad",hi-Latn,Latn,emergency_04,claude,test
-p060,mera beta kho gaya,hi-Latn,Latn,emergency_09,claude,test
-p061,daro mat,hi-Latn,Latn,emergency_17,claude,dev
+p001,yaar bahut bhookh lagi hai kuch khane ko do,hi-Latn,Latn,home_01,ai_draft,dev
+p002,"गला सूख रहा है, एक गिलास पानी लाओ",hi,Deva,home_03,ai_draft,test
+p003,"मला भूक लागली आहे, जेवायला दे",mr,Deva,home_01,ai_draft,test
+p004,could you make some tea,en,Latn,home_04,ai_draft,dev
+p005,aaj dinner mein kya bana hai,hi-Latn,Latn,home_02,ai_draft,test
+p006,दरवाज़ा बंद कर दो,hi,Deva,home_08,ai_draft,test
+p007,बाहेरचं दार लावून घे,mr,Deva,home_08,ai_draft,dev
+p008,power cut again,en,Latn,home_10,ai_draft,test
+p009,ek glass paani milega,hi-Latn,Latn,home_03,ai_draft,test
+p010,"कमरे में घुटन है, खिड़की ज़रा खोलो",hi,Deva,home_09,ai_draft,test
+p011,मला ताप आलाय,mr,Deva,hospital_03,ai_draft,dev
+p012,where did I put my keys,en,Latn,home_12,ai_draft,test
+p013,maa chai bana do please,hi-Latn,Latn,home_04,ai_draft,test
+p014,"सिर घूम रहा है, खड़ा नहीं हो पा रहा",hi,Deva,hospital_05,ai_draft,dev
+p015,डोकं दुखतंय,mr,Deva,hospital_02,ai_draft,test
+p016,apologies for coming late,en,Latn,school_20,ai_draft,test
+p017,main so raha hu ab,hi-Latn,Latn,home_05,ai_draft,dev
+p018,पेट में दर्द है,hi,Deva,hospital_04,ai_draft,test
+p019,हे किती रुपयांचं आहे,mr,Deva,shop_01|shop_02,ai_draft,test
+p020,my head is killing me,en,Latn,hospital_02,ai_draft,test
+p021,light gayi kya,hi-Latn,Latn,home_10,ai_draft,dev
+p022,ये दवाई खाने के बाद लेना,hi,Deva,hospital_09,ai_draft,test
+p023,स्टेशन कुठे आहे,mr,Deva,travel_05,ai_draft,test
+p024,how much for this one,en,Latn,shop_01|shop_02,ai_draft,dev
+p025,mera phone kidhar gaya,hi-Latn,Latn,home_11,ai_draft,test
+p026,दुकान कब बंद होगी,hi,Deva,shop_11,ai_draft,test
+p027,मदत करा,mr,Deva,emergency_01,ai_draft,dev
+p028,which way to the train station,en,Latn,travel_05,ai_draft,test
+p029,ghar ki chaabi kisne uthayi,hi-Latn,Latn,home_12,ai_draft,test
+p030,"भैया हिसाब बना दो, कितना हुआ",hi,Deva,shop_13,ai_draft,test
+p031,लवकर पोलिसांना फोन करा कोणीतरी,mr,Deva,emergency_02,ai_draft,dev
+p032,somebody help,en,Latn,emergency_01,ai_draft,test
+p033,pehle haath saaf karo phir khana milega,hi-Latn,Latn,home_13,ai_draft,test
+p034,स्टेशन जाने का रास्ता बता दीजिए,hi,Deva,travel_05,ai_draft,dev
+p035,there's been a crash,en,Latn,emergency_05,ai_draft,test
+p036,tumhara naam kya hai,hi-Latn,Latn,school_01,ai_draft,test
+p037,"जल्दी 108 पर फ़ोन करो, गाड़ी भेजें",hi,Deva,emergency_03,ai_draft,dev
+p038,I'm totally lost,en,Latn,travel_10,ai_draft,test
+p039,kuch palle nahi pada,hi-Latn,Latn,school_03,ai_draft,test
+p040,दुर्घटना हो गई है,hi,Deva,emergency_05,ai_draft,test
+p041,thoda dheere bolo,hi-Latn,Latn,school_05,ai_draft,dev
+p042,paper kab se shuru ho rahe hain,hi-Latn,Latn,school_07,ai_draft,test
+p043,school ka kaam pura kiya ya nahi,hi-Latn,Latn,school_08,ai_draft,test
+p044,doctor ko bulao jaldi,hi-Latn,Latn,hospital_01,ai_draft,dev
+p045,sar me dard hai,hi-Latn,Latn,hospital_02,ai_draft,test
+p046,"badan tap raha hai, temperature hai shayad",hi-Latn,Latn,hospital_03,ai_draft,test
+p047,ye kitne ka hai bhaiya,hi-Latn,Latn,shop_01|shop_02,ai_draft,dev
+p048,bahut mehenga hai,hi-Latn,Latn,shop_03,ai_draft,test
+p049,thoda kam karo na,hi-Latn,Latn,shop_04,ai_draft,test
+p050,atm kidhar hai,hi-Latn,Latn,shop_15,ai_draft,test
+p051,bus pakadne ke liye kahan khada hona hai,hi-Latn,Latn,travel_01,ai_draft,dev
+p052,gaadi platform pe kitne baje lagegi,hi-Latn,Latn,travel_02,ai_draft,test
+p053,mumbai ka ek ticket dena,hi-Latn,Latn,travel_03,ai_draft,test
+p054,seedha jao fir left,hi-Latn,Latn,travel_06,ai_draft,dev
+p055,yahin rok do,hi-Latn,Latn,travel_08,ai_draft,test
+p056,pata nahi main kahan aa gaya hu,hi-Latn,Latn,travel_10,ai_draft,test
+p057,bachao,hi-Latn,Latn,emergency_01,ai_draft,dev
+p058,police ko bulao,hi-Latn,Latn,emergency_02,ai_draft,test
+p059,"dhuan hi dhuan hai, aag lagi hai shayad",hi-Latn,Latn,emergency_04,ai_draft,test
+p060,mera beta kho gaya,hi-Latn,Latn,emergency_09,ai_draft,test
+p061,daro mat,hi-Latn,Latn,emergency_17,ai_draft,dev

@@ -1,7 +1,7 @@
 """Embed every saved demo query (data/demo_queries.csv; it includes the app's example chips) into the cache, so
 they work instantly and with no API (OFFLINE=1, or when the API is down). Prints a quality summary.
 
-Eval queries are NOT read here (CLAUDE.md rule 6): eval/run_eval.py caches them itself when it runs.
+Eval queries are NOT read here (test-set rule: only eval/run_eval.py reads them): eval/run_eval.py caches them itself when it runs.
 Usage: python scripts/prewarm_cache.py
 """
 import sys

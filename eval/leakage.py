@@ -1,7 +1,7 @@
 """Test-set leakage check: is any human test query (nearly) identical to an anchor text?
 
 If a query is copied from an anchor, search finds it trivially and the score is inflated.
-Called ONLY by eval/run_eval.py (CLAUDE.md rule 6). It reports counts and query_ids, never query text.
+Called ONLY by eval/run_eval.py (test-set rule: no other code reads the queries). It reports counts and query_ids, never query text.
 """
 import sys
 from pathlib import Path

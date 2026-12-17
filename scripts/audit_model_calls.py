@@ -45,8 +45,10 @@ SELF = "scripts/audit_model_calls.py"
 
 
 def py_files() -> list[Path]:
-    skip = {".venv", "__pycache__", ".git", ".claude"}
-    return sorted(p for p in ROOT.rglob("*.py") if not skip & set(p.relative_to(ROOT).parts))
+    skip = {"__pycache__"}  # plus every hidden folder (.venv, .git, editor settings)
+    return sorted(p for p in ROOT.rglob("*.py")
+                  if not skip & set(p.relative_to(ROOT).parts)
+                  and not any(part.startswith(".") for part in p.relative_to(ROOT).parts))
 
 
 def rel(p: Path) -> str:

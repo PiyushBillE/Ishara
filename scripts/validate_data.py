@@ -3,7 +3,7 @@
 Checks: signs.csv, anchors/*.csv, phrases.csv + phrase_anchors/*.csv (if present), and whether
 cache/vectors.npz matches the current anchors (stale index).
 The test-set leakage check lives in eval/leakage.py and is run only by eval/run_eval.py
-(CLAUDE.md rule 6: nothing else reads eval/queries_*.csv).
+(test-set rule: nothing else reads eval/queries_*.csv).
 
 Usage: python scripts/validate_data.py
 """

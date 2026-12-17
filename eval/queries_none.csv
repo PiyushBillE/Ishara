@@ -1,22 +1,22 @@
 query_id,query,lang,script,expected_sign_ids,author,split
-n001,अंतरिक्ष यान,hi,Deva,,claude,dev
-n002,kabootar,hi-Latn,Latn,,claude,test
-n004,cryptocurrency,en,Latn,,claude,dev
-n005,लोकतंत्र,hi,Deva,,claude,test
-n006,patang udana,hi-Latn,Latn,,claude,test
-n008,volcano,en,Latn,,claude,test
-n009,ज्वालामुखी,hi,Deva,,claude,test
-n010,chhipkali,hi-Latn,Latn,,claude,test
-n011,ज्वालामुखी फुटला,mr,Deva,,claude,dev
-n012,giraffe,en,Latn,,claude,test
-n014,shatranj khelna,hi-Latn,Latn,,claude,dev
-n015,कबड्डी,mr,Deva,,claude,test
-n016,chess,en,Latn,,claude,test
-n017,शतरंज,hi,Deva,,claude,dev
-n019,वाघ,mr,Deva,,claude,test
-n020,telescope,en,Latn,,claude,test
-n024,quantum physics,en,Latn,,claude,dev
-n028,saxophone,en,Latn,,claude,test
-n029,गिटार,hi,Deva,,claude,test
-n030,dinosaur,en,Latn,,claude,test
-n031,lizard,en,Latn,,claude,dev
+n001,अंतरिक्ष यान,hi,Deva,,ai_draft,dev
+n002,kabootar,hi-Latn,Latn,,ai_draft,test
+n004,cryptocurrency,en,Latn,,ai_draft,dev
+n005,लोकतंत्र,hi,Deva,,ai_draft,test
+n006,patang udana,hi-Latn,Latn,,ai_draft,test
+n008,volcano,en,Latn,,ai_draft,test
+n009,ज्वालामुखी,hi,Deva,,ai_draft,test
+n010,chhipkali,hi-Latn,Latn,,ai_draft,test
+n011,ज्वालामुखी फुटला,mr,Deva,,ai_draft,dev
+n012,giraffe,en,Latn,,ai_draft,test
+n014,shatranj khelna,hi-Latn,Latn,,ai_draft,dev
+n015,कबड्डी,mr,Deva,,ai_draft,test
+n016,chess,en,Latn,,ai_draft,test
+n017,शतरंज,hi,Deva,,ai_draft,dev
+n019,वाघ,mr,Deva,,ai_draft,test
+n020,telescope,en,Latn,,ai_draft,test
+n024,quantum physics,en,Latn,,ai_draft,dev
+n028,saxophone,en,Latn,,ai_draft,test
+n029,गिटार,hi,Deva,,ai_draft,test
+n030,dinosaur,en,Latn,,ai_draft,test
+n031,lizard,en,Latn,,ai_draft,dev

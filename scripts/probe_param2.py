@@ -1,6 +1,6 @@
 """T2 probe: does Param 2 match short Hindi / Hinglish / Marathi queries to English glosses?
 
-Go/no-go only (BUILD_PLAN §8.5); NOT part of the reported evaluation.
+Go/no-go check before building; NOT part of the reported evaluation.
 Compares 3 query instructions (documents never get one) and 1024 vs 2048 dims.
 Usage: python scripts/probe_param2.py [--detail]
 """

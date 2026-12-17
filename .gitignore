@@ -5,4 +5,3 @@ __pycache__/
 logs/
 data/raw/*.json
 .streamlit/secrets.toml
-.claude/

@@ -1,4 +1,4 @@
-"""T4: pick one ISLRTC video per target word -> data/signs.csv (BUILD_PLAN §4.0 step 2, §4.2).
+"""Pick one ISLRTC video per target word -> data/signs.csv (file name -> gloss + sense note, duplicate rules).
 
 Inputs : data/raw/drive_files.csv (T3), data/raw/target_words.csv (word_en, match, category, gloss_hi, meaning_en)
 Outputs: data/signs.csv
