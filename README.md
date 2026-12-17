@@ -1,7 +1,7 @@
 # Samvaad · संवाद
 
 **Samvaad (संवाद, "conversation") lets you type what you mean in any Indian language and see the Indian Sign Language (ISL) sign for it.**
-Tested in Hindi, Hinglish, Marathi, English and 18 other Indian languages.
+Tested in Hindi, Hinglish, Marathi, English and the 20 other scheduled languages of India ([details](#languages-you-can-type-in)).
 
 Live app: **https://ishara-i95y57x5phbrnjflvnltsv.streamlit.app/**
 
