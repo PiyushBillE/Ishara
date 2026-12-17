@@ -1,4 +1,4 @@
-# Ishara Setu: evaluation results
+# Samvaad: evaluation results
 
 Run 2026-12-17 11:55 · commit `3ddf4f5` · 5789 anchors for 626 signs · Param 2 Embedding, 1024 dims · query instruction: *Given a word or short phrase in any Indian language or English, find the dictionary entry with the same meaning.*
 

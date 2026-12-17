@@ -69,7 +69,7 @@ offline_banner,"Offline demo mode: live search is switched off. Pick any of the 
 down_banner,"Live search is not reachable right now (the Param 2 service did not answer). Pick any of the {total} saved queries below. Their results are computed exactly as in live mode, from saved vectors.",लाइव खोज अभी उपलब्ध नहीं है (Param 2 सेवा ने जवाब नहीं दिया)। नीचे दी गई {total} सहेजी गई खोजों में से कोई भी चुनें। उनके नतीजे सहेजे गए वेक्टरों से ठीक लाइव मोड की तरह निकाले जाते हैं।,ai_draft
 saved_label,Saved queries,सहेजी गई खोजें,ai_draft
 saved_placeholder,Type to search the saved queries…,सहेजी गई खोजों में ढूँढने के लिए लिखें…,ai_draft
-about_body,"**Ishara Setu** helps hearing people find the Indian Sign Language (ISL) sign for an everyday word,
+about_body,"**Samvaad** helps hearing people find the Indian Sign Language (ISL) sign for an everyday word,
 typed in their own language. It covers **{n_signs} everyday signs** in 22 topics: family, food, animals, health,
 time, numbers, transport, emergencies and more.
 
@@ -95,7 +95,7 @@ browse signs that are close in meaning.
 
 **Limits.** This is a word-level aid, not a translator: ISL has its own grammar. Regional sign variants
 exist. Hindi labels, meanings and the Hindi interface text were drafted with an AI coding assistant.
-Type in any Indian language: Param 2 matches meaning across languages. Hindi, Hinglish, Marathi and English are tested. A spot check of all 22 scheduled languages of India found the right sign for 80% of common words and 89% of short sentences. Bodo, Kashmiri, Manipuri, Santali and Sindhi were weaker, so we added names for about 80 everyday signs in each (held-out sentences: 13 of 36 right before, 29 of 36 after). No native speaker has verified any of them yet.","**इशारा सेतु** सुनने वाले लोगों को अपनी भाषा में लिखे किसी रोज़मर्रा के शब्द का भारतीय सांकेतिक भाषा (ISL) संकेत
+Type in any Indian language: Param 2 matches meaning across languages. Hindi, Hinglish, Marathi and English are tested. A spot check of all 22 scheduled languages of India found the right sign for 80% of common words and 89% of short sentences. Bodo, Kashmiri, Manipuri, Santali and Sindhi were weaker, so we added names for about 80 everyday signs in each (held-out sentences: 13 of 36 right before, 29 of 36 after). No native speaker has verified any of them yet.","**संवाद** सुनने वाले लोगों को अपनी भाषा में लिखे किसी रोज़मर्रा के शब्द का भारतीय सांकेतिक भाषा (ISL) संकेत
 खोजने में मदद करता है। इसमें 22 विषयों के **{n_signs} रोज़मर्रा के संकेत** हैं: परिवार, खाना, सेहत, समय, संख्याएँ,
 यातायात, आपातकाल और भी बहुत कुछ।
 

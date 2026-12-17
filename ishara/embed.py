@@ -1,4 +1,4 @@
-"""The ONLY model gateway in Ishara Setu: Param 2 Embedding via the BharatGen /v1/embeddings API.
+"""The ONLY model gateway in Samvaad: Param 2 Embedding via the BharatGen /v1/embeddings API.
 
 - Cache first (sqlite), only misses go to the API, in batches, with retries.
 - Every API call is logged to logs/model_calls.jsonl (no texts, no key).

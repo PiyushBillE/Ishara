@@ -345,7 +345,7 @@ def run_eval() -> int:
 
     L = []
     commit = subprocess.run(["git", "rev-parse", "--short", "HEAD"], capture_output=True, text=True, cwd=ROOT).stdout.strip()
-    L.append("# Ishara Setu: evaluation results\n")
+    L.append("# Samvaad: evaluation results\n")
     if config.FAKE_EMBED:
         L.append("> **FAKE_EMBED=1: these numbers are NOT valid. Re-run with real embeddings.**\n")
     L.append(f"Run {time.strftime('%Y-%m-%d %H:%M')} · commit `{commit}` · {len(ix['text'])} anchors for "

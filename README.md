@@ -1,11 +1,11 @@
-# Ishara Setu · इशारा सेतु
+# Samvaad · संवाद
 
-**Type what you mean in any Indian language, and see the Indian Sign Language (ISL) sign for it.**
+**Samvaad (संवाद, "conversation") lets you type what you mean in any Indian language and see the Indian Sign Language (ISL) sign for it.**
 Tested in Hindi, Hinglish, Marathi and English; other Indian languages usually work but are not yet verified ([details](#limitations-and-ethics)).
 
 Live app: **https://ishara-i95y57x5phbrnjflvnltsv.streamlit.app/**
 
-<img src="docs/screenshot.jpg" alt="Ishara Setu: typing kal shows the ISL signs for yesterday and tomorrow" width="520">
+<img src="docs/screenshot.jpg" alt="Samvaad: typing kal shows the ISL signs for yesterday and tomorrow" width="520">
 
 *One search box: typing* `kal` *shows YESTERDAY (and TOMORROW below it), with the ISLRTC video, a confidence level and why it matched.* Try it: [`?q=kal`](https://ishara-i95y57x5phbrnjflvnltsv.streamlit.app/?q=kal)
 
@@ -24,7 +24,7 @@ Most everyday conversations, such as at a shop, a clinic or a bus stop, happen w
 ISLRTC publishes thousands of official sign videos, but they are filed under **English words**. A hearing
 person who thinks *"मुझे भूख लगी है"* or *"pani chahiye"* can't find the sign for what they mean.
 
-**Ishara Setu is for hearing people** (family members, shopkeepers, nurses, teachers, bus conductors) who want to *start*
+**Samvaad is for hearing people** (family members, shopkeepers, nurses, teachers, bus conductors) who want to *start*
 communicating with a Deaf person, in their own language.
 
 ## Try it
