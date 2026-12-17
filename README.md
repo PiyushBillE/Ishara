@@ -118,23 +118,6 @@ signs, leaving 13,378 new names (`data/anchors/batch_62.csv`–`batch_116.csv`, 
   script that scored a hair higher ("kaun hai" → the Urdu word for WHICH). The **same-script preference** (see *How it works*)
   won back half of that.
 
-**22-language spot check** ([`evaluation/language_probe.md`](evaluation/language_probe.md), `python src/scripts/language_probe.py`): all 22 scheduled
-languages of India, each with 6 everyday words (water, mother, doctor, rain, house, thank you) and 2 sentences ("I am hungry",
-"Where is the hospital?"), typed in the language's usual script into the real search box.
-- **Before the added names (clean run):** words 106 of 132 right (80%); the app declined 17 and was wrong on 9. **Sentences:** 39 of 44 right (89%), 4 declined, 1 wrong.
-- When it fails, it mostly **declines** rather than showing a wrong sign. Common misses: the informal word for mother
-  (*amma*, *aama*) in Tamil, Telugu, Kannada and Nepali is declined, and a few sound-alikes slip through (Bodo नो "house" → NO,
-  Punjabi ਮੀਂਹ "rain" → FROG).
-- **Manipuri** did poorly in Meitei Mayek script (1 of 6 words) and somewhat better in Bengali script (3 of 6).
-- **Strengthening the 5 weakest** (Bodo, Kashmiri, Manipuri in both scripts, Santali, Sindhi): first we wrote 36 held-out
-  sentences ("give me water", "where is father", "call the doctor"…, `data/probe/weak_heldout.csv`), scored them
-  (13/36 right), and only then added AI-drafted names for about 80 everyday signs in each (`data/raw/weak_lang_names.csv`,
-  340 anchors). After: **29/36 right, the other 7 declined, none wrong**. Three drafted names that collided with words in
-  other languages (Bodo मा, मैया, हो; Manipuri মৈ) were removed, so the other 17 languages score exactly as before.
-  The 22-language word table above was re-run after this step and now overlaps those names, so the held-out sentences are the fair measure.
-- The probe words and sentences are AI-drafted and **not checked by native speakers**, so some misses may be translation
-  errors, especially for Bodo, Kashmiri, Manipuri, Santali and Sindhi. Nothing in the app was tuned on them.
-
 The app recognises the script of what you type by Unicode ranges only (no language-detection model): Devanagari, Bengali,
 Gurmukhi, Gujarati, Odia, Tamil, Telugu, Kannada, Malayalam, Perso-Arabic (Urdu, Kashmiri, Sindhi), Ol Chiki (Santali),
 Meitei Mayek (Manipuri) and Latin. Answers are shown with
@@ -328,17 +311,13 @@ latency (median 3.4 s per live query); error analysis.
 
 ## Limitations and ethics
 
-- **It's a word-level aid, not a translator.** ISL has its own grammar. A sequence of signs is not an ISL sentence.
-- **Regional variants exist.** The videos show ISLRTC's standard signs, which may differ from signs used locally.
 - **Videos on phones look dim and partly covered.** Every sign plays in Google Drive's own preview player. On phones,
   Drive darkens the video and puts its progress bar on top while its controls are showing, and the app is not allowed to
   change Google's player. **This can only be fixed by storing the videos ourselves** (all of ISLRTC's ~255 GB, see
   *Future implementations*). Until then, the *Watch full screen (Google Drive)* button under every video gives the clearest view.
-- **No ISL-literate reviewer yet.** The videos are matched to words by ISLRTC's own file names, and a human check of 30 random videos is pending.
 - **AI-drafted text, not yet reviewed by native speakers.** The labels, meanings, anchors and Hindi interface text are
   AI-drafted. We are a two-person team, and reviewing 626 signs and 17,840 anchor texts with native speakers of each language
   needs far more time than the hackathon allowed. Mistakes are possible; native-speaker review is the first item on our list after the event.
-- **Accuracy outside 4 languages comes from translated queries.** The 150-query test set was written in Hindi, Hinglish, Marathi and English (84% top-1). For the other 20 scheduled languages we used the same queries, AI-translated and not checked by native speakers: 75% top-1 overall, lower in Bodo, Kashmiri, Manipuri, Santali and Sindhi, where both the sign names and our translations are weakest. Manipuri was tested in Meitei Mayek only. See *Languages you can type in*.
 - **Speed:** each new search needs the Param 2 API (median ~3.4 s per query in our logs). Repeated searches are served from the cache.
 - **Purpose:** this tool helps hearing people take a first step. It doesn't replace learning ISL, Deaf teachers or
   interpreters. Deaf ISL users are the experts on their language.
