@@ -1,0 +1,7 @@
+sign_id,lang,script,kind,text,author,reviewed_by
+hot,hi-Latn,Latn,example,aaj bahut garmi hai,ai_draft,
+hot,mr,Deva,example,आज खूप उकडतंय,ai_draft,
+hospital,mr,Deva,example,मला दवाखान्यात जायचे आहे,ai_draft,
+hospital,mr,Deva,example,जवळचा दवाखाना कुठे आहे,ai_draft,
+headache,hi-Latn,Latn,example,mera sir dukh raha hai,ai_draft,
+headache,hi,Deva,example,मेरा सिर दुख रहा है,ai_draft,

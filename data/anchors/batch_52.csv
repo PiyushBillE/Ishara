@@ -1,0 +1,13 @@
+sign_id,lang,script,kind,text,author,reviewed_by
+buy,mr,Deva,gloss,विकत घेणे,ai_draft,
+buy,hi-Latn,Latn,gloss,khareedna,ai_draft,
+buy,hi,Deva,example,मुझे नया फ़ोन ख़रीदना है,ai_draft,
+buy,hi-Latn,Latn,example,sabzi khareedni hai,ai_draft,
+buy,mr,Deva,example,मला भाजी विकत घ्यायची आहे,ai_draft,
+buy,en,Latn,example,I want to buy a ticket,ai_draft,
+cricket_bat,mr,Deva,gloss,क्रिकेटची बॅट,ai_draft,
+cricket_bat,hi-Latn,Latn,gloss,cricket ka balla,ai_draft,
+cricket_bat,hi,Deva,example,नया क्रिकेट बैट चाहिए,ai_draft,
+cricket_bat,hi-Latn,Latn,example,balla le aao,ai_draft,
+cricket_bat,mr,Deva,example,बॅट घेऊन ये,ai_draft,
+cricket_bat,en,Latn,example,a cricket bat and ball,ai_draft,

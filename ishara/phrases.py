@@ -35,7 +35,7 @@ def build() -> dict:
     np.savez_compressed(config.PHRASE_VECTORS_NPZ, vectors=vecs.astype(np.float16),
                         phrase_id=pa.phrase_id.to_numpy(str), lang=pa.lang.to_numpy(str),
                         text=pa.text.to_numpy(str), dims=np.array(vecs.shape[1]))
-    load_phrase_index.cache_clear()
+    _load_phrase_index.cache_clear()
     return {"anchors": len(pa), "phrases": pa.phrase_id.nunique()}
 
 

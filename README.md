@@ -67,7 +67,7 @@ for its key ideas in your order: TOMORROW · DOCTOR · GO.
 - It's labelled **"key ideas only, not ISL grammar"**.
 - Long sentences: words with no sign in the dictionary are **listed, not dropped silently** ("No sign in this dictionary for: …"). Grammar words (*ko*, *ne*, *because*, …) are not listed. For example, the Marathi `अरेच्चा! उद्या परवापर्यंत पावसाची रिमझिम चालूच राहणार की काय, कोण जाणे!` gives TOMORROW · RAIN · WHAT · GO and lists *रिमझिम* (drizzle), *परवापर्यंत* (until the day after) and the rest. Idioms like *कोण जाणे* (who knows) are matched word by word, so they can come out wrong (जाणे → GO).
 
-**Explore by meaning (second tab).** All 624 signs, grouped by their Param 2 vectors alone (spherical k-means, k = 22, written
+**Explore by meaning (second tab).** All 626 signs, grouped by their Param 2 vectors alone (spherical k-means, k = 22, written
 in numpy). Our topic labels are not used. Each group is named after its most central signs, for example *Rain · Storm · Wind* or
 *Aunt · Sister · Son*.
 - 57% of signs land in a group whose most common hand-made topic is their own (22 topics), against 15% for a random grouping.
@@ -82,6 +82,20 @@ in numpy). Our topic labels are not used. Each group is named after its most cen
 
 Tamil, Bengali and other Indian languages may also work through Param 2's cross-lingual matching,
 but **they have not been verified** by native speakers.
+
+## Languages you can type in
+
+You can type in any of these. Search works on meaning, so you don't need the exact dictionary word.
+
+| Level | Languages |
+|---|---|
+| **Tested** (full test set, about 85% right on the first answer) | Hindi, Hinglish (Hindi typed in English letters), Marathi, English |
+| **Spot-checked** (32 of 36 common words and 6 of 6 short sentences right; not verified by native speakers) | Tamil, Bengali, Telugu, Gujarati, Kannada, Malayalam, Punjabi, Odia, Urdu |
+| **Accepted but untested** | Other Indian languages written in Devanagari (e.g. Nepali, Konkani, Sanskrit), Bengali–Assamese, or Ol Chiki (Santali) script, and any of the languages above typed in English letters |
+
+The app recognises the script of what you type by Unicode ranges only (no language-detection model): Devanagari, Bengali,
+Gurmukhi, Gujarati, Odia, Tamil, Telugu, Kannada, Malayalam, Arabic (Urdu), Ol Chiki and Latin. Answers are shown with
+English and Hindi labels; the interface itself is in English or Hindi.
 
 ## How it works
 
@@ -98,13 +112,13 @@ but **they have not been verified** by native speakers.
                  └────────────────────────────────────────────────────────► ISLRTC video (Google Drive player)
 ```
 
-- **Many anchors per sign.** Each of the 624 signs has about 9 short texts:
+- **Many anchors per sign.** Each of the 626 signs has about 9 short texts:
   - its English and Hindi label;
   - a one-line meaning;
   - Marathi and Hinglish labels;
   - everyday example sentences in Hindi, Hinglish, Marathi and English.
 
-  That makes 5,422 anchors in total.
+  That makes 5,446 anchors in total.
 - **Max, not average.** A sign's score is its *best* anchor's score. One good match is enough, and that
   anchor becomes the "why" shown to the user.
 - **Queries get an instruction; documents don't.** We use Param 2's asymmetric retrieval mode:
@@ -135,7 +149,7 @@ to `logs/model_calls.jsonl`: call site, kind, number of texts, dimensions, laten
 
 | # | Where (file:function) | When | Input | Output | Approx. calls |
 |---|---|---|---|---|---|
-| 1 | `ishara/embed.py:embed` via `ishara/index.py:build` and `ishara/phrases.py:build` (`scripts/build_index.py`) | Build time, when anchors change | Sign anchor texts (5,422) and phrase anchor texts (483), batches of 32, no instruction | Vectors → `cache/vectors.npz`, `cache/phrase_vectors.npz` | ~104 batches for a full rebuild; only new texts afterwards |
+| 1 | `ishara/embed.py:embed` via `ishara/index.py:build` and `ishara/phrases.py:build` (`scripts/build_index.py`) | Build time, when anchors change | Sign anchor texts (5,446) and phrase anchor texts (483), batches of 32, no instruction | Vectors → `cache/vectors.npz`, `cache/phrase_vectors.npz` | ~104 batches for a full rebuild; only new texts afterwards |
 | 2 | `ishara/embed.py:embed` via `ishara/search.py:search` (called by `ishara/router.py:route` from `app.py`) | Each search, skipped on a cache hit | The user's normalised query, with the query instruction | 1 vector | ≤ 1 per query |
 | 2b | `ishara/embed.py:embed` via `ishara/phrases.py:search_phrases` (called by `ishara/router.py:route` from `app.py`) | Each search with more than one word, skipped on a cache hit | The same text as row 2, so the same cached vector | – | 0 extra |
 | 2c | `ishara/embed.py:embed` via `ishara/keyideas.py:key_ideas` (called by `ishara/router.py:route` from `app.py`) | Only when routing falls through to key signs (or *Show as: Key signs*), skipped on a cache hit | All 1–3-word spans inside each clause (≤ 30 words), with the query instruction, in batches of 32 | 1 vector per span | ≤ 3 per query (1 for a short sentence) |
@@ -166,7 +180,7 @@ It never prints secrets. We tested it on purpose-planted violations: all 7 were 
 The call log also counts one-off development checks; all of them went through `embed()`.
 
 <!-- audit:start -->
-Audit of commit `3ce33e7`: all checks passed. Output of `python scripts/audit_model_calls.py`:
+Audit of commit `39ed94f`: all checks passed. Output of `python scripts/audit_model_calls.py`:
 
 | Result | Check | Detail |
 |---|---|---|
@@ -179,9 +193,9 @@ Audit of commit `3ce33e7`: all checks passed. Output of `python scripts/audit_mo
 | INFO | embed() call sites (8) | eval/run_eval.py:embed_queries (call_site=eval); ishara/index.py:build (call_site=build_index); ishara/keyideas.py:key_ideas (call_site=(passed in)); ishara/phrases.py:build (call_site=build_phrase_index); ishara/phrases.py:search_phrases (call_site=(passed in)); ishara/search.py:search (call_site=(passed in)); scripts/probe_param2.py:main (call_site=probe_param2); scripts/probe_param2.py:run (call_site=probe_param2) |
 | PASS | FAKE_EMBED and OFFLINE off (env and .env) | both off |
 | PASS | .env is git-ignored and not tracked | ok |
-| PASS | No API key in git history or tracked files | 2 keys from .env searched (full value and prefix) across 54 commits and 123 tracked files |
+| PASS | No API key in git history or tracked files | 2 keys from .env searched (full value and prefix) across 57 commits and 123 tracked files |
 | PASS | Only eval/run_eval.py names the eval query files | checked string constants (docstrings excluded) |
-| INFO | Model call log: 660 API calls, 602 OK | build_index 194, prewarm 150, eval 82, search 59, calibration 42, lang_probe 35, phrase_smoke 30, probe_param2 15, expand_check 10, t2_check 8, app 7, diag 5, app_keyideas 4, t_long_keyideas 4, keyideas 3, timeout_test 2, phrases 2, diag_keyideas 2, t_long 2, app_phrases 1, build_phrase_index 1, t23_health 1, prewarm_keyideas 1 |
+| INFO | Model call log: 666 API calls, 608 OK | build_index 195, prewarm 150, eval 82, search 59, calibration 42, lang_probe 35, phrase_smoke 30, probe_param2 15, expand_check 10, t2_check 8, app 7, diag 5, app_keyideas 4, t_long_keyideas 4, keyideas 3, fix_check 3, timeout_test 2, phrases 2, prewarm_keyideas 2, diag_keyideas 2, t_long 2, app_phrases 1, build_phrase_index 1, t23_health 1, lang_probe_keyideas 1 |
 <!-- audit:end -->
 
 ## Data and credits
@@ -189,13 +203,16 @@ Audit of commit `3ce33e7`: all checks passed. Output of `python scripts/audit_mo
 - **Sign videos © Indian Sign Language Research and Training Centre (ISLRTC), Govt. of India.**
   - They are played from ISLRTC's public ISL Dictionary on Google Drive through Google's preview player. No copies are made.
   - We listed the folder's metadata only: 15,463 video files.
-- **Signs (624 in 22 topics):** family, food, health, time, numbers, transport, emergency, money, school, places,
+- **Signs (626 in 22 topics):** family, food, health, time, numbers, transport, emergency, money, school, places,
   home, feelings, weather, actions, questions and replies, animals, nature, colours, clothes, body, describing words and jobs.
   - We picked them from an everyday-word list and matched them to ISLRTC file names by rule (`scripts/select_signs.py`).
   - The first 324 were chosen at the start; 300 more were added on 17 Dec (`scripts/add_signs.py`, from `data/raw/new_signs_*.txt`)
     using only words with an exact ISLRTC file name, leaving out ambiguous names (*fly*, *ring*, *date*) and academic-only videos.
-  - Duplicate candidates were reviewed.
-- **Labels, meanings, anchors and the Hindi interface.** The Hindi labels, one-line meanings, all 3,746 multilingual anchor texts and the Hindi UI strings were
+    Two more followed: *buy* (ISLRTC's *purchase* video) and *cricket bat*.
+  - Some common words have no ISLRTC video under any name we could find: *need, bed, leg, dirty, bring, dal, rupee, church*.
+  - Where ISLRTC has several videos for one word, a fixed rule picked one (the plain entry, not academic, smaller file).
+    The candidates are listed in `data/raw/duplicates_to_review.csv`; no person has reviewed those choices yet.
+- **Labels, meanings, anchors and the Hindi interface.** The Hindi labels, one-line meanings, all 3,764 multilingual anchor texts and the Hindi UI strings were
   **drafted with an AI coding assistant (Claude Code)**. They are marked `author=ai_draft` in the data and are not yet
   reviewed by native speakers. Param 2 is the only model at run time; the assistant was used only to write code and draft data files.
 - **Libraries:** Streamlit, NumPy, pandas, Requests, python-dotenv, RapidFuzz, Matplotlib.
@@ -206,18 +223,18 @@ Full results are in [`eval/results.md`](eval/results.md); reproduce them with `p
 > **Note:** the test queries were written by Claude Code, the same AI assistant that drafted the anchors, not by native
 > speakers. We rewrote every query that copied an anchor sentence (the leakage check now finds 0 copies in 297 queries).
 > Even so, treat these scores as optimistic; the comparison with the baselines on the same queries is the fairer signal.
-> When the dictionary grew from 324 to 624 signs, 9 no-match queries (cat, dog, lion, horse, elephant, butterfly in Hindi,
-> Hinglish and Marathi) gained a real sign, so they were moved to the sign test set with the same dev/test split.
+> When the dictionary grew from 324 to 626 signs, 10 no-match queries gained a real sign (cat, dog, lion, horse, elephant,
+> butterfly in Hindi, Hinglish and Marathi, and "cricket ka bat"), so they were moved to the sign test set with the same dev/test split.
 
-**Sign search, held-out test split** (149 queries over 624 signs; thresholds tuned on a separate 65-query dev split):
+**Sign search, held-out test split** (150 queries over 626 signs; thresholds tuned on a separate 65-query dev split):
 
 | Language / script | n | Param 2 top-1 | top-3 | MRR | Fuzzy match top-1 | Exact label top-1 |
 |---|---|---|---|---|---|---|
 | Hindi (Devanagari) | 33 | **91%** | 100% | 0.95 | 70% | 9% |
-| Hinglish (Latin) | 45 | **80%** | 87% | 0.85 | 76% | 18% |
+| Hinglish (Latin) | 46 | **80%** | 87% | 0.85 | 74% | 17% |
 | Marathi (Devanagari) | 31 | **90%** | 100% | 0.95 | 71% | 23% |
 | English | 40 | **82%** | 98% | 0.90 | 45% | 0% |
-| **All** | **149** | **85%** | **95%** | **0.91** | 65% | 12% |
+| **All** | **150** | **85%** | **95%** | **0.91** | 65% | 12% |
 
 ![Top-1 by language](eval/charts/top1_by_language.png)
 
@@ -227,15 +244,16 @@ Full results are in [`eval/results.md`](eval/results.md); reproduce them with `p
 - **Ablation:** label anchors only 81% top-1, no example anchors 85%, all anchors 85%. The meanings and examples help
   most with top-3 (93% → 95%).
 - **Bigger dictionary, small cost:** with 324 signs the same kind of test gave 87% top-1 and 97% top-3. Nearly doubling the
-  dictionary to 624 signs cost 2 points, because there are more near neighbours ("didi" → CURD, from *dahi*).
-- **Knowing when to say no:** on 15 no-match test queries (volcano, giraffe, chhipkali…) the app declined 87%; one got a
-  *High* answer ("cricket ka bat" → CRICKET). Among sign queries it answers, top-1 precision is 89% (89% for *High*); it declines 17%.
+  dictionary to 626 signs cost 2 points, because there are more near neighbours ("didi" → CURD, from *dahi*).
+- **Knowing when to say no:** on 14 no-match test queries (volcano, giraffe, chhipkali…) the app declined 93% and never gave
+  a *High* answer; the one miss is "chhipkali" (lizard) → SLIPPERS. Among sign queries it answers, top-1 precision is 89%
+  (89% for *High*); it declines 16%.
 - **Phrase mode** (42 test sentences → 120 curated phrases): top-1 81%, top-3 93%, against 62% / 71% for fuzzy matching.
   The gate is strict here: the app answers 67% of sentences, **and every one it answered was right**; it declined all
-  15 no-match queries.
+  14 no-match queries.
 - **Thresholds** come from the dev split only: *abstain* below 0.763 (signs) and 0.759 (phrases), by Youden's J.
   *High* stays at 0.80, stricter than the 0.763 the dev split needs for 90% precision, to keep a *Medium: check the meaning* band.
-  With 624 signs the dev split would allow a slightly lower bar (0.752); we kept 0.763 to stay cautious.
+  With 626 signs the dev split would allow a slightly lower bar (0.752); we kept 0.763 to stay cautious.
 - **Typical misses:** idioms read word by word ("my bad" → BAD, "somebody dial 100" → HUNDRED), Hinglish sound-alikes
   ("nahana hai" = I want to bathe → NO, as in *nahi*), and close neighbours ("ताप आला आहे" = fever → HOT, with FEVER second).
   Most misses have the right sign at rank 2–3. They are listed in the results file and were **not** fixed, so the test set stays clean.
@@ -250,9 +268,15 @@ latency (median 3.4 s per live query); error analysis.
 
 - **It's a word-level aid, not a translator.** ISL has its own grammar. A sequence of signs is not an ISL sentence.
 - **Regional variants exist.** The videos show ISLRTC's standard signs, which may differ from signs used locally.
+- **Videos on phones look dim and partly covered.** Every sign plays in Google Drive's own preview player. On phones,
+  Drive darkens the video and puts its progress bar on top while its controls are showing, and the app is not allowed to
+  change Google's player. **This can only be fixed by storing the videos ourselves** (all of ISLRTC's ~255 GB, see
+  *Future implementations*). Until then, the *Watch full screen (Google Drive)* button under every video gives the clearest view.
 - **No ISL-literate reviewer yet.** The videos are matched to words by ISLRTC's own file names, and a human check of 30 random videos is pending.
-- **AI-drafted text.** The labels, meanings and anchors are AI-drafted and 0% are reviewed so far. Mistakes are possible.
-- **Only 4 languages verified:** Hindi, Hinglish, Marathi and English. Param 2 matches meaning across languages, so others usually work too, but they are unverified: a spot check (written by Claude, not checked by native speakers) of water, mother, doctor and rain in Tamil, Bengali, Telugu, Gujarati, Kannada, Malayalam, Punjabi, Odia and Urdu found the right sign for 32 of 36. Three times it declined ("mother" in Tamil, Telugu, Kannada) and once it was close but wrong (Punjabi ਮੀਂਹ → MONSOON). 6 of 6 short sentences in 6 of these languages were right. Other languages typed in English letters (e.g. Tamil in Roman script) are untested.
+- **AI-drafted text, not yet reviewed by native speakers.** The labels, meanings, anchors and Hindi interface text are
+  AI-drafted. We are a two-person team, and reviewing 626 signs and 3,764 anchor texts with native speakers of each language
+  needs far more time than the hackathon allowed. Mistakes are possible; native-speaker review is the first item on our list after the event.
+- **Only 4 languages verified:** Hindi, Hinglish, Marathi and English. Param 2 matches meaning across languages, so others usually work too, but they are unverified: a spot check (written by Claude, not checked by native speakers) of water, mother, doctor and rain in Tamil, Bengali, Telugu, Gujarati, Kannada, Malayalam, Punjabi, Odia and Urdu found the right sign for 32 of 36. Three times it declined ("mother" in Tamil, Telugu, Kannada) and once it was wrong (Punjabi ਮੀਂਹ → FROG). 6 of 6 short sentences in 6 of these languages were right. Other languages typed in English letters (e.g. Tamil in Roman script) are untested.
 - **Speed:** each new search needs the Param 2 API (median ~3.4 s per query in our logs). Repeated searches are served from the cache.
 - **Purpose:** this tool helps hearing people take a first step. It doesn't replace learning ISL, Deaf teachers or
   interpreters. Deaf ISL users are the experts on their language.
@@ -264,11 +288,11 @@ What we would add with no hackathon constraints (time, the Param-2-only model ru
 - **Our own copy of the whole ISLRTC dictionary.** Today every video plays from ISLRTC's public Google Drive folder:
   15,463 videos, about **255 GB**. Storing all of them ourselves would end the dependence on Google Drive: faster
   playback, clean phone video without Google's player controls, loop and slow-motion, and no outages when Drive is busy.
-  (We tried copying just our 624 clips on 17 Dec, but Google's per-file download quota on ISLRTC's popular files blocked it.)
+  (We tried copying just our 626 clips on 17 Dec, but Google's per-file download quota on ISLRTC's popular files blocked it.)
 - **Speak instead of type.** An AI speech recognizer for Indian languages would turn what you say into text in that
   language (Hindi speech → Hindi text, Tamil speech → Tamil text), which then goes into the same search. This needs a
   speech model, which this hackathon's rules don't allow, so it is future work.
-- **Every sign, not 624.** Index all ~10,000 distinct ISLRTC signs, with the same multilingual anchors.
+- **Every sign, not 626.** Index all ~10,000 distinct ISLRTC signs, with the same multilingual anchors.
 - **Reviewed by the people who know.** Native speakers check every label and anchor, Deaf ISL users and ISLRTC experts check
   the sign choices and regional variants, and real users write the test set instead of an AI.
 - **Real ISL sentences.** Work with ISL linguists so whole sentences come out in ISL word order, not word-by-word key signs.

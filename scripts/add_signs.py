@@ -1,6 +1,7 @@
 """Dictionary expansion: data/raw/new_signs_*.txt -> data/raw/target_words.csv rows + data/anchors/batch_NN.csv.
 
-Each line: word|category|gloss_hi|meaning_en|mr gloss|hinglish gloss|hi example|hinglish example|mr example|en example
+Each line: word|category|gloss_hi|meaning_en|mr gloss|hinglish gloss|hi example|hinglish example|mr example|en example[|match]
+(optional match: ISLRTC file-name glosses to try, e.g. "buy|purchase"; a word already listed without a video is replaced)
 (the same 6 anchors per sign as the first 324). Signs already in target_words.csv are skipped, so it can be re-run.
 Then run scripts/select_signs.py (matches the ISLRTC video), scripts/validate_data.py and scripts/build_index.py.
 """
@@ -26,19 +27,23 @@ def sign_id(word: str) -> str:
 def main() -> None:
     targets = pd.read_csv(TARGETS, keep_default_na=False, dtype=str)
     known = set(targets.word_en.str.lower())
+    anchored = set(pd.concat(pd.read_csv(f, keep_default_na=False, dtype=str) for f in ANCHORS.glob("batch_*.csv")).sign_id)
     new_t, new_a = [], []
     for f in sorted(config.RAW_DIR.glob("new_signs_*.txt")):
         for n, line in enumerate(f.read_text(encoding="utf-8").splitlines(), 1):
             if not line.strip() or line.startswith("#"):
                 continue
-            p = [x.strip() for x in line.split("|")]
-            if len(p) != 10 or not all(p):
-                sys.exit(f"{f.name}:{n}: need 10 non-empty fields, got {len(p)}")
-            word, cat, ghi, meaning, mr_g, hl_g, hi_ex, hl_ex, mr_ex, en_ex = p
+            p = [x.strip() for x in line.split("|", 10)]
+            if len(p) not in (10, 11) or not all(p[:10]):
+                sys.exit(f"{f.name}:{n}: need 10 non-empty fields (+ optional match), got {len(p)}")
+            word, cat, ghi, meaning, mr_g, hl_g, hi_ex, hl_ex, mr_ex, en_ex = p[:10]
+            match = p[10].replace(" | ", "|") if len(p) == 11 else ""
             if word.lower() in known:
-                continue
+                if not (len(p) == 11 and word.lower() not in anchored):
+                    continue
+                targets = targets[targets.word_en.str.lower() != word.lower()]  # re-add with its match list
             known.add(word.lower())
-            new_t.append({"word_en": word, "match": "", "category": cat, "gloss_hi": ghi, "meaning_en": meaning})
+            new_t.append({"word_en": word, "match": match, "category": cat, "gloss_hi": ghi, "meaning_en": meaning})
             sid = sign_id(word)
             for lang, script, kind, text in [("mr", "Deva", "gloss", mr_g), ("hi-Latn", "Latn", "gloss", hl_g),
                                              ("hi", "Deva", "example", hi_ex), ("hi-Latn", "Latn", "example", hl_ex),

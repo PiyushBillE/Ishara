@@ -48,7 +48,7 @@ def build() -> dict:
         kind=anchors.kind.to_numpy(str), text=anchors.text.to_numpy(str),
         dims=np.array(vecs.shape[1]),
     )
-    load_index.cache_clear()
+    _load_index.cache_clear()
     return {"anchors": len(anchors), "signs": anchors.sign_id.nunique(), "dims": vecs.shape[1]}
 
 

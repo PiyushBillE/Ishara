@@ -234,7 +234,6 @@ straight,,transport,सीधा,without turning
 money,"money|rupee, money",money,पैसा,coins and notes used to buy things
 rupee,rupee|rupees,money,रुपया,Indian currency
 price,price|cost,money,क़ीमत,amount of money something costs
-buy,,money,ख़रीदना,to get something by paying
 sell,,money,बेचना,to give something for money
 pay,pay|payment,money,भुगतान,to give money for something
 cheap,,money,सस्ता,low in price
@@ -633,3 +632,5 @@ poison,,emergency,ज़हर,substance that can kill if eaten
 violence,,emergency,हिंसा,hurting people with force
 drown,,emergency,डूबना,die or nearly die under water
 touch,,actions,छूना,put your hand on something
+buy,buy|purchase,money,ख़रीदना,to get something by paying
+cricket bat,bat 2,school,क्रिकेट बैट,wooden bat used to hit the ball in cricket

@@ -1,0 +1,3 @@
+# word|category|gloss_hi|meaning_en|mr gloss|hinglish gloss|hi example|hinglish example|mr example|en example|match   (ai_draft, Claude)
+buy|money|ख़रीदना|to get something by paying|विकत घेणे|khareedna|मुझे नया फ़ोन ख़रीदना है|sabzi khareedni hai|मला भाजी विकत घ्यायची आहे|I want to buy a ticket|buy|purchase
+cricket bat|school|क्रिकेट बैट|wooden bat used to hit the ball in cricket|क्रिकेटची बॅट|cricket ka balla|नया क्रिकेट बैट चाहिए|balla le aao|बॅट घेऊन ये|a cricket bat and ball|bat 2

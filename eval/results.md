@@ -1,20 +1,20 @@
 # Ishara Setu: evaluation results
 
-Run 2026-12-17 01:52 · commit `3ce33e7` · 5422 anchors for 624 signs · Param 2 Embedding, 1024 dims · query instruction: *Given a word or short phrase in any Indian language or English, find the dictionary entry with the same meaning.*
+Run 2026-12-17 10:43 · commit `39ed94f` · 5446 anchors for 626 signs · Param 2 Embedding, 1024 dims · query instruction: *Given a word or short phrase in any Indian language or English, find the dictionary entry with the same meaning.*
 
-Reported numbers use the **test split** (149 sign queries, 15 no-match queries). Thresholds are chosen on the dev split (65 + 7) only.
+Reported numbers use the **test split** (150 sign queries, 14 no-match queries). Thresholds are chosen on the dev split (65 + 7) only.
 
 ## Sign search, test split
 
 | Language / script | n | Param 2 top-1 | top-3 | MRR | Fuzzy lexical top-1 | top-3 | Exact label top-1 |
 |---|---|---|---|---|---|---|---|
 | Hindi (Devanagari) | 33 | 91% | 100% | 0.95 | 70% | 85% | 9% |
-| Hinglish (Latin) | 45 | 80% | 87% | 0.85 | 76% | 87% | 18% |
+| Hinglish (Latin) | 46 | 80% | 87% | 0.85 | 74% | 89% | 17% |
 | Marathi (Devanagari) | 31 | 90% | 100% | 0.95 | 71% | 84% | 23% |
 | English | 40 | 82% | 98% | 0.90 | 45% | 65% | 0% |
-| **All verified** | 149 | 85% | 95% | 0.91 | 65% | 80% | 12% |
+| **All verified** | 150 | 85% | 95% | 0.91 | 65% | 81% | 12% |
 
-Dev split, for reference (used for tuning): n=65, top-1 82%, top-3 98%.
+Dev split, for reference (used for tuning): n=65, top-1 83%, top-3 98%.
 
 ![Top-1 by language](charts/top1_by_language.png)
 
@@ -25,15 +25,15 @@ Dev split, for reference (used for tuning): n=65, top-1 82%, top-3 98%.
 | Param 2 (all anchors) | 85% | 95% | 0.91 |
 | Param 2, label anchors only | 81% | 93% | 0.87 |
 | Param 2, no example anchors | 85% | 94% | 0.90 |
-| Fuzzy lexical (same anchors) | 65% | 80% | 0.73 |
+| Fuzzy lexical (same anchors) | 65% | 81% | 0.73 |
 | Exact label lookup | 12% | 12% | 0.12 |
 
 ## Confidence gate and abstain (test split)
 
 Thresholds in use: High ≥ 0.800, abstain below 0.763.
 
-- Sign queries answered (not abstained): 83%; top-1 precision among answered: 89%; among High: 89% (61% of queries are High).
-- No-match queries (n=15): the app wrongly showed a confident answer for 13% (High for 7%); it abstained for 87%.
+- Sign queries answered (not abstained): 84%; top-1 precision among answered: 89%; among High: 89% (61% of queries are High).
+- No-match queries (n=14): the app wrongly showed a confident answer for 7% (High for 0%); it abstained for 93%.
 - Suggested from the dev split: High ≥ 0.794, abstain below 0.752. (Copy into `ishara/config.py` and re-run if they differ.)
 
 ## Other
@@ -52,7 +52,7 @@ Thresholds in use: High ≥ 0.800, abstain below 0.763.
 | **All verified** | 42 | 81% | 93% | 62% | 71% |
 
 Phrase thresholds in use: High ≥ 0.800, abstain below 0.759. Answered 67% of test sentences; top-1 precision among answered 100%.
-No-match queries (n=15) in phrase mode: wrongly matched to a phrase 0%, abstained 100%.
+No-match queries (n=14) in phrase mode: wrongly matched to a phrase 0%, abstained 100%.
 Suggested from the dev split: PHRASE_HIGH ≥ 0.776, PHRASE_LOW 0.759.
 
 | query_id | lang | query | expected | got | score |

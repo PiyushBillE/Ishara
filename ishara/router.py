@@ -10,7 +10,8 @@ search() and search_phrases() embed the same text with the same instruction, so 
 Rules for mode="auto":
   1. The text matches one of the 120 everyday phrases with High confidence          -> phrase.
   2. One or two content words (filler words like "hai", "ko", "the" don't count)  -> signs.
-  3. Longer text with a Medium phrase match                                        -> phrase.
+  3. Longer text with a Medium phrase match, unless a single sign matches better
+     with High confidence ("aaj bahut garmi hai": HOT 0.89 beats "I have a fever" 0.78) -> phrase.
   4. Otherwise key signs, if they find two or more signs                           -> keys.
   5. Otherwise single signs if confident, else "none" (the app says it found no confident match).
 
@@ -53,7 +54,9 @@ def route(query: str, mode: str = "auto", call_site: str = "app") -> dict:
     if content_words(query) <= 2:
         out["mode"] = "signs" if is_confident(out["signs"]) else "none"
         return out
-    if top_phrase == "medium":
+    sign_beats_phrase = bool(out["signs"]) and out["signs"][0]["confidence"] == "high" \
+        and out["signs"][0]["score"] > out["phrases"][0]["score"]
+    if top_phrase == "medium" and not sign_beats_phrase:
         out["mode"] = "phrase"
         return out
     try:
