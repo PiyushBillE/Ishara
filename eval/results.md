@@ -1,6 +1,6 @@
 # Ishara Setu: evaluation results
 
-Run 2026-12-17 11:41 · commit `4d80e47` · 5446 anchors for 626 signs · Param 2 Embedding, 1024 dims · query instruction: *Given a word or short phrase in any Indian language or English, find the dictionary entry with the same meaning.*
+Run 2026-12-17 11:55 · commit `3ddf4f5` · 5789 anchors for 626 signs · Param 2 Embedding, 1024 dims · query instruction: *Given a word or short phrase in any Indian language or English, find the dictionary entry with the same meaning.*
 
 Reported numbers use the **test split** (150 sign queries, 14 no-match queries). Thresholds are chosen on the dev split (65 + 7) only.
 
@@ -8,11 +8,11 @@ Reported numbers use the **test split** (150 sign queries, 14 no-match queries).
 
 | Language / script | n | Param 2 top-1 | top-3 | MRR | Fuzzy lexical top-1 | top-3 | Exact label top-1 |
 |---|---|---|---|---|---|---|---|
-| Hindi (Devanagari) | 33 | 91% | 100% | 0.95 | 70% | 85% | 9% |
+| Hindi (Devanagari) | 33 | 91% | 100% | 0.95 | 70% | 82% | 9% |
 | Hinglish (Latin) | 46 | 80% | 87% | 0.85 | 74% | 89% | 17% |
 | Marathi (Devanagari) | 31 | 90% | 100% | 0.95 | 71% | 84% | 23% |
 | English | 40 | 82% | 98% | 0.90 | 45% | 65% | 0% |
-| **All verified** | 150 | 85% | 95% | 0.91 | 65% | 81% | 12% |
+| **All verified** | 150 | 85% | 95% | 0.91 | 65% | 80% | 12% |
 
 Dev split, for reference (used for tuning): n=65, top-1 83%, top-3 98%.
 
@@ -25,7 +25,7 @@ Dev split, for reference (used for tuning): n=65, top-1 83%, top-3 98%.
 | Param 2 (all anchors) | 85% | 95% | 0.91 |
 | Param 2, label anchors only | 81% | 93% | 0.87 |
 | Param 2, no example anchors | 85% | 94% | 0.90 |
-| Fuzzy lexical (same anchors) | 65% | 81% | 0.73 |
+| Fuzzy lexical (same anchors) | 65% | 80% | 0.73 |
 | Exact label lookup | 12% | 12% | 0.12 |
 
 ## Confidence gate and abstain (test split)
@@ -72,11 +72,11 @@ Suggested from the dev split: PHRASE_HIGH ≥ 0.776, PHRASE_LOW 0.759.
 | query_id | lang | query | expected | got | score | rank of expected |
 |---|---|---|---|---|---|---|
 | s003 | mr | घसा कोरडा पडलाय, काहीतरी प्यायला दे | thirsty or water | carrot | 0.740 | 2 |
-| s022 | hi-Latn | anda bhurji | egg | full | 0.721 | 48 |
+| s022 | hi-Latn | anda bhurji | egg | full | 0.721 | 53 |
 | s035 | mr | आई कुठे आहे | mother | where | 0.762 | 2 |
 | s042 | hi-Latn | papa ghar pe hai | father | sister | 0.747 | 4 |
 | s045 | hi | बहन की शादी है | sister or marriage | daughter | 0.810 | 2 |
-| s050 | hi-Latn | didi | sister | curd | 0.747 | 71 |
+| s050 | hi-Latn | didi | sister | curd | 0.747 | 78 |
 | s058 | hi-Latn | sir bhaari bhaari lag raha h | headache | heavy | 0.815 | 8 |
 | s063 | mr | ताप आला आहे | fever | hot | 0.859 | 2 |
 | s066 | hi-Latn | khansi ruk nahi rahi | cough | bleeding | 0.820 | 2 |
@@ -92,6 +92,6 @@ Suggested from the dev split: PHRASE_HIGH ≥ 0.776, PHRASE_LOW 0.759.
 | s176 | en | heyyy | hello | yes | 0.765 | 2 |
 | s196 | en | go scrub your hands with soap | wash or hand | soap | 0.836 | 2 |
 | s203 | hi-Latn | nahana hai | bath | no | 0.854 | 2 |
-| s205 | hi-Latn | soja ab | sleep | swelling | 0.733 | 8 |
+| s205 | hi-Latn | soja ab | sleep | swelling | 0.733 | 9 |
 
 *Do not add anchors to fix these test misses: that would leak the test set. Fix only from dev-split misses.*

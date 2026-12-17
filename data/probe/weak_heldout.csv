@@ -1,0 +1,37 @@
+lang,query,expected,meaning
+Bodo,आंनो दै होनो,water,give me water
+Bodo,बिमा बबेयाव?,mother|where,where is mother
+Bodo,डाक्टरखौ लिंहो,doctor|call,call the doctor
+Bodo,आं ओंखाम जागोन,rice|eat|food,I will eat rice
+Bodo,फरायसालियाव थांनो,school|go,go to school
+Bodo,मुलि होनो,medicine,give medicine
+Kashmiri,مےٚ دِیو آب,water,give me water
+Kashmiri,مول کتہِ چھُ؟,father|where,where is father
+Kashmiri,ڈاکٹرس کٔرِو فون,doctor|call,call the doctor
+Kashmiri,بَتہٕ کھیوٚن,rice|eat|food,eat rice
+Kashmiri,سکوٗلہٕ گژھُن,school|go,go to school
+Kashmiri,دَواہ دِیو,medicine,give medicine
+Manipuri (Meitei Mayek),ꯏꯁꯤꯡ ꯄꯤꯕꯤꯌꯨ,water,give water
+Manipuri (Meitei Mayek),ꯏꯄꯥ ꯀꯗꯥꯏꯗꯥ ꯂꯩꯕꯒꯦ,father|where,where is father
+Manipuri (Meitei Mayek),ꯗꯣꯛꯇꯔ ꯀꯧꯕꯤꯌꯨ,doctor|call,call the doctor
+Manipuri (Meitei Mayek),ꯆꯥꯛ ꯆꯥꯒꯅꯤ,rice|eat|food,I will eat rice
+Manipuri (Meitei Mayek),ꯁ꯭ꯀꯨꯜ ꯆꯠꯀꯅꯤ,school|go,I will go to school
+Manipuri (Meitei Mayek),ꯍꯤꯗꯥꯛ ꯄꯤꯕꯤꯌꯨ,medicine,give medicine
+Manipuri (Bengali script),ইশিং পীবিয়ু,water,give water
+Manipuri (Bengali script),ইপা কদাইদা লৈবগে,father|where,where is father
+Manipuri (Bengali script),ডোক্তর কৌবিয়ু,doctor|call,call the doctor
+Manipuri (Bengali script),চাক চাগনি,rice|eat|food,I will eat rice
+Manipuri (Bengali script),স্কুল চৎকনি,school|go,I will go to school
+Manipuri (Bengali script),হিদাক পীবিয়ু,medicine,give medicine
+Santali,ᱫᱟᱜ ᱮᱢ ᱢᱮ,water,give water
+Santali,ᱵᱟᱵᱟ ᱚᱠᱟᱨᱮ?,father|where,where is father
+Santali,ᱰᱟᱠᱴᱟᱨ ᱦᱚᱦᱚ ᱢᱮ,doctor|call,call the doctor
+Santali,ᱫᱟᱠᱟ ᱡᱚᱢ ᱢᱮ,rice|eat|food,eat rice
+Santali,ᱤᱥᱠᱩᱞ ᱪᱟᱞᱟᱜ ᱢᱮ,school|go,go to school
+Santali,ᱨᱟᱱ ᱮᱢ ᱢᱮ,medicine,give medicine
+Sindhi,مونکي پاڻي ڏيو,water,give me water
+Sindhi,بابا ڪٿي آهي؟,father|where,where is father
+Sindhi,ڊاڪٽر کي سڏيو,doctor|call,call the doctor
+Sindhi,چانور کائو,rice|eat|food,eat rice
+Sindhi,اسڪول وڃو,school|go,go to school
+Sindhi,دوا ڏيو,medicine,give medicine

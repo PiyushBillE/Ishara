@@ -91,16 +91,22 @@ You can type in any of these. Search works on meaning, so you don't need the exa
 |---|---|
 | **Tested** (full test set, about 85% right on the first answer) | Hindi, Hinglish (Hindi typed in English letters), Marathi, English |
 | **Works well in a spot check** (5–6 of 6 words and 2 of 2 sentences right) | Assamese, Bengali, Dogri, Gujarati, Kannada, Konkani, Maithili, Malayalam, Nepali, Odia, Punjabi, Sanskrit, Tamil, Telugu, Urdu |
-| **Weak in a spot check** (often declines; use Hindi or English instead) | Bodo, Kashmiri, Manipuri, Santali, Sindhi |
+| **Strengthened with added sign names** (about 80 everyday signs named in each; held-out sentences 13/36 → 29/36, no wrong answers; Bodo is still the weakest) | Bodo, Kashmiri, Manipuri (Meitei Mayek and Bengali script), Santali, Sindhi |
 
 **22-language spot check** ([`eval/language_probe.md`](eval/language_probe.md), `python scripts/language_probe.py`): all 22 scheduled
 languages of India, each with 6 everyday words (water, mother, doctor, rain, house, thank you) and 2 sentences ("I am hungry",
 "Where is the hospital?"), typed in the language's usual script into the real search box.
-- **Words:** 106 of 132 right (80%); the app declined 17 and was wrong on 9. **Sentences:** 39 of 44 right (89%), 4 declined, 1 wrong.
+- **Before the added names (clean run):** words 106 of 132 right (80%); the app declined 17 and was wrong on 9. **Sentences:** 39 of 44 right (89%), 4 declined, 1 wrong.
 - When it fails, it mostly **declines** rather than showing a wrong sign. Common misses: the informal word for mother
   (*amma*, *aama*) in Tamil, Telugu, Kannada and Nepali is declined, and a few sound-alikes slip through (Bodo नो "house" → NO,
   Punjabi ਮੀਂਹ "rain" → FROG).
-- **Manipuri** does poorly in Meitei Mayek script (1 of 6 words) and somewhat better in Bengali script (3 of 6).
+- **Manipuri** did poorly in Meitei Mayek script (1 of 6 words) and somewhat better in Bengali script (3 of 6).
+- **Strengthening the 5 weakest** (Bodo, Kashmiri, Manipuri in both scripts, Santali, Sindhi): first we wrote 36 held-out
+  sentences ("give me water", "where is father", "call the doctor"…, `data/probe/weak_heldout.csv`), scored them
+  (13/36 right), and only then added AI-drafted names for about 80 everyday signs in each (`data/raw/weak_lang_names.csv`,
+  340 anchors). After: **29/36 right, the other 7 declined, none wrong**. Three drafted names that collided with words in
+  other languages (Bodo मा, मैया, हो; Manipuri মৈ) were removed, so the other 17 languages score exactly as before.
+  The 22-language word table above was re-run after this step and now overlaps those names, so the held-out sentences are the fair measure.
 - The probe words and sentences are AI-drafted and **not checked by native speakers**, so some misses may be translation
   errors, especially for Bodo, Kashmiri, Manipuri, Santali and Sindhi. Nothing in the app was tuned on them.
 
@@ -130,7 +136,7 @@ English and Hindi labels; the interface itself is in English or Hindi.
   - Marathi and Hinglish labels;
   - everyday example sentences in Hindi, Hinglish, Marathi and English.
 
-  That makes 5,446 anchors in total.
+  That makes 5,789 anchors in total.
 - **Max, not average.** A sign's score is its *best* anchor's score. One good match is enough, and that
   anchor becomes the "why" shown to the user.
 - **Queries get an instruction; documents don't.** We use Param 2's asymmetric retrieval mode:
@@ -166,7 +172,7 @@ to `logs/model_calls.jsonl`: call site, kind, number of texts, dimensions, laten
 
 | # | Where (file:function) | When | Input | Output | Approx. calls |
 |---|---|---|---|---|---|
-| 1 | `ishara/embed.py:embed` via `ishara/index.py:build` and `ishara/phrases.py:build` (`scripts/build_index.py`) | Build time, when anchors change | Sign anchor texts (5,446) and phrase anchor texts (483), batches of 32, no instruction | Vectors → `cache/vectors.npz`, `cache/phrase_vectors.npz` | ~104 batches for a full rebuild; only new texts afterwards |
+| 1 | `ishara/embed.py:embed` via `ishara/index.py:build` and `ishara/phrases.py:build` (`scripts/build_index.py`) | Build time, when anchors change | Sign anchor texts (5,789) and phrase anchor texts (483), batches of 32, no instruction | Vectors → `cache/vectors.npz`, `cache/phrase_vectors.npz` | ~104 batches for a full rebuild; only new texts afterwards |
 | 2 | `ishara/embed.py:embed` via `ishara/search.py:search` (called by `ishara/router.py:route` from `app.py`) | Each search, skipped on a cache hit | The user's normalised query, with the query instruction | 1 vector | ≤ 1 per query |
 | 2b | `ishara/embed.py:embed` via `ishara/phrases.py:search_phrases` (called by `ishara/router.py:route` from `app.py`) | Each search with more than one word, skipped on a cache hit | The same text as row 2, so the same cached vector | – | 0 extra |
 | 2c | `ishara/embed.py:embed` via `ishara/keyideas.py:key_ideas` (called by `ishara/router.py:route` from `app.py`) | Only when routing falls through to key signs (or *Show as: Key signs*), skipped on a cache hit | All 1–3-word spans inside each clause (≤ 30 words), with the query instruction, in batches of 32 | 1 vector per span | ≤ 3 per query (1 for a short sentence) |
@@ -229,7 +235,7 @@ Audit of commit `39ed94f`: all checks passed. Output of `python scripts/audit_mo
   - Some common words have no ISLRTC video under any name we could find: *need, bed, leg, dirty, bring, dal, rupee, church*.
   - Where ISLRTC has several videos for one word, a fixed rule picked one (the plain entry, not academic, smaller file).
     The candidates are listed in `data/raw/duplicates_to_review.csv`; no person has reviewed those choices yet.
-- **Labels, meanings, anchors and the Hindi interface.** The Hindi labels, one-line meanings, all 3,764 multilingual anchor texts and the Hindi UI strings were
+- **Labels, meanings, anchors and the Hindi interface.** The Hindi labels, one-line meanings, all 4,108 multilingual anchor texts and the Hindi UI strings were
   **AI-drafted**. They are marked `author=ai_draft` in the data and are not yet reviewed by native speakers.
   Param 2 is the only model at run time.
 - **Libraries:** Streamlit, NumPy, pandas, Requests, python-dotenv, RapidFuzz, Matplotlib.
@@ -292,9 +298,9 @@ latency (median 3.4 s per live query); error analysis.
   *Future implementations*). Until then, the *Watch full screen (Google Drive)* button under every video gives the clearest view.
 - **No ISL-literate reviewer yet.** The videos are matched to words by ISLRTC's own file names, and a human check of 30 random videos is pending.
 - **AI-drafted text, not yet reviewed by native speakers.** The labels, meanings, anchors and Hindi interface text are
-  AI-drafted. We are a two-person team, and reviewing 626 signs and 3,764 anchor texts with native speakers of each language
+  AI-drafted. We are a two-person team, and reviewing 626 signs and 4,108 anchor texts with native speakers of each language
   needs far more time than the hackathon allowed. Mistakes are possible; native-speaker review is the first item on our list after the event.
-- **Only 4 languages verified:** Hindi, Hinglish, Marathi and English. A spot check of all 22 scheduled languages (AI-drafted, not checked by native speakers) found the right sign for 80% of common words and 89% of short sentences; Bodo, Kashmiri, Manipuri, Santali and Sindhi are weak. See *Languages you can type in*.
+- **Only 4 languages verified:** Hindi, Hinglish, Marathi and English. A spot check of all 22 scheduled languages (AI-drafted, not checked by native speakers) found the right sign for 80% of common words and 89% of short sentences; Bodo, Kashmiri, Manipuri, Santali and Sindhi were weaker and got about 80 added sign names each. See *Languages you can type in*.
 - **Speed:** each new search needs the Param 2 API (median ~3.4 s per query in our logs). Repeated searches are served from the cache.
 - **Purpose:** this tool helps hearing people take a first step. It doesn't replace learning ISL, Deaf teachers or
   interpreters. Deaf ISL users are the experts on their language.

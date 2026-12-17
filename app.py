@@ -3,6 +3,7 @@
 Every text shown comes from data files: sign/phrase data and the UI strings in data/ui_strings.csv (English and
 Hindi). The only model is Param 2 Embedding, called through ishara/embed.py.
 """
+import base64
 import re
 
 import pandas as pd
@@ -18,7 +19,9 @@ from ishara.keyideas import uncovered
 from ishara.phrases import load_phrase_index
 from ishara.router import route
 
-st.set_page_config(page_title="Ishara Setu · ISL sign finder", page_icon="🤟", layout="centered")
+ICON = config.ROOT / "assets" / "icon_favicon.png"  # official icon (assets/icon.png), margins cropped, for the tab
+ICON_SMALL = config.ROOT / "assets" / "icon_128.png"  # same icon, small, for the title
+st.set_page_config(page_title="Ishara Setu · ISL sign finder", page_icon=str(ICON), layout="centered")
 
 # Example chips are user-style queries in several languages (words and sentences), the same in both UI languages.
 EXAMPLES = ["पानी", "kal", "bus stop kahan milega", "मला ताप आला आहे", "where is the toilet", "doctor ko bulao",
@@ -327,7 +330,10 @@ def about_tab(n_signs: int) -> None:
 
 def main() -> None:
     head, opts = st.columns([3, 2], vertical_alignment="bottom")
-    head.title("🤟 Ishara Setu")
+    icon64 = base64.b64encode(ICON_SMALL.read_bytes()).decode()  # inline, so icon and name stay on one line on phones
+    head.markdown(f'<h1 style="display:flex;align-items:center;gap:0.4em;padding-bottom:0">'
+                  f'<img src="data:image/png;base64,{icon64}" alt="" style="height:1.3em;width:auto">Ishara Setu</h1>',
+                  unsafe_allow_html=True)
     with opts:
         st.segmented_control(T("lang_label"), list(UI_LANGS), key="ui_lang", default="English",
                              label_visibility="collapsed")

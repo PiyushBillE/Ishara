@@ -25,7 +25,8 @@ SIGNS_REQUIRED = ["sign_id", "gloss_en", "gloss_hi", "category", "meaning_en", "
 ANCHOR_COLUMNS = ["sign_id", "lang", "script", "kind", "text", "author", "reviewed_by"]
 PHRASE_COLUMNS = ["phrase_id", "context", "text_en", "sign_sequence", "sequence_reviewed_by"]
 PHRASE_ANCHOR_COLUMNS = ["phrase_id", "lang", "script", "text", "author", "reviewed_by"]
-LANG_SCRIPT = {"en": "Latn", "hi": "Deva", "hi-Latn": "Latn", "mr": "Deva", "ta": "Taml", "bn": "Beng"}
+LANG_SCRIPT = {"en": "Latn", "hi": "Deva", "hi-Latn": "Latn", "mr": "Deva", "ta": "Taml", "bn": "Beng",
+               "brx": "Deva", "ks": "Arab", "mni": "Mtei", "mni-Beng": "Beng", "sat": "Olck", "sd": "Arab"}  # weak-language names (17 Dec)
 KINDS = {"gloss", "meaning", "example"}
 AUTHORS = {"human", "ai_draft", "official"}
 CORE_LANGS = ["hi", "hi-Latn", "mr", "en"]

@@ -64,5 +64,29 @@ def main() -> None:
     print(f"words {w}  sentences {s}  (right, declined, wrong) -> eval/language_probe.md")
 
 
+def heldout() -> None:
+    """Held-out sentences for the weak languages (data/probe/weak_heldout.csv), written BEFORE their name anchors
+    were added and never used to write them. Appends a table to eval/language_probe.md."""
+    d = pd.read_csv("data/probe/weak_heldout.csv", dtype=str, keep_default_na=False)
+    res = []
+    for x in d.itertuples(index=False):
+        label, got = shown(route(x.query, call_site="lang_probe"))
+        want = x.expected.split("|")
+        ok = any(w in g for g in got for w in want)
+        res.append((x.lang, ok, bool(got), f"{'✓' if ok else '·' if not got else '✗'} {x.meaning} → {label}"))
+    t = pd.DataFrame(res, columns=["lang", "ok", "answered", "cell"])
+    md = ["", "## Weak languages: held-out sentences", "",
+          "Written before the weak-language sign names were added, and not used to write them. ✓ right · ✗ wrong · · declined.", "",
+          f"**{int(t.ok.sum())}/{len(t)} right**, {int((~t.answered).sum())} declined, {int((t.answered & ~t.ok).sum())} wrong.", "",
+          "| Language | Right | Sentences |", "|---|---|---|"]
+    for lang, g in t.groupby("lang", sort=False):
+        md.append(f"| {lang} | {int(g.ok.sum())}/{len(g)} | " + "<br>".join(g.cell) + " |")
+        print(f"{lang:26} {int(g.ok.sum())}/{len(g)}")
+    with open("eval/language_probe.md", "a", encoding="utf-8") as f:
+        f.write("\n".join(md) + "\n")
+    print(f"held-out: {int(t.ok.sum())}/{len(t)} right")
+
+
 if __name__ == "__main__":
     main()
+    heldout()

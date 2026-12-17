@@ -95,7 +95,7 @@ browse signs that are close in meaning.
 
 **Limits.** This is a word-level aid, not a translator: ISL has its own grammar. Regional sign variants
 exist. Hindi labels, meanings and the Hindi interface text were drafted with an AI coding assistant.
-Type in any Indian language: Param 2 matches meaning across languages. Hindi, Hinglish, Marathi and English are tested. A spot check of all 22 scheduled languages of India found the right sign for 80% of common words and 89% of short sentences. Bodo, Kashmiri, Manipuri, Santali and Sindhi are weak, and no native speaker has verified any of them yet.","**इशारा सेतु** सुनने वाले लोगों को अपनी भाषा में लिखे किसी रोज़मर्रा के शब्द का भारतीय सांकेतिक भाषा (ISL) संकेत
+Type in any Indian language: Param 2 matches meaning across languages. Hindi, Hinglish, Marathi and English are tested. A spot check of all 22 scheduled languages of India found the right sign for 80% of common words and 89% of short sentences. Bodo, Kashmiri, Manipuri, Santali and Sindhi were weaker, so we added names for about 80 everyday signs in each (held-out sentences: 13 of 36 right before, 29 of 36 after). No native speaker has verified any of them yet.","**इशारा सेतु** सुनने वाले लोगों को अपनी भाषा में लिखे किसी रोज़मर्रा के शब्द का भारतीय सांकेतिक भाषा (ISL) संकेत
 खोजने में मदद करता है। इसमें 22 विषयों के **{n_signs} रोज़मर्रा के संकेत** हैं: परिवार, खाना, सेहत, समय, संख्याएँ,
 यातायात, आपातकाल और भी बहुत कुछ।
 
@@ -122,7 +122,7 @@ ISL व्याकरण नहीं।
 
 **सीमाएँ।** यह शब्द-स्तर की मदद है, अनुवादक नहीं: ISL का अपना व्याकरण है। इलाक़े के हिसाब से संकेत अलग हो सकते हैं।
 हिंदी नाम, अर्थ और हिंदी इंटरफ़ेस के पाठ एक AI कोडिंग सहायक की मदद से लिखे गए हैं।
-किसी भी भारतीय भाषा में लिखें: Param 2 अलग-अलग भाषाओं में अर्थ मिलाता है। हिंदी, हिंग्लिश, मराठी और अंग्रेज़ी जाँची गई हैं। भारत की सभी 22 अनुसूचित भाषाओं की एक छोटी जाँच में 80% आम शब्दों और 89% छोटे वाक्यों का सही संकेत मिला। बोडो, कश्मीरी, मणिपुरी, संथाली और सिंधी में नतीजे कमज़ोर हैं, और किसी मूल वक्ता ने अभी इनमें से किसी को जाँचा नहीं है।",ai_draft
+किसी भी भारतीय भाषा में लिखें: Param 2 अलग-अलग भाषाओं में अर्थ मिलाता है। हिंदी, हिंग्लिश, मराठी और अंग्रेज़ी जाँची गई हैं। भारत की सभी 22 अनुसूचित भाषाओं की एक छोटी जाँच में 80% आम शब्दों और 89% छोटे वाक्यों का सही संकेत मिला। बोडो, कश्मीरी, मणिपुरी, संथाली और सिंधी में नतीजे कमज़ोर थे, इसलिए हमने इनमें लगभग 80 रोज़मर्रा के संकेतों के नाम जोड़े (अलग रखे गए वाक्य: पहले 36 में से 13 सही, अब 29)। किसी मूल वक्ता ने अभी इनमें से किसी को जाँचा नहीं है।",ai_draft
 try_example,Or try an example:,या कोई उदाहरण आज़माएँ:,ai_draft
 tab_search,Search,खोजें,ai_draft
 search_intro,"Type a word or a whole sentence in any Indian language or English. See the Indian Sign Language sign, or the signs for an everyday sentence. Tested in Hindi, Hinglish, Marathi and English; other languages usually work but are not yet verified.","किसी भी भारतीय भाषा या अंग्रेज़ी में कोई शब्द या पूरा वाक्य लिखें। उसका भारतीय सांकेतिक भाषा (ISL) संकेत देखें, या रोज़मर्रा के वाक्य के संकेत। हिंदी, हिंग्लिश, मराठी और अंग्रेज़ी में जाँचा गया है; दूसरी भाषाएँ आम तौर पर काम करती हैं, पर अभी जाँची नहीं गई हैं।",ai_draft
@@ -141,3 +141,9 @@ key_truncated,Only the first {n} words were used. Shorter sentences work better.
 watch_full,Watch full screen (Google Drive),पूरी स्क्रीन पर देखें (Google Drive),ai_draft
 fallback_note,"Live meaning search (Param 2) is not reachable right now, so these are spelling matches: sign labels spelled almost exactly like your word. Sentences and other languages need the live search.","लाइव अर्थ-खोज (Param 2) अभी उपलब्ध नहीं है, इसलिए ये वर्तनी के मिलान हैं: वे संकेत जिनका नाम लगभग आपके शब्द जैसा ही लिखा जाता है। वाक्यों और दूसरी भाषाओं के लिए लाइव खोज चाहिए।",ai_draft
 conf_spelling,Spelling match (no meaning search),वर्तनी का मिलान (अर्थ-खोज नहीं),ai_draft
+lang_brx,Bodo (not verified),बोडो (जाँचा नहीं गया),ai_draft
+lang_ks,Kashmiri (not verified),कश्मीरी (जाँचा नहीं गया),ai_draft
+lang_mni,Manipuri (not verified),मणिपुरी (जाँचा नहीं गया),ai_draft
+lang_mni-Beng,"Manipuri, Bengali script (not verified)","मणिपुरी, बांग्ला लिपि (जाँचा नहीं गया)",ai_draft
+lang_sat,Santali (not verified),संथाली (जाँचा नहीं गया),ai_draft
+lang_sd,Sindhi (not verified),सिंधी (जाँचा नहीं गया),ai_draft
