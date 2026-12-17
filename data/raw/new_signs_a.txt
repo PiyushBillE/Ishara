@@ -1,4 +1,4 @@
-# word|category|gloss_hi|meaning_en|mr gloss|hinglish gloss|hi example|hinglish example|mr example|en example   (ai_draft, Claude)
+# word|category|gloss_hi|meaning_en|mr gloss|hinglish gloss|hi example|hinglish example|mr example|en example   (ai_draft)
 watermelon|food|तरबूज़|large green fruit, red and juicy inside|कलिंगड|tarbooz|गर्मी में तरबूज़ खाना अच्छा लगता है|ek tarbooz kitne ka hai|मला कलिंगड आवडते|a slice of watermelon
 orange|food|संतरा|round orange citrus fruit|संत्रे|santra|मुझे एक संतरा चाहिए|santre ka juice do|नागपूरची संत्री गोड असतात|peel an orange
 grapes|food|अंगूर|small round fruits that grow in bunches|द्राक्षे|angoor|ये अंगूर बहुत मीठे हैं|aadha kilo angoor dena|द्राक्षे धुऊन खा|a bunch of grapes

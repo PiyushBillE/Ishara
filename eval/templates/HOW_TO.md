@@ -1,6 +1,6 @@
 # Writing the test queries (T9) — humans only
 
-Claude never writes, edits or reads these files (CLAUDE.md rule 6). Only `eval/run_eval.py` reads them.
+No AI tool writes, edits or reads these files (project rule 6). Only `eval/run_eval.py` reads them.
 
 1. Copy `template_signs.csv` to `eval/queries_signs.csv` and `template_none.csv` to `eval/queries_none.csv`.
 2. Look up sign ids in `data/raw/sign_list.csv` (sorted by category). **Don't open `data/anchors/`** —

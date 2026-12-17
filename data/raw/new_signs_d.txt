@@ -1,4 +1,4 @@
-# word|category|gloss_hi|meaning_en|mr gloss|hinglish gloss|hi example|hinglish example|mr example|en example   (ai_draft, Claude)
+# word|category|gloss_hi|meaning_en|mr gloss|hinglish gloss|hi example|hinglish example|mr example|en example   (ai_draft)
 big|describing|बड़ा|large in size|मोठा|bada|बड़ा घर|bahut bada hai|मोठे झाड|a big house
 small|describing|छोटा|little in size|लहान|chhota|छोटा बच्चा|chhota sa kamra|लहान पिशवी|a small room
 long|describing|लंबा|great in length|लांब|lamba|लंबा रास्ता|lambe baal|लांब रस्ता|a long road

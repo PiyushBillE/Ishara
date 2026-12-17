@@ -35,19 +35,19 @@ EMBED_BATCH_SIZE = 32
 # Search
 TOP_K = 3
 # Confidence gate on the top score (cosine). PROVISIONAL (16 Dec, T11): set from 15 in-catalogue vs 12
-# out-of-catalogue calibration words written by Claude (in-catalogue min 0.804, out max 0.764).
+# out-of-catalogue AI-drafted calibration words (in-catalogue min 0.804, out max 0.764).
 # Re-tune on the human dev split (T9/T10) and only there.
 HIGH_THRESHOLD = 0.80        # >= High. Dev split (T16) needs >= 0.763 for 90% precision; 0.80 kept for a Medium band
 LOW_THRESHOLD = 0.763        # < Low: the app abstains ("No confident match"). From the dev split, Youden J (T16)
 # "Close but different": other signs whose anchor centroid is at least this similar to a result.
 CLOSE_SIM = 0.88
 CLOSE_MAX = 2
-# Everyday phrases (T14). PROVISIONAL: set from Claude's own calibration sentences; re-tune on the human
+# Everyday phrases (T14). PROVISIONAL: set from AI-drafted calibration sentences; re-tune on the human
 # phrase dev split. Phrase scores run lower than sign scores (whole sentences vs short anchors).
 PHRASE_HIGH = 0.80            # dev split needs >= 0.776; 0.80 kept for a Medium band (T16)
 PHRASE_LOW = 0.759            # below: "No matching everyday phrase". From the dev split, Youden J (T16)
 PHRASE_TOP_K = 3
-# Sentence -> key signs beta (T17). PROVISIONAL, from Claude's own calibration sentences.
+# Sentence -> key signs beta (T17). PROVISIONAL, from AI-drafted calibration sentences.
 KEY_THRESHOLD = 0.80          # a span must match a sign at least this well to be shown
 KEY_LEN_PENALTY = 0.015       # ranking penalty per extra word in a span
 EXPLORE_K = 22                # Explore by meaning: number of k-means groups (T18; 22 for 624 signs, ~28 per group)

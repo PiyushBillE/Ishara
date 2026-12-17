@@ -213,14 +213,14 @@ Audit of commit `39ed94f`: all checks passed. Output of `python scripts/audit_mo
   - Where ISLRTC has several videos for one word, a fixed rule picked one (the plain entry, not academic, smaller file).
     The candidates are listed in `data/raw/duplicates_to_review.csv`; no person has reviewed those choices yet.
 - **Labels, meanings, anchors and the Hindi interface.** The Hindi labels, one-line meanings, all 3,764 multilingual anchor texts and the Hindi UI strings were
-  **drafted with an AI coding assistant (Claude Code)**. They are marked `author=ai_draft` in the data and are not yet
-  reviewed by native speakers. Param 2 is the only model at run time; the assistant was used only to write code and draft data files.
+  **AI-drafted**. They are marked `author=ai_draft` in the data and are not yet reviewed by native speakers.
+  Param 2 is the only model at run time.
 - **Libraries:** Streamlit, NumPy, pandas, Requests, python-dotenv, RapidFuzz, Matplotlib.
 
 ## Evaluation
 
 Full results are in [`eval/results.md`](eval/results.md); reproduce them with `python eval/run_eval.py`.
-> **Note:** the test queries were drafted by Claude Code, the same AI assistant that drafted the anchors, and then
+> **Note:** the test queries were AI-drafted, like the anchors, and then
 > **reviewed by a team member (Harshal Sukhdare)**; they were not written by native speakers or real users. We rewrote every
 > query that copied an anchor sentence (the leakage check now finds 0 copies in 297 queries).
 > Even so, treat these scores as optimistic; the comparison with the baselines on the same queries is the fairer signal.
@@ -277,7 +277,7 @@ latency (median 3.4 s per live query); error analysis.
 - **AI-drafted text, not yet reviewed by native speakers.** The labels, meanings, anchors and Hindi interface text are
   AI-drafted. We are a two-person team, and reviewing 626 signs and 3,764 anchor texts with native speakers of each language
   needs far more time than the hackathon allowed. Mistakes are possible; native-speaker review is the first item on our list after the event.
-- **Only 4 languages verified:** Hindi, Hinglish, Marathi and English. Param 2 matches meaning across languages, so others usually work too, but they are unverified: a spot check (written by Claude, not checked by native speakers) of water, mother, doctor and rain in Tamil, Bengali, Telugu, Gujarati, Kannada, Malayalam, Punjabi, Odia and Urdu found the right sign for 32 of 36. Three times it declined ("mother" in Tamil, Telugu, Kannada) and once it was wrong (Punjabi ਮੀਂਹ → FROG). 6 of 6 short sentences in 6 of these languages were right. Other languages typed in English letters (e.g. Tamil in Roman script) are untested.
+- **Only 4 languages verified:** Hindi, Hinglish, Marathi and English. Param 2 matches meaning across languages, so others usually work too, but they are unverified: a spot check (AI-drafted, not checked by native speakers) of water, mother, doctor and rain in Tamil, Bengali, Telugu, Gujarati, Kannada, Malayalam, Punjabi, Odia and Urdu found the right sign for 32 of 36. Three times it declined ("mother" in Tamil, Telugu, Kannada) and once it was wrong (Punjabi ਮੀਂਹ → FROG). 6 of 6 short sentences in 6 of these languages were right. Other languages typed in English letters (e.g. Tamil in Roman script) are untested.
 - **Speed:** each new search needs the Param 2 API (median ~3.4 s per query in our logs). Repeated searches are served from the cache.
 - **Purpose:** this tool helps hearing people take a first step. It doesn't replace learning ISL, Deaf teachers or
   interpreters. Deaf ISL users are the experts on their language.
@@ -329,4 +329,3 @@ Other commands:
 - **Piyush:** builder.
 - **Harshal Sukhdare:** research, data and evaluation.
 
-Code written with the help of Claude Code (an AI coding assistant). The product itself uses only Param 2 Embedding.

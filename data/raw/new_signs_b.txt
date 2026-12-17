@@ -1,4 +1,4 @@
-# word|category|gloss_hi|meaning_en|mr gloss|hinglish gloss|hi example|hinglish example|mr example|en example   (ai_draft, Claude)
+# word|category|gloss_hi|meaning_en|mr gloss|hinglish gloss|hi example|hinglish example|mr example|en example   (ai_draft)
 tree|nature|पेड़|tall plant with a trunk and branches|झाड|ped|पेड़ की छाँव में बैठो|ped kaatna mana hai|झाडाखाली बसू|sit under the tree
 flower|nature|फूल|colourful part of a plant|फूल|phool|गुलाब का फूल|phool mat todo|फुले उमलली|pick a flower
 leaf|nature|पत्ता|flat green part of a plant|पान|patta|पेड़ से पत्ते गिर रहे हैं|hara patta|झाडाचे पान|a green leaf fell

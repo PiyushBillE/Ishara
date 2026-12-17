@@ -1,4 +1,4 @@
-# word|category|gloss_hi|meaning_en|mr gloss|hinglish gloss|hi example|hinglish example|mr example|en example   (ai_draft, Claude)
+# word|category|gloss_hi|meaning_en|mr gloss|hinglish gloss|hi example|hinglish example|mr example|en example   (ai_draft)
 hair|body|बाल|strands that grow on the head|केस|baal|मेरे बाल लंबे हैं|baal katwane hain|केस विंचर|I need a haircut
 face|body|चेहरा|front of the head|चेहरा|chehra|चेहरा धो लो|chehre pe chot|चेहरा धू|wash your face
 lips|body|होंठ|soft edges of the mouth|ओठ|honth|होंठ फट गए हैं|honthon pe cream|ओठ फुटले|my lips are dry and cracked
