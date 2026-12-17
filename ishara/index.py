@@ -72,18 +72,26 @@ def _load_index(_mtime: float) -> dict:
     }
 
 
-@lru_cache(maxsize=1)
 def sign_centroids() -> np.ndarray:
     """One L2-normalised vector per sign: the mean of its anchor vectors (order = load_index()["signs"])."""
+    return _sign_centroids(config.VECTORS_NPZ.stat().st_mtime)
+
+
+@lru_cache(maxsize=1)
+def _sign_centroids(_mtime: float) -> np.ndarray:  # keyed on the index file, like load_index
     ix = load_index()
     c = np.zeros((len(ix["signs"]), ix["vectors"].shape[1]), dtype=np.float32)
     np.add.at(c, ix["sign_idx"], ix["vectors"])
     return c / np.linalg.norm(c, axis=1, keepdims=True)
 
 
-@lru_cache(maxsize=1)
 def sign_similarity() -> np.ndarray:
     """Sign x sign cosine of anchor centroids (order = load_index()["signs"]); diagonal set to -1."""
+    return _sign_similarity(config.VECTORS_NPZ.stat().st_mtime)
+
+
+@lru_cache(maxsize=1)
+def _sign_similarity(_mtime: float) -> np.ndarray:
     c = sign_centroids()
     s = c @ c.T
     np.fill_diagonal(s, -1.0)
