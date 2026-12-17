@@ -1,6 +1,6 @@
 # Ishara Setu: evaluation results
 
-Run 2026-12-17 10:43 · commit `39ed94f` · 5446 anchors for 626 signs · Param 2 Embedding, 1024 dims · query instruction: *Given a word or short phrase in any Indian language or English, find the dictionary entry with the same meaning.*
+Run 2026-12-17 11:41 · commit `4d80e47` · 5446 anchors for 626 signs · Param 2 Embedding, 1024 dims · query instruction: *Given a word or short phrase in any Indian language or English, find the dictionary entry with the same meaning.*
 
 Reported numbers use the **test split** (150 sign queries, 14 no-match queries). Thresholds are chosen on the dev split (65 + 7) only.
 
@@ -34,6 +34,7 @@ Thresholds in use: High ≥ 0.800, abstain below 0.763.
 
 - Sign queries answered (not abstained): 84%; top-1 precision among answered: 89%; among High: 89% (61% of queries are High).
 - No-match queries (n=14): the app wrongly showed a confident answer for 7% (High for 0%); it abstained for 93%.
+- Spelling fallback (only when Param 2 is unreachable): answers 13% of sign test queries, right on 100% of those it answers (13% of all); shows something for 0 of 14 no-match queries.
 - Suggested from the dev split: High ≥ 0.794, abstain below 0.752. (Copy into `ishara/config.py` and re-run if they differ.)
 
 ## Other

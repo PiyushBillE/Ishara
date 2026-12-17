@@ -24,6 +24,7 @@ API_SENDS_DIMENSIONS = True  # if the server ignores it, embed.py cuts locally a
 EMBED_RETRIES = 4            # documents (build_index): patient
 EMBED_TIMEOUT_S = 30
 QUERY_RETRIES = 2            # live queries: fail fast (worst case ~25 s), the UI shows "try again"
+NETWORK_DROP_RETRIES = 1  # one extra try when the connection itself fails (DNS blip, 17 Dec); not for slow replies
 QUERY_TIMEOUT_S = 10
 CONNECT_TIMEOUT_S = 5
 API_COOLDOWN_S = 30    # after a failed single-query call, serve only cached queries for this long (T15; was 120 s)

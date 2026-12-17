@@ -139,3 +139,5 @@ why_route_keys,"Best match: key signs. No everyday phrase matched closely, so th
 key_missing,No sign in this dictionary for: {words}. Idioms and rarer words are left out.,इस शब्दकोश में इनका संकेत नहीं है: {words}। मुहावरे और कम आम शब्द छूट जाते हैं।,ai_draft
 key_truncated,Only the first {n} words were used. Shorter sentences work better.,सिर्फ़ पहले {n} शब्द इस्तेमाल हुए। छोटे वाक्य बेहतर काम करते हैं।,ai_draft
 watch_full,Watch full screen (Google Drive),पूरी स्क्रीन पर देखें (Google Drive),ai_draft
+fallback_note,"Live meaning search (Param 2) is not reachable right now, so these are spelling matches: sign labels spelled almost exactly like your word. Sentences and other languages need the live search.","लाइव अर्थ-खोज (Param 2) अभी उपलब्ध नहीं है, इसलिए ये वर्तनी के मिलान हैं: वे संकेत जिनका नाम लगभग आपके शब्द जैसा ही लिखा जाता है। वाक्यों और दूसरी भाषाओं के लिए लाइव खोज चाहिए।",ai_draft
+conf_spelling,Spelling match (no meaning search),वर्तनी का मिलान (अर्थ-खोज नहीं),ai_draft

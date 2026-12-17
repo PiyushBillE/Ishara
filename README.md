@@ -148,6 +148,11 @@ English and Hindi labels; the interface itself is in English or Hindi.
   - `scripts/prewarm_cache.py` saves 155 showcase queries (`data/demo_queries.csv`) in advance.
   - If the Param 2 service stops answering, the app says so. It then offers those saved queries in a searchable picker, and their
     results are computed exactly as in live mode, from the saved vectors.
+  - **Spelling fallback.** If a new search can't reach Param 2, the app still answers plain words whose spelling is almost exactly a
+    sign label (*pani*, *पाणी*, *doctr* → DOCTOR), clearly marked "Spelling match (no meaning search)" (`ishara/fallback.py`,
+    RapidFuzz string similarity, no model). It declines anything else. On the test set it answers 13% of sign queries, all of
+    them correctly, and shows nothing for any of the 14 no-match queries.
+  - A dropped connection (for example a DNS blip) gets one extra try; a slow reply does not, so users never wait longer.
   - After a failed search, unsaved queries fail fast for 30 seconds instead of making users wait. A slow key-signs batch does not trigger this. `?debug=1` shows the last API error (never the key).
 - **Grouping without labels.** The Explore tab clusters the sign vectors (the mean of each sign's anchor vectors) with
   k-means++ plus spherical k-means in numpy (`ishara/clusters.py`, fixed seed, best of 10 restarts).
@@ -174,7 +179,7 @@ Endpoint: Param 2 Embedding `/v1/embeddings` only. The `/v1/rerank` and `/v1/sco
 **No other AI model, LLM, translation, speech, OCR, language-ID or re-ranking component is used.**
 - Script detection uses Unicode-range rules (`ishara/script_detect.py`).
 - Text normalisation uses string rules (`ishara/normalize.py`).
-- The lexical baseline uses rapidfuzz string similarity.
+- The lexical baseline and the offline spelling fallback use rapidfuzz string similarity (no model).
 - Dependencies: streamlit, numpy, pandas, requests, python-dotenv, rapidfuzz and matplotlib (`requirements.txt`).
 
 ### Compliance audit
@@ -335,6 +340,10 @@ Other commands:
 - `python eval/run_eval.py`: run the evaluation.
 - `python scripts/prewarm_cache.py`: save the showcase queries in the cache.
 - Offline mode, served from the cache only: `$env:OFFLINE=1; streamlit run app.py`.
+- `python scripts/language_probe.py`: the 22-language spot check.
+- `$env:OFFLINE=1; python scripts/smoke_test.py`: offline smoke test (saved queries, spelling fallback, script detection,
+  the app in English and Hindi). GitHub Actions runs it after every push, with the data validator and the rules audit
+  (`.github/workflows/checks.yml`). It needs no API key.
 
 ## Team
 

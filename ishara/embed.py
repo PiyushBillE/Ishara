@@ -94,7 +94,9 @@ def _call_api(texts: list[str], kind: str, instruction: str | None, dims: int, c
         retries, read_timeout = config.EMBED_RETRIES, config.EMBED_TIMEOUT_S
     delay = 1.0
     last_err = ""
-    for attempt in range(retries):
+    attempt = 0
+    drop_retries = config.NETWORK_DROP_RETRIES  # extra tries for a dropped connection (DNS/connect), which fails fast
+    while attempt < retries:
         t0 = time.perf_counter()
         try:
             r = requests.post(config.EMBED_URL, headers=headers, json=body,
@@ -113,7 +115,12 @@ def _call_api(texts: list[str], kind: str, instruction: str | None, dims: int, c
         except requests.RequestException as e:
             _log(call_site, kind, len(texts), dims, (time.perf_counter() - t0) * 1000, type(e).__name__)
             last_err = f"{type(e).__name__}: {str(e)[:160]}"
-        if attempt < retries - 1:
+            dropped = isinstance(e, requests.ConnectionError) and not isinstance(e, requests.ReadTimeout)
+            if dropped and drop_retries > 0 and attempt == retries - 1:
+                drop_retries -= 1
+                attempt -= 1  # a brief network drop: one more try after a short wait
+        attempt += 1
+        if attempt < retries:
             time.sleep(delay)
             delay *= 2
     global last_api_error

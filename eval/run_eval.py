@@ -406,6 +406,18 @@ def run_eval() -> int:
     if len(tn):
         L.append(f"- No-match queries (n={len(tn)}): the app wrongly showed a confident answer for "
                  f"{(tn >= lo_t).mean():.0%} (High for {(tn >= hi_t).mean():.0%}); it abstained for {(tn < lo_t).mean():.0%}.")
+    # Spelling fallback (shown only when Param 2 is unreachable): same test queries, no model.
+    from ishara.fallback import spelling_match
+    tq, te = qs["query"][mv].tolist(), [set(s.split("|")) for s in qs.expected_sign_ids[mv]]
+    fb = [spelling_match(q) for q in tq]
+    fb_ans = [bool(r) for r in fb]
+    fb_ok = [bool(r) and r[0]["sign_id"] in e for r, e in zip(fb, te)]
+    fb_none = sum(bool(spelling_match(q)) for q in none["query"][ntest])
+    if tq:
+        n_ans = sum(fb_ans)
+        L.append(f"- Spelling fallback (only when Param 2 is unreachable): answers {n_ans / len(tq):.0%} of sign test queries, "
+                 f"right on {pct(sum(fb_ok) / n_ans if n_ans else float('nan'))} of those it answers "
+                 f"({sum(fb_ok) / len(tq):.0%} of all); shows something for {fb_none} of {int(ntest.sum())} no-match queries.")
     sug = suggest_thresholds(top[dev & qs.lang.isin(VERIFIED).values], correct[dev & qs.lang.isin(VERIFIED).values], top_none[ndev])
     fmt = lambda v: "n/a (not enough dev data)" if v is None else f"{v:.3f}"
     L.append(f"- Suggested from the dev split: High ≥ {fmt(sug['high'])}, abstain below {fmt(sug['low'])}. "

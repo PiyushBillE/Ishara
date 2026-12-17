@@ -1,0 +1,28 @@
+name: checks
+# Runs on every push: data validation, the rules audit and the offline smoke test.
+# No secrets are used: the smoke test runs with OFFLINE=1 from the committed cache, so it never calls Param 2.
+on:
+  push:
+  pull_request:
+jobs:
+  checks:
+    runs-on: ubuntu-latest
+    timeout-minutes: 20
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          fetch-depth: 0  # the audit searches the whole git history for leaked keys
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.13"
+          cache: pip
+      - run: pip install -r requirements.txt
+      - name: Validate data
+        run: python scripts/validate_data.py
+      - name: Rules audit (only Param 2, no banned packages, no secrets)
+        run: python scripts/audit_model_calls.py
+      - name: Offline smoke test
+        run: python scripts/smoke_test.py
+        env:
+          OFFLINE: "1"
+          PYTHONIOENCODING: utf-8

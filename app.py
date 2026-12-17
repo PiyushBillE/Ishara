@@ -11,6 +11,7 @@ import streamlit as st
 
 from ishara import config
 from ishara.embed import EmbedError, NotCached, api_recently_down
+from ishara.fallback import spelling_match
 from ishara.clusters import groups
 from ishara.index import index_version, load_index, load_signs
 from ishara.keyideas import uncovered
@@ -23,7 +24,7 @@ st.set_page_config(page_title="Ishara Setu · ISL sign finder", page_icon="🤟"
 EXAMPLES = ["पानी", "kal", "bus stop kahan milega", "मला ताप आला आहे", "where is the toilet", "doctor ko bulao",
             "mujhe kal subah doctor ke paas jaana hai", "photosynthesis"]
 ROUTE_MODES = ["auto", "signs", "phrase", "keys"]
-CONFIDENCE_COLOR = {"high": "green", "medium": "orange", "low": "gray"}
+CONFIDENCE_COLOR = {"high": "green", "medium": "orange", "low": "gray", "spelling": "blue"}
 UI_LANGS = {"English": "en", "हिन्दी": "hi"}
 TAB_KEYS = ["tab_search", "tab_explore", "tab_about"]
 # Captions carry real content (meanings, "why this sign"): Streamlit fades them (grey at opacity 0.6, 3.9:1 on white),
@@ -272,6 +273,12 @@ def results_view(q: str, off: bool) -> None:
         with st.spinner(T("spinner_search")):
             r = cached_route(q, mode)
     except (NotCached, EmbedError):
+        fb = spelling_match(q)  # no model: near-exact spelling of a sign label, so a plain word still works
+        if fb:
+            st.warning(T("fallback_note"))
+            for i, s in enumerate(fb, 1):
+                result_card(i, s)
+            return
         st.error(T("err_sign"))
         if not off:
             saved_queries("q")
