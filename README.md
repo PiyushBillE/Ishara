@@ -9,7 +9,7 @@ Live app: **https://ishara-i95y57x5phbrnjflvnltsv.streamlit.app/**
 
 *One search box: typing* `kal` *shows YESTERDAY (and TOMORROW below it), with the ISLRTC video, a confidence level and why it matched.* Try it: [`?q=kal`](https://ishara-i95y57x5phbrnjflvnltsv.streamlit.app/?q=kal)
 
-<!-- DEMO VIDEO: paste the link on the next line, e.g. **Demo video (2 min):** https://... -->
+**Demo video (3 min 41 s):** [`extra/samvaad_demo.mp4`](https://github.com/PiyushBillE/Ishara/blob/main/extra/samvaad_demo.mp4)
 
 Built for the BharatGen Embeddathon 2026. The only AI model in the product is **Param 2 Embedding**.
 
