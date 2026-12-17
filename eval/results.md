@@ -1,6 +1,6 @@
 # Samvaad: evaluation results
 
-Run 2026-12-17 14:01 · commit `d87f0cf` · 5789 anchors for 626 signs · Param 2 Embedding, 1024 dims · query instruction: *Given a word or short phrase in any Indian language or English, find the dictionary entry with the same meaning.*
+Run 2026-12-17 14:21 · commit `9dbfa79` · 5789 anchors for 626 signs · Param 2 Embedding, 1024 dims · query instruction: *Given a word or short phrase in any Indian language or English, find the dictionary entry with the same meaning.*
 
 Reported numbers use the **test split** (150 sign queries, 14 no-match queries). Thresholds are chosen on the dev split (65 + 7) only.
 
@@ -12,13 +12,13 @@ Reported numbers use the **test split** (150 sign queries, 14 no-match queries).
 | Hinglish (Latin) | 46 | 80% | 87% | 0.85 | 74% | 89% | 17% |
 | Marathi (Devanagari) | 31 | 90% | 100% | 0.95 | 71% | 84% | 23% |
 | English | 40 | 82% | 98% | 0.90 | 45% | 65% | 0% |
-| **All verified** | 150 | 85% | 95% | 0.91 | 65% | 80% | 12% |
+| **All 4 test-set languages** | 150 | 85% | 95% | 0.91 | 65% | 80% | 12% |
 
 Dev split, for reference (used for tuning): n=65, top-1 83%, top-3 98%.
 
 ![Top-1 by language](charts/top1_by_language.png)
 
-## Ablation (test split, verified languages)
+## Ablation (test split, the 4 test-set languages)
 
 | System | top-1 | top-3 | MRR |
 |---|---|---|---|
@@ -50,7 +50,7 @@ Thresholds in use: High ≥ 0.800, abstain below 0.763.
 | Hinglish (Latin) | 22 | 68% | 91% | 59% | 68% |
 | Marathi (Devanagari) | 4 | 100% | 100% | 75% | 100% |
 | English | 8 | 100% | 100% | 62% | 75% |
-| **All verified** | 42 | 81% | 93% | 62% | 71% |
+| **All 4 test-set languages** | 42 | 81% | 93% | 62% | 71% |
 
 Phrase thresholds in use: High ≥ 0.800, abstain below 0.759. Answered 67% of test sentences; top-1 precision among answered 100%.
 No-match queries (n=14) in phrase mode: wrongly matched to a phrase 0%, abstained 100%.

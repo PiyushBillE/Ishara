@@ -131,7 +131,7 @@ def run_check() -> int:
 # ---------------------------------------------------------------- full evaluation (T10)
 VERIFIED = ["hi", "hi-Latn", "mr", "en"]
 LANG_LABEL = {"hi": "Hindi (Devanagari)", "hi-Latn": "Hinglish (Latin)", "mr": "Marathi (Devanagari)",
-              "en": "English", "ta": "Tamil (unverified)", "bn": "Bengali (unverified)"}
+              "en": "English", "ta": "Tamil", "bn": "Bengali"}
 
 
 def embed_queries(texts: list[str]):
@@ -283,7 +283,7 @@ def phrase_section(none: pd.DataFrame, nv) -> list[str]:
     for lg in VERIFIED + ["ALL"]:
         m = test & (pq.lang.isin(VERIFIED).values if lg == "ALL" else (pq.lang == lg).values)
         a, f = metrics(r_sem[m]), metrics(r_fz[m])
-        name = "**All verified**" if lg == "ALL" else LANG_LABEL[lg]
+        name = "**All 4 test-set languages**" if lg == "ALL" else LANG_LABEL[lg]
         L.append(f"| {name} | {a['n']} | {pct(a['top1'])} | {pct(a['top3'])} | {pct(f['top1'])} | {pct(f['top3'])} |")
     hi_t, lo_t = config.PHRASE_HIGH, config.PHRASE_LOW
     tt, tc = top[test], correct[test]
@@ -368,7 +368,7 @@ def run_eval() -> int:
     L.append("|---|---|---|---|---|---|---|---|")
     chart_rows = []
     for lg, m, r in lang_rows(test):
-        name = "**All verified**" if lg == "ALL" else LANG_LABEL[lg]
+        name = "**All 4 test-set languages**" if lg == "ALL" else LANG_LABEL[lg]
         L.append(f"| {name} | {r[P]['n']} | {pct(r[P]['top1'])} | {pct(r[P]['top3'])} | "
                  f"{mrr_s(r[P])} | {pct(r[F]['top1'])} | "
                  f"{pct(r[F]['top3'])} | {pct(r[E]['top1'])} |")
@@ -376,7 +376,7 @@ def run_eval() -> int:
             chart_rows.append(("All" if lg == "ALL" else lg, r[P]["top1"], r[F]["top1"], r[E]["top1"]))
     unv = [lg for lg in ("ta", "bn") if (test & (qs.lang == lg).values).any()]
     if unv:
-        L.append("\nUnverified languages (single words, not checked by a native speaker): " + " · ".join(
+        L.append("\nOther languages (single words, not checked by a native speaker): " + " · ".join(
             f"{LANG_LABEL[lg]} n={int((test & (qs.lang == lg).values).sum())}, top-1 "
             f"{pct(metrics(systems[P][test & (qs.lang == lg).values])['top1'])}" for lg in unv))
     dm = metrics(systems[P][dev & qs.lang.isin(VERIFIED).values])
@@ -384,7 +384,7 @@ def run_eval() -> int:
     chart(chart_rows, config.EVAL_DIR / "charts" / "top1_by_language.png")
     L.append("![Top-1 by language](charts/top1_by_language.png)\n")
 
-    L.append("## Ablation (test split, verified languages)\n")
+    L.append("## Ablation (test split, the 4 test-set languages)\n")
     L.append("| System | top-1 | top-3 | MRR |")
     L.append("|---|---|---|---|")
     mv = test & qs.lang.isin(VERIFIED).values
@@ -454,7 +454,7 @@ def run_eval() -> int:
     out = config.EVAL_DIR / "results.md"
     out.write_text("\n".join(L) + "\n", encoding="utf-8")
     allv = metrics(systems[P][mv])
-    print(f"\nTest (verified langs, n={allv['n']}): Param 2 top-1 {pct(allv['top1'])} top-3 {pct(allv['top3'])} | "
+    print(f"\nTest (4 test-set langs, n={allv['n']}): Param 2 top-1 {pct(allv['top1'])} top-3 {pct(allv['top3'])} | "
           f"fuzzy top-1 {pct(metrics(systems[F][mv])['top1'])} | exact {pct(metrics(systems[E][mv])['top1'])}")
     print(f"Suggested thresholds (dev): High {fmt(sug['high'])}, Low {fmt(sug['low'])}")
     print(f"Wrote {out.relative_to(ROOT) if out.is_relative_to(ROOT) else out} in {time.time() - t0:.0f}s")

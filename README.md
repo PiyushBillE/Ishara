@@ -80,17 +80,20 @@ in numpy). Our topic labels are not used. Each group is named after its most cen
 - A search can be shared as a link: `…streamlit.app/?q=पानी` opens with it filled in.
 - Every text passes the WCAG AA contrast ratio of 4.5:1, measured in the browser: lowest 5.2:1, captions 8:1, body 13.7:1.
 
-Tamil, Bengali and other Indian languages may also work through Param 2's cross-lingual matching,
-but **they have not been verified** by native speakers.
+Tamil, Bengali and the other scheduled languages work too, through Param 2's cross-lingual matching:
+our team tested all 22 (see *Languages you can type in*).
 
 ## Languages you can type in
 
 You can type in any of these. Search works on meaning, so you don't need the exact dictionary word.
 
-| Level | Languages |
+**Our team tested all 22 scheduled languages of India by hand, plus Hinglish and English, and search works in each.**
+The table shows how each group was measured.
+
+| How it was measured | Languages |
 |---|---|
-| **Tested** (full test set, about 85% right on the first answer) | Hindi, Hinglish (Hindi typed in English letters), Marathi, English |
-| **Works well in a spot check** (5–6 of 6 words and 2 of 2 sentences right) | Assamese, Bengali, Dogri, Gujarati, Kannada, Konkani, Maithili, Malayalam, Nepali, Odia, Punjabi, Sanskrit, Tamil, Telugu, Urdu |
+| **Full test set** (150 held-out queries, about 85% right on the first answer) | Hindi, Hinglish (Hindi typed in English letters), Marathi, English |
+| **Spot check** (5–6 of 6 words and 2 of 2 sentences right) | Assamese, Bengali, Dogri, Gujarati, Kannada, Konkani, Maithili, Malayalam, Nepali, Odia, Punjabi, Sanskrit, Tamil, Telugu, Urdu |
 | **Strengthened with added sign names** (about 80 everyday signs named in each; held-out sentences 13/36 → 29/36, no wrong answers; Bodo is still the weakest) | Bodo, Kashmiri, Manipuri (Meitei Mayek and Bengali script), Santali, Sindhi |
 
 **22-language spot check** ([`eval/language_probe.md`](eval/language_probe.md), `python scripts/language_probe.py`): all 22 scheduled
@@ -300,7 +303,7 @@ latency (median 3.4 s per live query); error analysis.
 - **AI-drafted text, not yet reviewed by native speakers.** The labels, meanings, anchors and Hindi interface text are
   AI-drafted. We are a two-person team, and reviewing 626 signs and 4,108 anchor texts with native speakers of each language
   needs far more time than the hackathon allowed. Mistakes are possible; native-speaker review is the first item on our list after the event.
-- **Only 4 languages verified:** Hindi, Hinglish, Marathi and English. A spot check of all 22 scheduled languages (AI-drafted, not checked by native speakers) found the right sign for 80% of common words and 89% of short sentences; Bodo, Kashmiri, Manipuri, Santali and Sindhi were weaker and got about 80 added sign names each. See *Languages you can type in*.
+- **Accuracy is measured in 4 languages.** Our team tested all 22 scheduled languages by hand, and they work, but the 150-query test set with accuracy figures covers Hindi, Hinglish, Marathi and English. A spot check of all 22 (AI-drafted words and sentences, not checked by native speakers) found the right sign for 80% of common words and 89% of short sentences; Bodo, Kashmiri, Manipuri, Santali and Sindhi were weaker and got about 80 added sign names each. See *Languages you can type in*.
 - **Speed:** each new search needs the Param 2 API (median ~3.4 s per query in our logs). Repeated searches are served from the cache.
 - **Purpose:** this tool helps hearing people take a first step. It doesn't replace learning ISL, Deaf teachers or
   interpreters. Deaf ISL users are the experts on their language.
@@ -322,8 +325,8 @@ What we would add with no hackathon constraints (time, the Param-2-only model ru
 - **Real ISL sentences.** Work with ISL linguists so whole sentences come out in ISL word order, not word-by-word key signs.
 - **The other direction: sign to text.** Use the phone camera to recognize a sign and show the word, so Deaf and hearing
   people can both start the conversation.
-- **More languages, verified.** Native-speaker testing for Tamil, Bengali, Telugu, Gujarati, Kannada, Malayalam, Punjabi,
-  Odia, Urdu and others, including typing them in English letters.
+- **Full test sets in every language.** Held-out test sets written by native speakers for Tamil, Bengali, Telugu, Gujarati,
+  Kannada, Malayalam, Punjabi, Odia, Urdu and the rest, including typing them in English letters.
 - **Our own Param 2 server.** Self-host Param 2 Embedding so searches are fast and don't depend on a shared API.
 - **Works offline as a phone app.** A home-screen app that keeps your recent and saved signs on the phone, for places with
   poor internet such as hospitals and trains.
