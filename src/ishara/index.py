@@ -9,6 +9,7 @@ import numpy as np
 import pandas as pd
 
 from ishara import config
+from ishara.script_detect import detect_script
 from ishara.embed import embed
 from ishara.normalize import normalize
 
@@ -69,6 +70,7 @@ def _load_index(_mtime: float) -> dict:
     return {
         "vectors": z["vectors"].astype(np.float32), "sign_id": sign_id, "lang": z["lang"],
         "kind": z["kind"], "text": z["text"], "signs": uniq, "sign_idx": sign_idx, "dims": int(z["dims"]),
+        "script": np.array([detect_script(str(t)) for t in z["text"]]),  # Unicode ranges, for the same-script preference
     }
 
 

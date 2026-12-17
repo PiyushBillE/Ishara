@@ -163,11 +163,17 @@ def embed_queries(texts: list[str]):
     return np.vstack(out) if out else np.zeros((0, config.EMBED_DIM), dtype="float32")
 
 
-def sem_scores(qv, ix, mask=None):
-    """(n_queries, n_signs) best cosine per sign, using only anchors in mask (signs with none get -inf)."""
+def sem_scores(qv, ix, mask=None, queries=None, bonus=None):
+    """(n_queries, n_signs) best cosine per sign, using only anchors in mask (signs with none get -inf).
+    With queries, anchors in each query's own script get the same-script ranking bonus (config.SCRIPT_BONUS)."""
     import numpy as np
+    from ishara.normalize import normalize
     mask = np.ones(len(ix["text"]), bool) if mask is None else mask
     s = qv @ ix["vectors"][mask].T
+    bonus = config.SCRIPT_BONUS if bonus is None else bonus
+    if queries is not None and bonus:
+        scr = ix["script"][mask]
+        s = s + bonus * (scr[None, :] == np.array([detect_script(normalize(q)) for q in queries])[:, None])
     out = np.full((len(qv), len(ix["signs"])), -np.inf, dtype=np.float32)
     idx = ix["sign_idx"][mask]
     for j in range(len(qv)):
@@ -388,11 +394,13 @@ def languages_section(ix, sid_pos, qs, systems, top, test) -> list[str]:
         return []
     lq = lq.apply(lambda c: c.str.strip())
     exp = [[sid_pos[x] for x in s.split("|") if x] for s in lq.expected_sign_ids]
-    sem = sem_scores(embed_queries(lq["query"].tolist()), ix)
+    lv = embed_queries(lq["query"].tolist())
+    sem = sem_scores(lv, ix, queries=lq["query"].tolist())
+    sem_raw = sem_scores(lv, ix)
     fuz = fuzzy_scores(lq["query"].tolist(), ix)
     exa = exact_gloss_scores(lq["query"].tolist(), ix)
     rp, rf, re_ = ranks(sem, exp), ranks(fuz, exp), ranks(exa, exp, zero_is_miss=True)
-    ltop = sem.max(1)
+    ltop = sem_raw[np.arange(len(sem)), sem.argmax(1)]
     lo_t = config.LOW_THRESHOLD
     P, F, E = "Param 2 (all anchors)", "Fuzzy lexical (same anchors)", "Exact label lookup"
 
@@ -463,18 +471,21 @@ def run_eval() -> int:
 
     qv = embed_queries(qs["query"].tolist())
     nv = embed_queries(none["query"].tolist())
-    sem = sem_scores(qv, ix)
+    sem = sem_scores(qv, ix, queries=qs["query"].tolist())
+    sem_raw = sem_scores(qv, ix)
     fuz = fuzzy_scores(qs["query"].tolist(), ix)
     exa = exact_gloss_scores(qs["query"].tolist(), ix)
     systems = {
         "Param 2 (all anchors)": ranks(sem, expected),
+        "Param 2, no same-script preference": ranks(sem_raw, expected),
         "Param 2, label anchors only": ranks(sem_scores(qv, ix, ix["kind"] == "gloss"), expected),
         "Param 2, no example anchors": ranks(sem_scores(qv, ix, ix["kind"] != "example"), expected),
         "Fuzzy lexical (same anchors)": ranks(fuz, expected),
         "Exact label lookup": ranks(exa, expected, zero_is_miss=True),
     }
-    top = sem.max(1)
-    top_none = sem_scores(nv, ix).max(1) if len(nv) else np.zeros(0)
+    top = sem_raw[np.arange(len(sem)), sem.argmax(1)] if len(sem) else np.zeros(0)  # raw cosine of the top-ranked sign
+    sn, snr = (sem_scores(nv, ix, queries=none["query"].tolist()), sem_scores(nv, ix)) if len(nv) else (None, None)
+    top_none = snr[np.arange(len(sn)), sn.argmax(1)] if len(nv) else np.zeros(0)
     correct = systems["Param 2 (all anchors)"] == 1
     test, dev = (qs.split == "test").values, (qs.split == "dev").values
     ntest, ndev = (none.split == "test").values, (none.split == "dev").values
@@ -603,5 +614,28 @@ def run_eval() -> int:
     return 0
 
 
+def run_sweep() -> int:
+    """Same-script bonus sweep: prints top-1 per bonus value. Pick the value on the dev split only."""
+    import numpy as np
+    from ishara.index import load_index
+    sys.stdout.reconfigure(encoding="utf-8")
+    ix = load_index()
+    sid_pos = {s: i for i, s in enumerate(ix["signs"].tolist())}
+    sets = {}
+    for name in ("signs", "languages"):
+        q = read_queries(name).apply(lambda c: c.str.strip())
+        sets[name] = (q, embed_queries(q["query"].tolist()),
+                      [[sid_pos[x] for x in s.split("|") if x] for s in q.expected_sign_ids])
+    q, v, e = sets["signs"]
+    dev, test = (q.split == "dev").values, (q.split == "test").values
+    lq, lv, le = sets["languages"]
+    print("bonus | dev 4 langs top-1 | test 4 langs top-1 | 20 translated top-1")
+    for b in (0.0, 0.005, 0.01, 0.015, 0.02, 0.03, 0.05):
+        r = ranks(sem_scores(v, ix, queries=q["query"].tolist(), bonus=b), e) == 1
+        rl = ranks(sem_scores(lv, ix, queries=lq["query"].tolist(), bonus=b), le) == 1
+        print(f"{b:.3f} | {r[dev].mean():.1%} ({int(r[dev].sum())}/{int(dev.sum())}) | {r[test].mean():.1%} | {rl.mean():.1%}")
+    return 0
+
+
 if __name__ == "__main__":
-    sys.exit(run_check() if "--check" in sys.argv else run_eval())
+    sys.exit(run_check() if "--check" in sys.argv else run_sweep() if "--sweep" in sys.argv else run_eval())

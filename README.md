@@ -92,15 +92,31 @@ Every language is measured on the same 150 held-out test queries; the number is 
 
 | How it was measured | Languages (first answer right, of 150 test queries) |
 |---|---|
-| **Original test set** (written in the language) | Hindi 91%, Marathi 90%, English 82%, Hinglish (Hindi typed in English letters) 80% |
-| **Same 150 queries, AI-translated** | Urdu 80%, Bengali 75%, Punjabi 75%, Gujarati 74%, Konkani 73%, Odia 73%, Kannada 72%, Maithili 72%, Tamil 72%, Dogri 70%, Malayalam 70%, Assamese 69%, Sanskrit 69%, Nepali 68%, Telugu 68% |
-| **Weakest so far** (also AI-translated; each got about 80 added sign names, and our translations in these languages are the least reliable) | Kashmiri 59%, Bodo 53%, Sindhi 52%, Santali (Ol Chiki) 43%, Manipuri (Meitei Mayek) 30% |
+| **Original test set** (written in the language) | Hindi 88%, Marathi 87%, English 82%, Hinglish (Hindi typed in English letters) 80% |
+| **Same 150 queries, AI-translated** | Tamil 85%, Telugu 85%, Punjabi 84%, Assamese 83%, Bengali 83%, Kannada 82%, Nepali 82%, Urdu 82%, Odia 81%, Sanskrit 81%, Gujarati 79%, Malayalam 79%, Konkani 76%, Maithili 74%, Dogri 72% |
+| **Weakest so far** (also AI-translated; the drafted sign names and our translations in these languages are the least reliable) | Kashmiri 69%, Sindhi 64%, Bodo 58%, Santali (Ol Chiki) 53%, Manipuri (Meitei Mayek) 40% |
 
 The translated queries ([`evaluation/queries_languages.csv`](evaluation/queries_languages.csv), 3,000 in all) are AI-drafted and
-were not reviewed by native speakers, so read those numbers as indicative. Across them Param 2 is right first time on 66%
-and in the top 3 on 80%; keyword matching on the same queries gets 18%, and 0% in Gujarati, Kannada, Malayalam, Odia,
-Punjabi, Tamil and Telugu, because spelling cannot cross scripts. Per-language table:
+were not reviewed by native speakers, so read those numbers as indicative. Across them Param 2 is right first time on 75%
+and in the top 3 on 88%. Per-language table:
 [`evaluation/results.md`](evaluation/results.md#all-22-scheduled-languages-plus-hinglish-and-english-test-split).
+
+**Sign names in all 20 other languages** (17 Dec). The everyday word for each of the 626 signs in each of the 20 other
+scheduled languages was AI-drafted, in batches, from the sign list only (English and Hindi label, meaning and sense note;
+the test queries were never shown). We dropped 14 names written in the wrong script and 720 that pointed to two different
+signs, leaving 13,378 new names (`data/anchors/batch_62.csv`–`batch_116.csv`, `author=ai_draft`). Before and after, on the same 3,000 translated queries:
+
+| | Param 2 top-1 | top-3 | Keyword matching top-1 | Original 4 languages top-1 |
+|---|---|---|---|---|
+| Before the added names | 66% | 80% | 18% | 85% |
+| After | 73% | 86% | 62% | 83% |
+| After, plus same-script preference | **75%** | **88%** | 62% | **84%** |
+
+- Keyword matching jumps because 435 of the 3,000 translated queries (15%) are now exactly one of the added names. Before
+  the names, it got 0% in Gujarati, Kannada, Malayalam, Odia, Punjabi, Tamil and Telugu, because spelling cannot cross scripts.
+- The names cost the original 4 languages a little: a Hindi or Hinglish query was sometimes pulled to a name in another
+  script that scored a hair higher ("kaun hai" → the Urdu word for WHICH). The **same-script preference** (see *How it works*)
+  won back half of that.
 
 **22-language spot check** ([`evaluation/language_probe.md`](evaluation/language_probe.md), `python src/scripts/language_probe.py`): all 22 scheduled
 languages of India, each with 6 everyday words (water, mother, doctor, rain, house, thank you) and 2 sentences ("I am hungry",
@@ -145,9 +161,14 @@ English and Hindi labels; the interface itself is in English or Hindi.
   - Marathi and Hinglish labels;
   - everyday example sentences in Hindi, Hinglish, Marathi and English.
 
-  That makes 5,789 anchors in total.
+  - since 17 Dec, the everyday word for the sign in each of the 20 other scheduled languages (AI-drafted).
+
+  That makes 19,170 anchors in total.
 - **Max, not average.** A sign's score is its *best* anchor's score. One good match is enough, and that
   anchor becomes the "why" shown to the user.
+- **Same-script preference.** Anchors written in the query's own script (found by Unicode ranges) get +0.02 when ranking,
+  so a Hindi query is not pulled to a near-tie in another script. Shown scores and the confidence gate use the plain
+  cosine. The 0.02 was picked on the dev split (`python src/evaluation/run_eval.py --sweep`).
 - **Queries get an instruction; documents don't.** We use Param 2's asymmetric retrieval mode:
   *"Given a word or short phrase in any Indian language or English, find the dictionary entry with the same meaning."*
   - We chose it with a 35-query probe before building.
@@ -181,7 +202,7 @@ to `logs/model_calls.jsonl`: call site, kind, number of texts, dimensions, laten
 
 | # | Where (file:function) | When | Input | Output | Approx. calls |
 |---|---|---|---|---|---|
-| 1 | `src/ishara/embed.py:embed` via `src/ishara/index.py:build` and `src/ishara/phrases.py:build` (`src/scripts/build_index.py`) | Build time, when anchors change | Sign anchor texts (5,789) and phrase anchor texts (483), batches of 32, no instruction | Vectors → `cache/vectors.npz`, `cache/phrase_vectors.npz` | ~104 batches for a full rebuild; only new texts afterwards |
+| 1 | `src/ishara/embed.py:embed` via `src/ishara/index.py:build` and `src/ishara/phrases.py:build` (`src/scripts/build_index.py`) | Build time, when anchors change | Sign anchor texts (19,170) and phrase anchor texts (483), batches of 32, no instruction | Vectors → `cache/vectors.npz`, `cache/phrase_vectors.npz` | ~104 batches for a full rebuild; only new texts afterwards |
 | 2 | `src/ishara/embed.py:embed` via `src/ishara/search.py:search` (called by `src/ishara/router.py:route` from `app.py`) | Each search, skipped on a cache hit | The user's normalised query, with the query instruction | 1 vector | ≤ 1 per query |
 | 2b | `src/ishara/embed.py:embed` via `src/ishara/phrases.py:search_phrases` (called by `src/ishara/router.py:route` from `app.py`) | Each search with more than one word, skipped on a cache hit | The same text as row 2, so the same cached vector | – | 0 extra |
 | 2c | `src/ishara/embed.py:embed` via `src/ishara/keyideas.py:key_ideas` (called by `src/ishara/router.py:route` from `app.py`) | Only when routing falls through to key signs (or *Show as: Key signs*), skipped on a cache hit | All 1–3-word spans inside each clause (≤ 30 words), with the query instruction, in batches of 32 | 1 vector per span | ≤ 3 per query (1 for a short sentence) |
@@ -244,7 +265,7 @@ Audit of commit `945780d`: all checks passed. Output of `python src/scripts/audi
   - Some common words have no ISLRTC video under any name we could find: *need, bed, leg, dirty, bring, dal, rupee, church*.
   - Where ISLRTC has several videos for one word, a fixed rule picked one (the plain entry, not academic, smaller file).
     The candidates are listed in `data/raw/duplicates_to_review.csv`; no person has reviewed those choices yet.
-- **Labels, meanings, anchors and the Hindi interface.** The Hindi labels, one-line meanings, all 4,108 multilingual anchor texts and the Hindi UI strings were
+- **Labels, meanings, anchors and the Hindi interface.** The Hindi labels, one-line meanings, all 17,840 multilingual anchor texts and the Hindi UI strings were
   **AI-drafted**. They are marked `author=ai_draft` in the data and are not yet reviewed by native speakers.
   Param 2 is the only model at run time.
 - **Libraries:** Streamlit, NumPy, pandas, Requests, python-dotenv, RapidFuzz, Matplotlib.
@@ -265,30 +286,30 @@ Full results are in [`evaluation/results.md`](evaluation/results.md); reproduce 
 
 | Language / script | n | Param 2 top-1 | top-3 | MRR | Fuzzy match top-1 | Exact label top-1 |
 |---|---|---|---|---|---|---|
-| Hindi (Devanagari) | 33 | **91%** | 100% | 0.95 | 70% | 9% |
-| Hinglish (Latin) | 46 | **80%** | 87% | 0.85 | 74% | 17% |
-| Marathi (Devanagari) | 31 | **90%** | 100% | 0.95 | 71% | 23% |
+| Hindi (Devanagari) | 33 | **88%** | 97% | 0.93 | 73% | 9% |
+| Hinglish (Latin) | 46 | **80%** | 87% | 0.86 | 74% | 17% |
+| Marathi (Devanagari) | 31 | **87%** | 97% | 0.92 | 68% | 23% |
 | English | 40 | **82%** | 98% | 0.90 | 45% | 0% |
-| **All** | **150** | **85%** | **95%** | **0.91** | 65% | 12% |
+| **All** | **150** | **84%** | **94%** | **0.90** | 65% | 12% |
 
 ![Top-1 by language](evaluation/charts/top1_by_language.png)
 
 **The same 150 test queries in the other 20 scheduled languages** (3,000 queries, AI-translated, not reviewed by native
-speakers): Param 2 **66% top-1, 80% top-3**, against 18% for fuzzy matching and 3% for exact label lookup. Per language,
-top-1 runs from 80% (Urdu) to 30% (Manipuri); the table is in [`results.md`](evaluation/results.md#all-22-scheduled-languages-plus-hinglish-and-english-test-split).
+speakers): Param 2 **75% top-1, 88% top-3**, against 62% for fuzzy matching and 14% for exact label lookup. Per language,
+top-1 runs from 85% (Tamil, Telugu) to 40% (Manipuri); the table is in [`results.md`](evaluation/results.md#all-22-scheduled-languages-plus-hinglish-and-english-test-split).
 
 ![Top-1 in every language](evaluation/charts/top1_all_languages.png)
 
-- **Against the baselines:** Param 2 is **+20 points top-1** over fuzzy string matching on the *same* anchor texts,
-  and +73 over exact label lookup, which is how ISL dictionaries are searched today. The biggest gain is English (+37),
+- **Against the baselines:** Param 2 is **+19 points top-1** over fuzzy string matching on the *same* anchor texts,
+  and +72 over exact label lookup, which is how ISL dictionaries are searched today. The biggest gain is English (+37),
   where people use words the labels don't contain ("starving", "too pricey").
-- **Ablation:** label anchors only 81% top-1, no example anchors 85%, all anchors 85%. The meanings and examples help
-  most with top-3 (93% → 95%).
+- **Ablation:** label anchors only 77% top-1, no example anchors 80%, all anchors 84% (83% without the same-script
+  preference). The meanings and examples add 7 points top-1 and 5 top-3 (89% → 94%).
 - **Bigger dictionary, small cost:** with 324 signs the same kind of test gave 87% top-1 and 97% top-3. Nearly doubling the
   dictionary to 626 signs cost 2 points, because there are more near neighbours ("didi" → CURD, from *dahi*).
 - **Knowing when to say no:** on 14 no-match test queries (volcano, giraffe, chhipkali…) the app declined 93% and never gave
-  a *High* answer; the one miss is "chhipkali" (lizard) → SLIPPERS. Among sign queries it answers, top-1 precision is 89%
-  (89% for *High*); it declines 16%.
+  a *High* answer; the one miss is "chhipkali" (lizard) → SLIPPERS. Among sign queries it answers, top-1 precision is 87%
+  (86% for *High*); it declines 14%.
 - **Phrase mode** (42 test sentences → 120 curated phrases): top-1 81%, top-3 93%, against 62% / 71% for fuzzy matching.
   The gate is strict here: the app answers 67% of sentences, **and every one it answered was right**; it declined all
   14 no-match queries.
@@ -315,9 +336,9 @@ latency (median 3.4 s per live query); error analysis.
   *Future implementations*). Until then, the *Watch full screen (Google Drive)* button under every video gives the clearest view.
 - **No ISL-literate reviewer yet.** The videos are matched to words by ISLRTC's own file names, and a human check of 30 random videos is pending.
 - **AI-drafted text, not yet reviewed by native speakers.** The labels, meanings, anchors and Hindi interface text are
-  AI-drafted. We are a two-person team, and reviewing 626 signs and 4,108 anchor texts with native speakers of each language
+  AI-drafted. We are a two-person team, and reviewing 626 signs and 17,840 anchor texts with native speakers of each language
   needs far more time than the hackathon allowed. Mistakes are possible; native-speaker review is the first item on our list after the event.
-- **Accuracy outside 4 languages comes from translated queries.** The 150-query test set was written in Hindi, Hinglish, Marathi and English (85% top-1). For the other 20 scheduled languages we used the same queries, AI-translated and not checked by native speakers: 66% top-1 overall, lower in Bodo, Kashmiri, Manipuri, Santali and Sindhi, where both the sign names and our translations are weakest. Manipuri was tested in Meitei Mayek only. See *Languages you can type in*.
+- **Accuracy outside 4 languages comes from translated queries.** The 150-query test set was written in Hindi, Hinglish, Marathi and English (84% top-1). For the other 20 scheduled languages we used the same queries, AI-translated and not checked by native speakers: 75% top-1 overall, lower in Bodo, Kashmiri, Manipuri, Santali and Sindhi, where both the sign names and our translations are weakest. Manipuri was tested in Meitei Mayek only. See *Languages you can type in*.
 - **Speed:** each new search needs the Param 2 API (median ~3.4 s per query in our logs). Repeated searches are served from the cache.
 - **Purpose:** this tool helps hearing people take a first step. It doesn't replace learning ISL, Deaf teachers or
   interpreters. Deaf ISL users are the experts on their language.

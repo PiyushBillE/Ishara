@@ -1,4 +1,4 @@
-"""SQLite vector cache: sha256(kind + instruction + dims + text) -> float32 vector."""
+"""SQLite vector cache: sha256(kind + instruction + dims + text) -> vector (float32; anchor vectors float16)."""
 import hashlib
 import sqlite3
 import threading
@@ -32,9 +32,11 @@ def get_many(keys: list[str]) -> dict[str, np.ndarray]:
             uniq = list(dict.fromkeys(keys))
             for i in range(0, len(uniq), 500):
                 chunk = uniq[i:i + 500]
-                q = "SELECT key, vec FROM emb WHERE key IN (%s)" % ",".join("?" * len(chunk))
-                for k, blob in con.execute(q, chunk):
-                    out[k] = np.frombuffer(blob, dtype=np.float32).copy()
+                q = "SELECT key, dims, vec FROM emb WHERE key IN (%s)" % ",".join("?" * len(chunk))
+                for k, d, blob in con.execute(q, chunk):
+                    # Anchor (document) vectors are stored as float16, as in vectors.npz, to keep the file small.
+                    dt = np.float16 if len(blob) == 2 * d else np.float32
+                    out[k] = np.frombuffer(blob, dtype=dt).astype(np.float32)
         finally:
             con.close()
     return out

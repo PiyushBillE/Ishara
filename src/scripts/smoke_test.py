@@ -50,10 +50,10 @@ def main() -> None:
         check(got == [want], f"route({q!r}) top sign {got}, expected {want}")
 
     # 2. spelling fallback
-    for q, want in [("pani", "water"), ("पाणी", "water"), ("doctr", "doctor"), ("billi", "cat")]:
+    for q, want in [("pani", "water"), ("पाणी", "water"), ("doctr", "doctor"), ("billi", "cat"), ("தண்ணீர்", "water")]:
         got = [r["sign_id"] for r in spelling_match(q)]
         check(bool(got) and got[0] == want, f"spelling_match({q!r}) = {got}, expected {want} first")
-    for q in ["mujhe kal subah doctor ke paas jaana hai", "தண்ணீர்", "zzzz"]:
+    for q in ["mujhe kal subah doctor ke paas jaana hai", "zzzz"]:
         check(spelling_match(q) == [], f"spelling_match({q!r}) should decline")
     print("2. spelling fallback checked")
 

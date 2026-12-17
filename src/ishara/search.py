@@ -13,6 +13,7 @@ from ishara import config
 from ishara.embed import embed
 from ishara.index import load_index, load_signs, sign_similarity
 from ishara.normalize import normalize
+from ishara.script_detect import detect_script
 
 
 def confidence(score: float) -> str:
@@ -50,12 +51,17 @@ def search(query: str, k: int = config.TOP_K, call_site: str = "search") -> list
     scores = ix["vectors"] @ qv
     best = np.full(len(ix["signs"]), -np.inf, dtype=np.float32)
     np.maximum.at(best, ix["sign_idx"], scores)
-    top = np.argsort(-best)[:k]
+    # Same-script preference: names written in the query's own script rank slightly ahead, so a Hindi query is not
+    # pulled to a near-identical-scoring name in another script. Shown scores and confidence stay raw cosine.
+    ranked = scores + config.SCRIPT_BONUS * (ix["script"] == detect_script(q))
+    rbest = np.full(len(ix["signs"]), -np.inf, dtype=np.float32)
+    np.maximum.at(rbest, ix["sign_idx"], ranked)
+    top = np.argsort(-rbest)[:k]
     signs = load_signs().set_index("sign_id")
     out = []
     for si in top:
         rows = np.flatnonzero(ix["sign_idx"] == si)
-        a = rows[np.argmax(scores[rows])]
+        a = rows[np.argmax(ranked[rows])]
         sid = str(ix["signs"][si])
         s = signs.loc[sid]
         out.append({

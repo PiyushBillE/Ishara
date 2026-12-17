@@ -35,6 +35,7 @@ EMBED_BATCH_SIZE = 32
 
 # Search
 TOP_K = 3
+SCRIPT_BONUS = 0.02         # ranking nudge for anchors in the query's own script; dev-split sweep (run_eval.py --sweep)
 # Confidence gate on the top score (cosine). PROVISIONAL (16 Dec, T11): set from 15 in-catalogue vs 12
 # out-of-catalogue AI-drafted calibration words (in-catalogue min 0.804, out max 0.764).
 # Re-tune on the human dev split (T9/T10) and only there.
