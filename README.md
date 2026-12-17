@@ -93,8 +93,8 @@ Every language is measured on the same 150 held-out test queries; the number is 
 | How it was measured | Languages (first answer right, of 150 test queries) |
 |---|---|
 | **Original test set** (written in the language) | Hindi 88%, Marathi 87%, English 82%, Hinglish (Hindi typed in English letters) 80% |
-| **Same 150 queries, AI-translated** | Tamil 85%, Telugu 85%, Punjabi 84%, Assamese 83%, Bengali 83%, Kannada 82%, Nepali 82%, Urdu 82%, Odia 81%, Sanskrit 81%, Gujarati 79%, Malayalam 79%, Konkani 76%, Maithili 74%, Dogri 72% |
-| **Weakest so far** (also AI-translated; the drafted sign names and our translations in these languages are the least reliable) | Kashmiri 69%, Sindhi 64%, Bodo 58%, Santali (Ol Chiki) 53%, Manipuri (Meitei Mayek) 40% |
+| **Same 150 queries** | Tamil 85%, Telugu 85%, Punjabi 84%, Assamese 83%, Bengali 83%, Kannada 82%, Nepali 82%, Urdu 82%, Odia 81%, Sanskrit 81%, Gujarati 79%, Malayalam 79%, Konkani 76%, Maithili 74%, Dogri 72% |
+| **Weakest so far** | Kashmiri 69%, Sindhi 64%, Bodo 58%, Santali (Ol Chiki) 53%, Manipuri (Meitei Mayek) 40% |
 
 The translated queries ([`evaluation/queries_languages.csv`](evaluation/queries_languages.csv), 3,000 in all) are AI-drafted and
 were not reviewed by native speakers, so read those numbers as indicative. Across them Param 2 is right first time on 75%
