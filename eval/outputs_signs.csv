@@ -1,0 +1,216 @@
+query_id,split,lang,query,expected,param2_top1,param2_top3,param2_score,app_confidence,param2_right_top1,param2_rank_of_expected,fuzzy_top1,fuzzy_right_top1,exact_top1,exact_right_top1
+s001,dev,hi,प्यास लगी है,thirsty|water,thirsty,thirsty|hungry|injury,0.853,High,True,1,thirsty,True,,False
+s002,test,hi-Latn,pyaas lagi h,thirsty|water,thirsty,thirsty|injury|foot,0.806,High,True,1,thirsty,True,,False
+s003,test,mr,"घसा कोरडा पडलाय, काहीतरी प्यायला दे",thirsty|water,carrot,carrot|thirsty|lose,0.740,No confident match,False,2,dry,False,,False
+s004,dev,en,im so thirsty,thirsty|water,thirsty,thirsty|hungry|water,0.855,High,True,1,thirsty,True,,False
+s005,test,hi,मुझे बहुत भूख लग रही है,hungry,hungry,hungry|thirsty|angry,0.880,High,True,1,work,False,,False
+s006,test,hi-Latn,bhuk lagi hai yaar,hungry,hungry,hungry|forget|thirsty,0.826,High,True,1,thirsty,False,,False
+s007,dev,mr,भूक लागली,hungry,hungry,hungry|thirsty|knee,0.821,High,True,1,hungry,True,,False
+s008,test,en,starving,hungry,hungry,hungry|poor|thirsty,0.725,No confident match,True,1,sing,False,,False
+s009,test,hi,डॉक्टर को बुलाइए,doctor,doctor,doctor|ambulance|nurse,0.896,High,True,1,doctor,True,,False
+s010,test,hi-Latn,khana khaya?,food|eat,food,food|eat|cook,0.857,High,True,1,food,True,,False
+s011,dev,mr,जेवण झालं का,food|eat|lunch|dinner,dinner,dinner|food|restaurant,0.784,Medium,True,1,food,True,,False
+s012,test,en,can u call a doctor,doctor|call,doctor,doctor|ambulance|nurse,0.867,High,True,1,call,True,,False
+s013,test,hi,पेट में बहुत दर्द हो रहा है,stomach|pain,stomach,stomach|pain|headache,0.844,High,True,1,pain,True,,False
+s014,dev,hi-Latn,paani dedo,water,water,water|drink|ship,0.767,Medium,True,1,bucket,False,,False
+s015,test,mr,पाणी दे ना,water,water,water|tap|drink,0.833,High,True,1,water,True,,False
+s016,test,en,my tummy hurts,stomach|pain,stomach,stomach|backache|pain,0.853,High,True,1,ear,False,,False
+s017,dev,hi,सिर फटा जा रहा है,headache,headache,headache|sometimes|bone,0.768,Medium,True,1,eat,False,,False
+s018,test,hi-Latn,chai banao na,tea,tea,tea|coffee|one,0.775,Medium,True,1,tea,True,,False
+s019,test,mr,थोडा कडक चहा करू का तुमच्यासाठी,tea,tea,tea|sugar|ginger,0.747,No confident match,True,1,hard,False,,False
+s020,test,en,splitting headache,headache,headache,headache|sometimes|head,0.756,No confident match,True,1,headache,True,,False
+s021,dev,hi,बुखार है क्या,fever,fever,fever|sick|weak,0.818,High,True,1,what,False,,False
+s022,test,hi-Latn,anda bhurji,egg,full,full|brown|heavy,0.721,No confident match,False,53,egg,True,,False
+s023,test,mr,भाजी आणायची आहे,vegetable,vegetable,vegetable|burn|buy,0.828,High,True,1,vegetable,True,,False
+s024,dev,en,running a temperature,fever,temperature,temperature|fever|hot,0.761,No confident match,False,2,temperature,False,,False
+s025,test,hi,दवाई कब लेनी है,medicine|tablet,medicine,medicine|tablet|injection,0.801,High,True,1,when,False,,False
+s026,test,hi-Latn,aloo,potato,potato,potato|paratha|ginger,0.878,High,True,1,potato,True,potato,True
+s027,dev,mr,भात खाल्ला,rice|eat,rice,rice|vegetable|bowl,0.801,High,True,1,rice,True,,False
+s028,test,en,where's the loo,toilet,toilet,toilet|where|key,0.734,No confident match,True,1,see,False,,False
+s029,test,hi,सबसे नज़दीकी सरकारी अस्पताल किस तरफ़ है,hospital,hospital,hospital|pharmacy|atm,0.774,Medium,True,1,hospital,True,,False
+s030,test,hi-Latn,namak kam hai,salt,salt,salt|nose|less,0.790,Medium,True,1,less,False,,False
+s031,dev,mr,पोळी,roti,roti,roti|water|flower,0.881,High,True,1,roti,True,roti,True
+s032,test,en,need painkillers,medicine|tablet,medicine,medicine|asthma|wound,0.689,No confident match,True,1,lawyer,False,,False
+s033,test,hi,माँ कहाँ है,mother,mother,mother|patient|candle,0.771,Medium,True,1,mother,True,,False
+s034,dev,hi-Latn,cheeni dalo,sugar,sugar,sugar|rice|catch,0.715,No confident match,True,1,sugar,True,,False
+s035,test,mr,आई कुठे आहे,mother,where,where|mother|address,0.762,No confident match,False,2,mother,True,,False
+s036,test,en,she's expecting a baby,pregnant,pregnant,pregnant|baby|daughter,0.894,High,True,1,baby,False,,False
+s037,dev,hi,पिताजी सुबह से दफ़्तर में हैं,father|office,office,office|father|husband,0.752,No confident match,True,1,morning,False,,False
+s038,test,hi-Latn,mummy kahan hai,mother,mother,mother|candle|patient,0.838,High,True,1,mother,True,,False
+s039,test,mr,माझा भाऊ,brother,brother,brother|sister|uncle,0.816,High,True,1,brother,True,,False
+s040,test,en,feeling sick,sick|vomit,sick,sick|pain|afraid,0.784,Medium,True,1,sick,True,,False
+s041,dev,hi,मेरा छोटा भाई,brother,sister,sister|brother|son,0.790,Medium,False,2,brother,True,,False
+s042,test,hi-Latn,papa ghar pe hai,father,sister,sister|house|aunt,0.747,No confident match,False,4,father,True,,False
+s043,test,mr,माझी बहीण,sister,sister,sister|aunt|pregnant,0.809,High,True,1,sister,True,,False
+s044,dev,en,mom,mother,mother,mother|grandmother|cook,0.780,Medium,True,1,cook,False,,False
+s045,test,hi,बहन की शादी है,sister|marriage,daughter,daughter|sister|marriage,0.810,High,False,2,marriage,True,,False
+s046,test,hi-Latn,bhaiya,brother,brother,brother|sister|full,0.822,High,True,1,auto_rickshaw,False,,False
+s047,dev,mr,आजी,grandmother,grandmother,grandmother|today|grandfather,0.815,High,True,1,grandmother,True,grandmother,True
+s048,test,en,dad,father,father,father|grandfather|grandmother,0.768,Medium,True,1,father,True,,False
+s049,test,hi,दादी जी आ गईं,grandmother,grandmother,grandmother|visit|grandfather,0.767,Medium,True,1,grandmother,True,,False
+s050,test,hi-Latn,didi,sister,curd,curd|water|medicine,0.747,No confident match,False,78,sister,True,,False
+s051,dev,mr,आजोबा,grandfather,grandfather,grandfather|father|child,0.840,High,True,1,grandfather,True,grandfather,True
+s052,test,en,my bro,brother,brother,brother|uncle|sister,0.810,High,True,1,broom,False,,False
+s053,test,hi,छोटू कब से रोए जा रहा है,baby|child|cry,cry,cry|small|why,0.745,No confident match,True,1,eat,False,,False
+s054,dev,hi-Latn,dost se milne jaa raha hu,friend|meet,friend,friend|meet|visit,0.766,Medium,True,1,friend,True,,False
+s055,test,mr,माझा मित्र,friend,friend,friend|fire|listen,0.823,High,True,1,friend,True,,False
+s056,test,en,grandma,grandmother,grandmother,grandmother|grandfather|aunt,0.859,High,True,1,grandmother,True,,False
+s057,dev,hi,चाय पिओगे?,tea,tea,tea|one|cup,0.802,High,True,1,tea,True,,False
+s058,test,hi-Latn,sir bhaari bhaari lag raha h,headache,heavy,heavy|lift|full,0.815,High,False,8,heavy,False,,False
+s059,test,mr,डोकं दुखतंय,headache|pain,headache,headache|toothache|pain,0.820,High,True,1,headache,True,,False
+s060,test,en,hubby,husband,husband,husband|brother|father,0.777,Medium,True,1,baby,False,,False
+s061,dev,hi,दूध गरम कर दो,milk,soup,soup|milk|honey,0.736,No confident match,False,2,hot,False,,False
+s062,test,hi-Latn,bukhar hai,fever,fever,fever|full|wednesday,0.849,High,True,1,fever,True,,False
+s063,test,mr,ताप आला आहे,fever,hot,hot|fever|summer,0.859,High,False,2,fever,True,,False
+s064,dev,en,cuppa tea,tea,cup,cup|one|tea,0.852,High,False,3,tea,True,,False
+s065,test,hi,रोटी और सब्ज़ी,roti|vegetable,vegetable,vegetable|roti|food,0.741,No confident match,True,1,more,False,,False
+s066,test,hi-Latn,khansi ruk nahi rahi,cough,bleeding,bleeding|cough|stop,0.820,High,False,2,cough,True,,False
+s067,dev,mr,पोट दुखतंय,stomach|pain,stomach,stomach|backache|shoulder,0.800,High,True,1,stomach,True,,False
+s068,test,en,breakfast time,breakfast,breakfast,breakfast|morning|lunch,0.830,High,True,1,breakfast,True,,False
+s069,test,hi,आम बहुत मीठा है,mango|sweet,honey,honey|sweet|salt,0.774,Medium,False,2,mango,True,,False
+s070,test,hi-Latn,ulti ho rahi hai,vomit,vomit,vomit|hindi|tall,0.780,Medium,True,1,vomit,True,,False
+s071,dev,mr,दवाखान्यात जायचं आहे,hospital|doctor,hospital,hospital|pharmacy|medicine,0.864,High,True,1,hospital,True,,False
+s072,test,en,veggies,vegetable,vegetable,vegetable|cut|spinach,0.856,High,True,1,egg,False,,False
+s073,test,hi,बारिश हो रही है,rain,rain,rain|frog|thunder,0.856,High,True,1,rain,True,,False
+s074,dev,hi-Latn,chakkar aa raha hai,dizzy,dizzy,dizzy|thief|rice,0.815,High,True,1,dizzy,True,,False
+s075,test,mr,औषध घे,medicine,medicine,medicine|wound|pharmacy,0.871,High,True,1,medicine,True,,False
+s076,test,en,it's pouring,rain,rain,rain|drizzle|roof,0.772,Medium,True,1,rain,True,,False
+s077,dev,hi,आज तो हाड़ कँपा देने वाली सर्दी है,cold|winter,cloudy,cloudy|cold|sun,0.819,High,False,2,today,False,,False
+s078,test,hi-Latn,chot lag gayi,injury|pain,head,head|thief|injury,0.777,Medium,False,3,injury,True,,False
+s079,test,mr,कोणीतरी डॉक्टर साहेबांना फोन लावा,doctor|call,doctor,doctor|nurse|ambulance,0.862,High,True,1,doctor,True,,False
+s080,test,en,freezing outside,cold,cold,cold|refrigerator|snow,0.753,No confident match,True,1,cold,True,,False
+s081,dev,hi,गर्मी बहुत है,hot|summer,summer,summer|hot|temperature,0.859,High,True,1,hot,True,,False
+s082,test,hi-Latn,dawai do,medicine,medicine,medicine|water|dosa,0.871,High,True,1,medicine,True,,False
+s083,test,mr,पाऊस पडतोय,rain,rain,rain|drizzle|yesterday,0.796,Medium,True,1,rain,True,,False
+s084,dev,en,scorching heat,hot|summer,hot,hot|summer|burn,0.797,Medium,True,1,sweet,False,,False
+s085,test,hi,कल मिलते हैं,tomorrow|meet,tomorrow,tomorrow|meet|goodbye,0.839,High,True,1,tomorrow,True,,False
+s086,test,hi-Latn,ambulance bulao jaldi,ambulance,ambulance,ambulance|emergency|hospital,0.804,High,True,1,ambulance,True,,False
+s087,dev,mr,खूप थंडी आहे,cold|winter,cold,cold|cool|temperature,0.840,High,True,1,cold,True,,False
+s088,test,en,catch you tmrw then,tomorrow|meet,later,later|tomorrow|goodbye,0.711,No confident match,False,2,catch,False,,False
+s089,test,hi,फ़ौरन यहाँ आ जाओ,now|come,now,now|fast|soon,0.818,High,True,1,sit,False,,False
+s090,test,hi-Latn,madad karo,help,help,help|please|sorry,0.763,Medium,True,1,help,True,,False
+s091,dev,mr,उन्हाळा सुरू झाला,summer|hot,monsoon,monsoon|summer|hot,0.870,High,False,2,summer,True,,False
+s092,test,en,right now,now,now,now|today|soon,0.860,High,True,1,now,True,,False
+s093,test,hi,बाद में बात करेंगे,later,later,later|goodbye|tomorrow,0.842,High,True,1,later,True,,False
+s094,dev,hi-Latn,"100 number pe call lagao, police chahiye",police|call,police,police|ambulance|hundred,0.794,Medium,True,1,call,True,,False
+s095,test,mr,उद्या सकाळी परत भेटूया,tomorrow|meet,tomorrow,tomorrow|evening|goodbye,0.803,High,True,1,tomorrow,True,,False
+s096,test,en,in the evening,evening,evening,evening|sunset|night,0.862,High,True,1,cool,False,,False
+s097,dev,hi,सुबह जल्दी उठना है,morning|early,morning,morning|sunrise|good_morning,0.885,High,True,1,early,True,,False
+s098,test,hi-Latn,"zameen hil rahi hai, bhukamp lag raha",earthquake,earthquake,earthquake|cloudy|thunder,0.848,High,True,1,earthquake,True,,False
+s099,test,mr,आज,today,today,today|tomorrow|yesterday,0.874,High,True,1,aunt,False,today,True
+s100,test,en,got the time?,time,time,time|past|receive,0.780,Medium,True,1,time,True,,False
+s101,dev,hi,रात हो गई,night,night,night|evening|good_night,0.832,High,True,1,night,True,,False
+s102,test,hi-Latn,baadh aa gayi,flood,flood,flood|carpenter|bad,0.798,Medium,True,1,flood,True,,False
+s103,test,mr,संध्याकाळी,evening,evening,evening|sunset|night,0.837,High,True,1,evening,True,,False
+s104,dev,en,how much does it cost,how_much|price,price,price|how_much|fee,0.850,High,True,1,how,False,,False
+s105,test,hi,ये कितने का है,how_much|price,how_much,how_much|banana|time,0.821,High,True,1,why,False,,False
+s106,test,hi-Latn,kal,yesterday|tomorrow,yesterday,yesterday|tomorrow|black,0.811,High,True,1,tomorrow,True,tomorrow,True
+s107,dev,mr,रात्र झाली,night,night,night|evening|good_night,0.821,High,True,1,night,True,,False
+s108,test,en,too pricey,expensive,expensive,expensive|onion|price,0.866,High,True,1,price,False,,False
+s109,test,hi,बहुत महंगा है,expensive,expensive,expensive|onion|big,0.872,High,True,1,expensive,True,,False
+s110,test,hi-Latn,aaj ka din,today|day,today,today|day|holiday,0.818,High,True,1,day,True,,False
+s111,dev,mr,किती पैसे झाले,how_much|money|price,how_much,how_much|price|money,0.800,High,True,1,how_much,True,,False
+s112,test,en,cash,money,money,money|pay|coin,0.775,Medium,True,1,atm,False,,False
+s113,test,hi,"जेब बिल्कुल खाली है, एक रुपया नहीं",money,money,money|full|zero,0.728,No confident match,True,1,no,False,,False
+s114,dev,hi-Latn,sham 6 baje milna pakka,evening|meet,six,six|evening|morning,0.759,No confident match,False,2,meet,True,,False
+s115,test,mr,खूप महाग आहे,expensive,expensive,expensive|onion|big,0.894,High,True,1,expensive,True,,False
+s116,test,en,pay the bill,bill|pay,pay,pay|bill|buy,0.849,High,True,1,bill,True,,False
+s117,dev,hi,आज दुकान का शटर गिरा हुआ है,shop|close,close,close|flour|tuesday,0.733,No confident match,True,1,shop,True,,False
+s118,test,hi-Latn,kitne ka hai,how_much|price,how_much,how_much|banana|time,0.822,High,True,1,ticket,False,,False
+s119,test,mr,बाजारात जायचं आहे,market,market,market|shop|wife,0.862,High,True,1,go,False,,False
+s120,test,en,grocery store,shop|market,shop,shop|pharmacy|open,0.741,No confident match,True,1,pharmacy,False,,False
+s121,dev,hi,बस कब आएगी,bus,bus,bus|which|when,0.875,High,True,1,bus,True,,False
+s122,test,hi-Latn,bahut mehenga hai bhai,expensive,expensive,expensive|big|elephant,0.858,High,True,1,brother,False,,False
+s123,test,mr,बस कधी येणार,bus|when,bus,bus|which|late,0.879,High,True,1,bus,True,,False
+s124,dev,en,when's the next bus,bus|when,bus,bus|which|late,0.908,High,True,1,bus,True,,False
+s125,test,hi,गाड़ी दो घंटे देरी से चल रही है,train|late,late,late|train|car,0.775,Medium,True,1,two,False,,False
+s126,test,hi-Latn,thoda sasta do,cheap,cheap,cheap|borrow|pickle,0.780,Medium,True,1,cheap,True,,False
+s127,dev,mr,रेल्वे स्टेशन,station|train,railway_station,railway_station|station|train,0.875,High,False,2,railway_station,False,railway_station,False
+s128,test,en,train station,station|train,railway_station,railway_station|station|train,0.852,High,False,2,railway_station,False,,False
+s129,test,hi,टिकट कहाँ मिलेगा,ticket,ticket,ticket|buy|shop,0.766,Medium,True,1,ticket,True,,False
+s130,test,hi-Latn,bill dedo,bill,bill,bill|pay|cat,0.752,No confident match,True,1,bill,True,,False
+s131,dev,mr,मदत करा,help,help,help|please|poor,0.890,High,True,1,help,True,,False
+s132,test,en,cab,taxi,taxi,taxi|when|cabbage,0.747,No confident match,True,1,taxi,True,,False
+s133,test,hi,बचाओ!,help,help,help|safe|escape,0.698,No confident match,True,1,child,False,,False
+s134,dev,hi-Latn,atm kidhar hai,atm,atm,atm|where|now,0.740,No confident match,True,1,atm,True,,False
+s135,test,mr,कोणी पोलीस बोलवा रे,police,police,police|police_station|which,0.832,High,True,1,police,True,,False
+s136,test,en,hang a left at the signal,left,right,right|left|sign_language,0.768,Medium,False,2,left,True,,False
+s137,dev,hi,आग लग गई,fire,fire,fire|knee|candle,0.869,High,True,1,fire,True,,False
+s138,test,hi-Latn,bus stop kaha hai,bus,bus,bus|station|sit,0.829,High,True,1,bus,True,,False
+s139,test,mr,आग लागली,fire,fire,fire|knee|candle,0.859,High,True,1,fire,True,,False
+s140,test,en,somebody dial 100,police|call,hundred,hundred|call|mobile_phone,0.740,No confident match,False,2,pharmacy,False,,False
+s141,dev,hi,पुलिस बुलाओ,police,police,police|police_station|ambulance,0.869,High,True,1,police,True,,False
+s142,test,hi-Latn,auto bulao,auto_rickshaw,auto_rickshaw,auto_rickshaw|mechanic|call,0.763,No confident match,True,1,auto_rickshaw,True,,False
+s143,test,mr,मला खूप घाबरल्यासारखं होतंय,afraid,afraid,afraid|dizzy|angry,0.860,High,True,1,angry,False,,False
+s144,dev,en,my purse got nicked on the bus,thief,thief,thief|steal|wallet,0.763,Medium,True,1,bus,False,,False
+s145,test,hi,चोर भाग गया,thief,thief,thief|jail|wallet,0.776,Medium,True,1,thief,True,,False
+s146,test,hi-Latn,tikat,ticket,ticket,ticket|vaccine|money,0.792,Medium,True,1,ticket,True,,False
+s147,dev,mr,मी खूप आनंदी आहे,happy,happy,happy|excited|proud,0.891,High,True,1,happy,True,,False
+s148,test,en,i'm scared,afraid,afraid,afraid|nervous|dizzy,0.830,High,True,1,afraid,True,,False
+s149,test,hi,मुझे डर लग रहा है,afraid,afraid,afraid|dizzy|weak,0.866,High,True,1,afraid,True,,False
+s150,test,hi-Latn,seedha jao,straight,straight,straight|climb|ladder,0.807,High,True,1,straight,True,,False
+s151,dev,mr,दमलो,tired,asthma,asthma|dust|eye,0.721,No confident match,False,156,two,False,,False
+s152,test,en,i'm exhausted,tired,tired,tired|bored|sleep,0.890,High,True,1,tired,True,,False
+s153,test,hi,मैं बहुत खुश हूँ,happy,happy,happy|excited|proud,0.884,High,True,1,happy,True,,False
+s154,dev,hi-Latn,left lo,left,left,left|right|lose,0.829,High,True,1,left,True,,False
+s155,test,mr,धन्यवाद,thank_you,thank_you,thank_you|welcome|no,0.896,High,True,1,thank_you,True,thank_you,True
+s156,test,en,thx so much!!,thank_you,thank_you,thank_you|no|welcome,0.860,High,True,1,how_much,False,,False
+s157,dev,hi,थक गया हूँ,tired,tired,tired|late|bored,0.845,High,True,1,tired,True,,False
+s158,test,hi-Latn,baarish,rain,rain,rain|drizzle|frog,0.875,High,True,1,rain,True,rain,True
+s159,test,mr,माफ करा,sorry,sorry,sorry|please|allow,0.899,High,True,1,sorry,True,sorry,True
+s160,test,en,my bad,sorry,bad,bad|sad|later,0.810,High,False,19,bad,False,,False
+s161,dev,hi,बहुत बहुत धन्यवाद,thank_you,thank_you,thank_you|welcome|no,0.872,High,True,1,thank_you,True,,False
+s162,test,hi-Latn,"bahut thandi hawa chal rahi h, kaanp raha hu",cold,wind,wind|cool|thunder,0.832,High,False,5,wind,False,,False
+s163,test,mr,हो,yes,yes,yes|tomorrow|hindi,0.834,High,True,1,bulb,False,yes,True
+s164,dev,en,yep,yes,yes,yes|believe|okay,0.827,High,True,1,eye,False,,False
+s165,test,hi,माफ़ कीजिए,sorry,sorry,sorry|forget|please,0.879,High,True,1,sorry,True,sorry,True
+s166,test,hi-Latn,gussa mat karo,angry,angry,angry|loud|throat,0.743,No confident match,True,1,angry,True,,False
+s167,dev,mr,नाही,no,no,no|house|never,0.877,High,True,1,bathroom,False,no,True
+s168,test,en,nope,no,no,no|house|goodbye,0.791,Medium,True,1,nose,False,,False
+s169,test,hi,फिर से बोलो,again,again,again|try|later,0.887,High,True,1,again,True,,False
+s170,test,hi-Latn,bahut khush hu,happy,happy,happy|easy|meet,0.843,High,True,1,happy,True,,False
+s171,dev,mr,कुठे,where,where,where|scissors|station,0.883,High,True,1,atm,False,where,True
+s172,test,en,bye,goodbye,goodbye,goodbye|left|wife,0.817,High,True,1,goodbye,True,,False
+s173,test,hi,ज़रा धीरे बोलिए,slow,speak,speak|slow|quiet,0.882,High,False,2,slow,True,,False
+s174,dev,hi-Latn,udaas kyu ho,sad,sad,sad|borrow|right,0.800,Medium,True,1,sad,True,,False
+s175,test,mr,का?,why,why,why|what|who,0.799,Medium,True,1,asthma,False,why,True
+s176,test,en,heyyy,hello,yes,yes|hello|tomorrow,0.765,Medium,False,2,heavy,False,,False
+s177,dev,hi,शौचालय किधर है,toilet,toilet,toilet|bathroom|key,0.869,High,True,1,toilet,True,,False
+s178,test,hi-Latn,shukriya,thank_you,thank_you,thank_you|hello|welcome,0.898,High,True,1,thank_you,True,thank_you,True
+s179,test,mr,शाळेत जायचं,school,school,school|fee|bag,0.775,Medium,True,1,bicycle,False,,False
+s180,test,en,the teacher,teacher,teacher,teacher|woman|teach,0.879,High,True,1,teacher,True,,False
+s181,dev,hi,चाबी नहीं मिल रही,key,lose,lose|lost|key,0.780,Medium,False,3,key,True,,False
+s182,test,hi-Latn,haan,yes,yes,yes|tomorrow|surprised,0.873,High,True,1,yes,True,yes,True
+s183,test,mr,पुस्तक वाच,book|read,book,book|read|library,0.858,High,True,1,book,True,,False
+s184,dev,en,switch on the fan,fan,fan,fan|light|electricity,0.861,High,True,1,fan,True,,False
+s185,test,hi,बत्ती चली गई,electricity|light,electricity,electricity|bulb|light,0.798,Medium,True,1,light,True,,False
+s186,test,hi-Latn,nahi,no,no,no|bath|house,0.906,High,True,1,believe,False,no,True
+s187,dev,mr,दार बंद कर,door|close,door,door|gate|lock,0.861,High,True,1,door,True,,False
+s188,test,en,lights went out,electricity|light,electricity,electricity|bulb|light,0.797,Medium,True,1,diwali,False,,False
+s189,test,hi,ज़रा पंखे का स्विच ऑन कर दो,fan,fan,fan|light|window,0.825,High,True,1,tax,False,,False
+s190,test,hi-Latn,kaun hai,who,who,who|which|man,0.822,High,True,1,kitchen,False,,False
+s191,dev,mr,झोप आली आहे,sleep|tired,sleep,sleep|good_night|cat,0.814,High,True,1,sleep,True,,False
+s192,test,en,watch tv,television,television,television|see|swim,0.804,High,True,1,television,True,,False
+s193,test,hi,परीक्षा कब है,exam,exam,exam|test|wednesday,0.777,Medium,True,1,exam,True,,False
+s194,dev,hi-Latn,padhai karo,study|read|learn,teach,teach|study|read,0.772,Medium,False,2,library,False,,False
+s195,test,mr,अंघोळ कर,bath,bath,bath|thumb|fan,0.796,Medium,True,1,tax,False,,False
+s196,test,en,go scrub your hands with soap,wash|hand,soap,soap|wash|face,0.836,High,False,2,go,False,,False
+s197,dev,hi,मंदिर जाना है,temple,temple,temple|tuesday|visit,0.815,High,True,1,go,False,,False
+s198,test,hi-Latn,darwaza band karo,door|close,door,door|close|wall,0.791,Medium,True,1,close,True,,False
+s199,test,en,bedtime,sleep|night,night,night|evening|good_night,0.747,No confident match,True,1,daughter,False,,False
+s200,test,hi,इतवार को छुट्टी है,sunday|holiday,sunday,sunday|weekend|holiday,0.793,Medium,True,1,holiday,True,,False
+s201,dev,hi-Latn,khidki kholo,window|open,window,window|room|pull,0.780,Medium,True,1,window,True,,False
+s202,test,hi-Latn,phone kahan rakha,mobile_phone,mobile_phone,mobile_phone|call|new,0.806,High,True,1,where,False,,False
+s203,test,hi-Latn,nahana hai,bath,no,no|bath|barber,0.854,High,False,2,bath,True,,False
+s204,dev,hi-Latn,aaj saare kapde dhulne daalne hain,clothes|wash,clothes,clothes|wear|sunny,0.747,No confident match,True,1,clothes,True,,False
+s205,test,hi-Latn,soja ab,sleep,swelling,swelling|hundred|sofa,0.733,No confident match,False,9,sofa,False,,False
+s_moved_01,test,mr,फुलपाखरू,butterfly,butterfly,butterfly|flower|fan,0.885,High,True,1,butterfly,True,butterfly,True
+s_moved_02,dev,mr,हत्ती,elephant,elephant,elephant|deer|hand,0.893,High,True,1,elephant,True,elephant,True
+s_moved_03,test,hi,तितली,butterfly,butterfly,butterfly|insect|bottle,0.779,Medium,True,1,butterfly,True,butterfly,True
+s_moved_04,test,hi-Latn,billi,cat,cat,cat|bill|electricity,0.862,High,True,1,cat,True,cat,True
+s_moved_05,dev,hi,हाथी,elephant,elephant,elephant|hand|deer,0.807,High,True,1,elephant,True,elephant,True
+s_moved_06,test,mr,मांजर,cat,cat,cat|crocodile|mosquito,0.836,High,True,1,cat,True,cat,True
+s_moved_07,test,hi,कुत्ता,dog,dog,dog|bite|stomach,0.862,High,True,1,dog,True,dog,True
+s_moved_08,test,hi-Latn,sher,lion,lion,lion|child|city,0.878,High,True,1,lion,True,lion,True
+s_moved_09,dev,mr,घोडा,horse,horse,horse|elephant|donkey,0.867,High,True,1,horse,True,horse,True
+s_moved_10,test,hi-Latn,cricket ka bat,cricket_bat,cricket_bat,cricket_bat|cricket|sports,0.894,High,True,1,cricket,False,,False

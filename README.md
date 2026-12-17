@@ -246,6 +246,8 @@ Audit of commit `39ed94f`: all checks passed. Output of `python scripts/audit_mo
 ## Evaluation
 
 Full results are in [`eval/results.md`](eval/results.md); reproduce them with `python eval/run_eval.py`.
+
+**What the product returned for every query:** [`eval/outputs_signs.csv`](eval/outputs_signs.csv) lists all 215 sign queries with the expected sign, Param 2's top 3, its score, the confidence the app shows, whether it was right, and what the two keyword baselines (fuzzy match and exact label lookup) returned. [`eval/outputs_none.csv`](eval/outputs_none.csv) does the same for the 21 queries that have no sign in the dictionary (right = the app said *No confident match*). The test queries themselves are in `eval/queries_signs.csv`, `eval/queries_none.csv` and `eval/queries_phrases.csv`.
 > **Note:** the test queries were AI-drafted, like the anchors, and then
 > **reviewed by a team member (Harshal Sukhdare)**; they were not written by native speakers or real users. We rewrote every
 > query that copied an anchor sentence (the leakage check now finds 0 copies in 297 queries).

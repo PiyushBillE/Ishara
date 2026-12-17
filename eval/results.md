@@ -1,6 +1,6 @@
 # Samvaad: evaluation results
 
-Run 2026-12-17 14:21 · commit `9dbfa79` · 5789 anchors for 626 signs · Param 2 Embedding, 1024 dims · query instruction: *Given a word or short phrase in any Indian language or English, find the dictionary entry with the same meaning.*
+Run 2026-12-17 14:30 · commit `272d528` · 5789 anchors for 626 signs · Param 2 Embedding, 1024 dims · query instruction: *Given a word or short phrase in any Indian language or English, find the dictionary entry with the same meaning.*
 
 Reported numbers use the **test split** (150 sign queries, 14 no-match queries). Thresholds are chosen on the dev split (65 + 7) only.
 
@@ -95,3 +95,5 @@ Suggested from the dev split: PHRASE_HIGH ≥ 0.776, PHRASE_LOW 0.759.
 | s205 | hi-Latn | soja ab | sleep | swelling | 0.733 | 9 |
 
 *Do not add anchors to fix these test misses: that would leak the test set. Fix only from dev-split misses.*
+
+Every query with what each system returned: `eval/outputs_signs.csv` (sign queries) and `eval/outputs_none.csv` (no-match queries).

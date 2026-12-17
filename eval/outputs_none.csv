@@ -1,0 +1,22 @@
+query_id,split,lang,query,param2_closest,param2_score,app_shows,right
+n001,dev,hi,अंतरिक्ष यान,aeroplane,0.749,No confident match,True
+n002,test,hi-Latn,kabootar,when,0.671,No confident match,True
+n004,dev,en,cryptocurrency,coin,0.712,No confident match,True
+n005,test,hi,लोकतंत्र,country,0.645,No confident match,True
+n006,test,hi-Latn,patang udana,lift,0.686,No confident match,True
+n008,test,en,volcano,earthquake,0.667,No confident match,True
+n009,test,hi,ज्वालामुखी,earthquake,0.681,No confident match,True
+n010,test,hi-Latn,chhipkali,slippers,0.765,Medium,False
+n011,dev,mr,ज्वालामुखी फुटला,earthquake,0.727,No confident match,True
+n012,test,en,giraffe,elephant,0.710,No confident match,True
+n014,dev,hi-Latn,shatranj khelna,bath,0.703,No confident match,True
+n015,test,mr,कबड्डी,kick,0.716,No confident match,True
+n016,test,en,chess,sports,0.694,No confident match,True
+n017,dev,hi,शतरंज,sports,0.708,No confident match,True
+n019,test,mr,वाघ,forest,0.723,No confident match,True
+n020,test,en,telescope,spectacles,0.652,No confident match,True
+n024,dev,en,quantum physics,science,0.699,No confident match,True
+n028,test,en,saxophone,music,0.629,No confident match,True
+n029,test,hi,गिटार,sleep,0.688,No confident match,True
+n030,test,en,dinosaur,day,0.653,No confident match,True
+n031,dev,en,lizard,snake,0.684,No confident match,True

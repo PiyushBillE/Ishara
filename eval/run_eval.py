@@ -310,6 +310,43 @@ def phrase_section(none: pd.DataFrame, nv) -> list[str]:
     return L
 
 
+def write_outputs(qs, none, ix, sem, fuz, exa, rank_p2, sem_none) -> None:
+    """Per-query outputs: what Param 2 and the two keyword baselines returned, and whether it was right."""
+    import numpy as np
+    signs = ix["signs"]
+    hi_t, lo_t = config.HIGH_THRESHOLD, config.LOW_THRESHOLD
+
+    def conf(s):
+        return "High" if s >= hi_t else ("Medium" if s >= lo_t else "No confident match")
+
+    def first(scores, j, need_positive=False):
+        k = int(np.argmax(scores[j]))
+        return "" if (need_positive and scores[j, k] <= 0) else signs[k]
+
+    rows = []
+    for j in range(len(qs)):
+        exp = set(qs.expected_sign_ids.iat[j].split("|"))
+        order = np.argsort(-sem[j], kind="stable")[:3]
+        p1, f1, e1 = signs[order[0]], first(fuz, j), first(exa, j, need_positive=True)
+        rk = rank_p2[j]
+        rows.append({"query_id": qs.query_id.iat[j], "split": qs.split.iat[j], "lang": qs.lang.iat[j],
+                     "query": qs["query"].iat[j], "expected": qs.expected_sign_ids.iat[j],
+                     "param2_top1": p1, "param2_top3": "|".join(signs[k] for k in order),
+                     "param2_score": f"{sem[j, order[0]]:.3f}", "app_confidence": conf(sem[j, order[0]]),
+                     "param2_right_top1": p1 in exp, "param2_rank_of_expected": "" if np.isinf(rk) else int(rk),
+                     "fuzzy_top1": f1, "fuzzy_right_top1": f1 in exp,
+                     "exact_top1": e1, "exact_right_top1": e1 in exp})
+    pd.DataFrame(rows).to_csv(config.EVAL_DIR / "outputs_signs.csv", index=False, encoding="utf-8")
+    if sem_none is not None:
+        nrows = []
+        for j in range(len(none)):
+            k = int(np.argmax(sem_none[j])); s = float(sem_none[j, k])
+            nrows.append({"query_id": none.query_id.iat[j], "split": none.split.iat[j], "lang": none.lang.iat[j],
+                          "query": none["query"].iat[j], "param2_closest": signs[k], "param2_score": f"{s:.3f}",
+                          "app_shows": conf(s), "right": s < lo_t})
+        pd.DataFrame(nrows).to_csv(config.EVAL_DIR / "outputs_none.csv", index=False, encoding="utf-8")
+
+
 def run_eval() -> int:
     import subprocess
     import time
@@ -330,12 +367,14 @@ def run_eval() -> int:
     qv = embed_queries(qs["query"].tolist())
     nv = embed_queries(none["query"].tolist())
     sem = sem_scores(qv, ix)
+    fuz = fuzzy_scores(qs["query"].tolist(), ix)
+    exa = exact_gloss_scores(qs["query"].tolist(), ix)
     systems = {
         "Param 2 (all anchors)": ranks(sem, expected),
         "Param 2, label anchors only": ranks(sem_scores(qv, ix, ix["kind"] == "gloss"), expected),
         "Param 2, no example anchors": ranks(sem_scores(qv, ix, ix["kind"] != "example"), expected),
-        "Fuzzy lexical (same anchors)": ranks(fuzzy_scores(qs["query"].tolist(), ix), expected),
-        "Exact label lookup": ranks(exact_gloss_scores(qs["query"].tolist(), ix), expected, zero_is_miss=True),
+        "Fuzzy lexical (same anchors)": ranks(fuz, expected),
+        "Exact label lookup": ranks(exa, expected, zero_is_miss=True),
     }
     top = sem.max(1)
     top_none = sem_scores(nv, ix).max(1) if len(nv) else np.zeros(0)
@@ -450,6 +489,10 @@ def run_eval() -> int:
         L.append("\n*Do not add anchors to fix these test misses: that would leak the test set. Fix only from dev-split misses.*")
     else:
         L.append("None.")
+
+    write_outputs(qs, none, ix, sem, fuz, exa, systems[P], sem_scores(nv, ix) if len(nv) else None)
+    L.append("\nEvery query with what each system returned: `eval/outputs_signs.csv` (sign queries) and "
+             "`eval/outputs_none.csv` (no-match queries).")
 
     out = config.EVAL_DIR / "results.md"
     out.write_text("\n".join(L) + "\n", encoding="utf-8")
