@@ -88,13 +88,19 @@ our team tested all 22 (see *Languages you can type in*).
 You can type in any of these. Search works on meaning, so you don't need the exact dictionary word.
 
 **Our team tested all 22 scheduled languages of India by hand, plus Hinglish and English, and search works in each.**
-The table shows how each group was measured.
+Every language is measured on the same 150 held-out test queries; the number is how often the first sign shown was right.
 
-| How it was measured | Languages |
+| How it was measured | Languages (first answer right, of 150 test queries) |
 |---|---|
-| **Full test set** (150 held-out queries, about 85% right on the first answer) | Hindi, Hinglish (Hindi typed in English letters), Marathi, English |
-| **Spot check** (5–6 of 6 words and 2 of 2 sentences right) | Assamese, Bengali, Dogri, Gujarati, Kannada, Konkani, Maithili, Malayalam, Nepali, Odia, Punjabi, Sanskrit, Tamil, Telugu, Urdu |
-| **Strengthened with added sign names** (about 80 everyday signs named in each; held-out sentences 13/36 → 29/36, no wrong answers; Bodo is still the weakest) | Bodo, Kashmiri, Manipuri (Meitei Mayek and Bengali script), Santali, Sindhi |
+| **Original test set** (written in the language) | Hindi 91%, Marathi 90%, English 82%, Hinglish (Hindi typed in English letters) 80% |
+| **Same 150 queries, AI-translated** | Urdu 80%, Bengali 75%, Punjabi 75%, Gujarati 74%, Konkani 73%, Odia 73%, Kannada 72%, Maithili 72%, Tamil 72%, Dogri 70%, Malayalam 70%, Assamese 69%, Sanskrit 69%, Nepali 68%, Telugu 68% |
+| **Weakest so far** (also AI-translated; each got about 80 added sign names, and our translations in these languages are the least reliable) | Kashmiri 59%, Bodo 53%, Sindhi 52%, Santali (Ol Chiki) 43%, Manipuri (Meitei Mayek) 30% |
+
+The translated queries ([`evaluation/queries_languages.csv`](evaluation/queries_languages.csv), 3,000 in all) are AI-drafted and
+were not reviewed by native speakers, so read those numbers as indicative. Across them Param 2 is right first time on 66%
+and in the top 3 on 80%; keyword matching on the same queries gets 18%, and 0% in Gujarati, Kannada, Malayalam, Odia,
+Punjabi, Tamil and Telugu, because spelling cannot cross scripts. Per-language table:
+[`evaluation/results.md`](evaluation/results.md#all-22-scheduled-languages-plus-hinglish-and-english-test-split).
 
 **22-language spot check** ([`evaluation/language_probe.md`](evaluation/language_probe.md), `python src/scripts/language_probe.py`): all 22 scheduled
 languages of India, each with 6 everyday words (water, mother, doctor, rain, house, thank you) and 2 sentences ("I am hungry",
@@ -179,7 +185,7 @@ to `logs/model_calls.jsonl`: call site, kind, number of texts, dimensions, laten
 | 2 | `src/ishara/embed.py:embed` via `src/ishara/search.py:search` (called by `src/ishara/router.py:route` from `app.py`) | Each search, skipped on a cache hit | The user's normalised query, with the query instruction | 1 vector | ≤ 1 per query |
 | 2b | `src/ishara/embed.py:embed` via `src/ishara/phrases.py:search_phrases` (called by `src/ishara/router.py:route` from `app.py`) | Each search with more than one word, skipped on a cache hit | The same text as row 2, so the same cached vector | – | 0 extra |
 | 2c | `src/ishara/embed.py:embed` via `src/ishara/keyideas.py:key_ideas` (called by `src/ishara/router.py:route` from `app.py`) | Only when routing falls through to key signs (or *Show as: Key signs*), skipped on a cache hit | All 1–3-word spans inside each clause (≤ 30 words), with the query instruction, in batches of 32 | 1 vector per span | ≤ 3 per query (1 for a short sentence) |
-| 3 | `src/ishara/embed.py:embed` via `src/evaluation/run_eval.py:embed_queries` | Evaluation time | Test, no-match and phrase queries (297), batches of 4 | Vectors (cached) | ~75 batches per first run, 0 on re-runs |
+| 3 | `src/ishara/embed.py:embed` via `src/evaluation/run_eval.py:embed_queries` | Evaluation time | Test, no-match, phrase and translated queries (3,297), batches of 4 | Vectors (cached) | ~825 batches per first run, 0 on re-runs |
 | 3b | `src/ishara/embed.py:embed` via `src/scripts/prewarm_cache.py` (through `search` and `search_phrases`) | Before the demo | The 155 saved showcase queries (words, phrases, key-sign sentences), run through the search box's routing too | Vectors (cached) | ≤ ~170 on the first run, 0 afterwards |
 | 4 | `src/ishara/embed.py:embed` via `src/scripts/probe_param2.py` | Once, before building (go/no-go probe) | 35 probe queries and 40 short documents (30 labels, 10 sentences) × 3 instructions × 2 sizes | Vectors (cached) | 15 (logged) |
 
@@ -247,7 +253,7 @@ Audit of commit `945780d`: all checks passed. Output of `python src/scripts/audi
 
 Full results are in [`evaluation/results.md`](evaluation/results.md); reproduce them with `python src/evaluation/run_eval.py`.
 
-**What the product returned for every query:** [`evaluation/outputs_signs.csv`](evaluation/outputs_signs.csv) lists all 215 sign queries with the expected sign, Param 2's top 3, its score, the confidence the app shows, whether it was right, and what the two keyword baselines (fuzzy match and exact label lookup) returned. [`evaluation/outputs_none.csv`](evaluation/outputs_none.csv) does the same for the 21 queries that have no sign in the dictionary (right = the app said *No confident match*). The test queries themselves are in `evaluation/queries_signs.csv`, `evaluation/queries_none.csv` and `evaluation/queries_phrases.csv`.
+**What the product returned for every query:** [`evaluation/outputs_signs.csv`](evaluation/outputs_signs.csv) lists all 215 sign queries with the expected sign, Param 2's top 3, its score, the confidence the app shows, whether it was right, and what the two keyword baselines (fuzzy match and exact label lookup) returned. [`evaluation/outputs_none.csv`](evaluation/outputs_none.csv) does the same for the 21 queries that have no sign in the dictionary (right = the app said *No confident match*). [`evaluation/outputs_languages.csv`](evaluation/outputs_languages.csv) does the same for the 3,000 translated test queries in the other 20 languages. The test queries themselves are in `evaluation/queries_signs.csv`, `evaluation/queries_none.csv` and `evaluation/queries_phrases.csv`.
 > **Note:** the test queries were AI-drafted, like the anchors, and then
 > **reviewed by a team member (Harshal Sukhdare)**; they were not written by native speakers or real users. We rewrote every
 > query that copied an anchor sentence (the leakage check now finds 0 copies in 297 queries).
@@ -266,6 +272,12 @@ Full results are in [`evaluation/results.md`](evaluation/results.md); reproduce 
 | **All** | **150** | **85%** | **95%** | **0.91** | 65% | 12% |
 
 ![Top-1 by language](evaluation/charts/top1_by_language.png)
+
+**The same 150 test queries in the other 20 scheduled languages** (3,000 queries, AI-translated, not reviewed by native
+speakers): Param 2 **66% top-1, 80% top-3**, against 18% for fuzzy matching and 3% for exact label lookup. Per language,
+top-1 runs from 80% (Urdu) to 30% (Manipuri); the table is in [`results.md`](evaluation/results.md#all-22-scheduled-languages-plus-hinglish-and-english-test-split).
+
+![Top-1 in every language](evaluation/charts/top1_all_languages.png)
 
 - **Against the baselines:** Param 2 is **+20 points top-1** over fuzzy string matching on the *same* anchor texts,
   and +73 over exact label lookup, which is how ISL dictionaries are searched today. The biggest gain is English (+37),
@@ -305,7 +317,7 @@ latency (median 3.4 s per live query); error analysis.
 - **AI-drafted text, not yet reviewed by native speakers.** The labels, meanings, anchors and Hindi interface text are
   AI-drafted. We are a two-person team, and reviewing 626 signs and 4,108 anchor texts with native speakers of each language
   needs far more time than the hackathon allowed. Mistakes are possible; native-speaker review is the first item on our list after the event.
-- **Accuracy is measured in 4 languages.** Our team tested all 22 scheduled languages by hand, and they work, but the 150-query test set with accuracy figures covers Hindi, Hinglish, Marathi and English. A spot check of all 22 (AI-drafted words and sentences, not checked by native speakers) found the right sign for 80% of common words and 89% of short sentences; Bodo, Kashmiri, Manipuri, Santali and Sindhi were weaker and got about 80 added sign names each. See *Languages you can type in*.
+- **Accuracy outside 4 languages comes from translated queries.** The 150-query test set was written in Hindi, Hinglish, Marathi and English (85% top-1). For the other 20 scheduled languages we used the same queries, AI-translated and not checked by native speakers: 66% top-1 overall, lower in Bodo, Kashmiri, Manipuri, Santali and Sindhi, where both the sign names and our translations are weakest. Manipuri was tested in Meitei Mayek only. See *Languages you can type in*.
 - **Speed:** each new search needs the Param 2 API (median ~3.4 s per query in our logs). Repeated searches are served from the cache.
 - **Purpose:** this tool helps hearing people take a first step. It doesn't replace learning ISL, Deaf teachers or
   interpreters. Deaf ISL users are the experts on their language.
@@ -327,8 +339,9 @@ What we would add with no hackathon constraints (time, the Param-2-only model ru
 - **Real ISL sentences.** Work with ISL linguists so whole sentences come out in ISL word order, not word-by-word key signs.
 - **The other direction: sign to text.** Use the phone camera to recognize a sign and show the word, so Deaf and hearing
   people can both start the conversation.
-- **Full test sets in every language.** Held-out test sets written by native speakers for Tamil, Bengali, Telugu, Gujarati,
-  Kannada, Malayalam, Punjabi, Odia, Urdu and the rest, including typing them in English letters.
+- **Native-speaker test sets in every language.** Our 20-language test set is translated by AI; queries written by native
+  speakers of Tamil, Bengali, Telugu, Gujarati, Kannada, Malayalam, Punjabi, Odia, Urdu and the rest, including typing
+  them in English letters, would give firmer numbers and show where to add sign names.
 - **Our own Param 2 server.** Self-host Param 2 Embedding so searches are fast and don't depend on a shared API.
 - **Works offline as a phone app.** A home-screen app that keeps your recent and saved signs on the phone, for places with
   poor internet such as hospitals and trains.
@@ -340,7 +353,7 @@ What we would add with no hackathon constraints (time, the Param-2-only model ru
 | Folder | What's in it |
 |---|---|
 | [`src/`](src) | All code. [`src/app.py`](src/app.py) is the Streamlit app (front end); [`src/ishara/`](src/ishara) is the search engine, with [`src/ishara/embed.py`](src/ishara/embed.py) the only file that calls Param 2; [`src/scripts/`](src/scripts) builds the data and index, audits model calls and runs the smoke test; [`src/evaluation/`](src/evaluation) runs the evaluation and the keyword baselines. The top-level `app.py` only starts `src/app.py`, because Streamlit Cloud runs `app.py`. |
-| [`evaluation/`](evaluation) | Test queries (`queries_*.csv`), what the product returned for each (`outputs_*.csv`), results ([`results.md`](evaluation/results.md), chart) and the 22-language spot check. |
+| [`evaluation/`](evaluation) | Test queries (`queries_*.csv`; `queries_languages.csv` is the test split in 20 more languages), what the product returned for each (`outputs_*.csv`), results ([`results.md`](evaluation/results.md), chart) and the 22-language spot check. |
 | [`data/`](data) | The 626 signs, their multilingual anchor texts, the 120 everyday phrases and all interface text (English and Hindi). |
 | [`cache/`](cache) | Param 2 vectors for every anchor, and the embedding cache, so the app and the evaluation run without re-embedding. |
 | [`extra/`](extra) | Screenshot. |

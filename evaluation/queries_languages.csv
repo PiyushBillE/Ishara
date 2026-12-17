@@ -1,0 +1,3001 @@
+query_id,query,lang,script,expected_sign_ids,author,split
+s002_as,মোৰ পিয়াহ লাগিছে,as,Beng,thirsty|water,ai_draft,test
+s003_as,"ডিঙি শুকাই গৈছে, কিবা এটা খাবলৈ দিয়া",as,Beng,thirsty|water,ai_draft,test
+s005_as,মোৰ বৰ ভোক লাগিছে,as,Beng,hungry,ai_draft,test
+s006_as,ভোক লাগিছে অ',as,Beng,hungry,ai_draft,test
+s008_as,ভোকত মৰিছোঁ,as,Beng,hungry,ai_draft,test
+s009_as,ডাক্তৰক মাতক,as,Beng,doctor,ai_draft,test
+s010_as,ভাত খালানে?,as,Beng,food|eat,ai_draft,test
+s012_as,এজন ডাক্তৰ মাতিব পাৰিবানে,as,Beng,doctor|call,ai_draft,test
+s013_as,পেটত বৰ বিষ হৈছে,as,Beng,stomach|pain,ai_draft,test
+s015_as,পানী দিয়া,as,Beng,water,ai_draft,test
+s016_as,মোৰ পেট বিষাইছে,as,Beng,stomach|pain,ai_draft,test
+s018_as,চাহ বনোৱা না,as,Beng,tea,ai_draft,test
+s019_as,তোমাৰ বাবে অলপ কড়া চাহ বনাওঁনে?,as,Beng,tea,ai_draft,test
+s020_as,মূৰৰ বিষত ফাটি যাব খুজিছে,as,Beng,headache,ai_draft,test
+s022_as,কণীৰ ভুৰ্জি,as,Beng,egg,ai_draft,test
+s023_as,শাক-পাচলি আনিব লাগে,as,Beng,vegetable,ai_draft,test
+s025_as,ঔষধ কেতিয়া খাব লাগে,as,Beng,medicine|tablet,ai_draft,test
+s026_as,আলু,as,Beng,potato,ai_draft,test
+s028_as,শৌচালয় ক'ত,as,Beng,toilet,ai_draft,test
+s029_as,আটাইতকৈ ওচৰৰ চৰকাৰী চিকিৎসালয় কোন ফালে,as,Beng,hospital,ai_draft,test
+s030_as,নিমখ কম হৈছে,as,Beng,salt,ai_draft,test
+s032_as,বিষৰ ঔষধ লাগে,as,Beng,medicine|tablet,ai_draft,test
+s033_as,মা ক'ত,as,Beng,mother,ai_draft,test
+s035_as,মা ক'ত আছে,as,Beng,mother,ai_draft,test
+s036_as,তাই মাতৃ হ'বলৈ গৈছে,as,Beng,pregnant,ai_draft,test
+s038_as,মামা ক'ত,as,Beng,mother,ai_draft,test
+s039_as,মোৰ ভাই,as,Beng,brother,ai_draft,test
+s040_as,বেয়া লাগিছে,as,Beng,sick|vomit,ai_draft,test
+s042_as,দেউতা ঘৰত আছে,as,Beng,father,ai_draft,test
+s043_as,মোৰ ভনী,as,Beng,sister,ai_draft,test
+s045_as,ভনীৰ বিয়া,as,Beng,sister|marriage,ai_draft,test
+s046_as,ককাইদেউ,as,Beng,brother,ai_draft,test
+s048_as,দেউতা,as,Beng,father,ai_draft,test
+s049_as,আইতা আহি পালে,as,Beng,grandmother,ai_draft,test
+s050_as,বাইদেউ,as,Beng,sister,ai_draft,test
+s052_as,মোৰ ভাইটি,as,Beng,brother,ai_draft,test
+s053_as,সৰুটোৱে বহু সময়ৰ পৰা কান্দি আছে,as,Beng,baby|child|cry,ai_draft,test
+s055_as,মোৰ বন্ধু,as,Beng,friend,ai_draft,test
+s056_as,আইতা,as,Beng,grandmother,ai_draft,test
+s058_as,মূৰটো গধুৰ গধুৰ লাগিছে,as,Beng,headache,ai_draft,test
+s059_as,মূৰ বিষাইছে,as,Beng,headache|pain,ai_draft,test
+s060_as,গিৰীয়েক,as,Beng,husband,ai_draft,test
+s062_as,জ্বৰ হৈছে,as,Beng,fever,ai_draft,test
+s063_as,মোৰ জ্বৰ উঠিছে,as,Beng,fever,ai_draft,test
+s065_as,ৰুটি আৰু পাচলি,as,Beng,roti|vegetable,ai_draft,test
+s066_as,কাহ ৰোৱাই নাই,as,Beng,cough,ai_draft,test
+s068_as,জলপানৰ সময়,as,Beng,breakfast,ai_draft,test
+s069_as,আমটো বৰ মিঠা,as,Beng,mango|sweet,ai_draft,test
+s070_as,বমি হৈছে,as,Beng,vomit,ai_draft,test
+s072_as,শাক-পাচলি,as,Beng,vegetable,ai_draft,test
+s073_as,বৰষুণ দিছে,as,Beng,rain,ai_draft,test
+s075_as,ঔষধ খোৱা,as,Beng,medicine,ai_draft,test
+s076_as,ধাৰাসাৰ বৰষুণ দিছে,as,Beng,rain,ai_draft,test
+s078_as,আঘাত পালোঁ,as,Beng,injury|pain,ai_draft,test
+s079_as,কোনোবাই ডাক্তৰক ফোন কৰা,as,Beng,doctor|call,ai_draft,test
+s080_as,বাহিৰত বৰ ঠাণ্ডা,as,Beng,cold,ai_draft,test
+s082_as,ঔষধ দিয়া,as,Beng,medicine,ai_draft,test
+s083_as,বৰষুণ পৰিছে,as,Beng,rain,ai_draft,test
+s085_as,কাইলৈ লগ পাম,as,Beng,tomorrow|meet,ai_draft,test
+s086_as,সোনকালে এম্বুলেন্স মাতা,as,Beng,ambulance,ai_draft,test
+s088_as,তেন্তে কাইলৈ লগ পাম,as,Beng,tomorrow|meet,ai_draft,test
+s089_as,এতিয়াই ইয়ালৈ আহা,as,Beng,now|come,ai_draft,test
+s090_as,সহায় কৰা,as,Beng,help,ai_draft,test
+s092_as,এতিয়াই,as,Beng,now,ai_draft,test
+s093_as,পিছত কথা পাতিম,as,Beng,later,ai_draft,test
+s095_as,কাইলৈ পুৱা আকৌ লগ পাওঁ,as,Beng,tomorrow|meet,ai_draft,test
+s096_as,সন্ধিয়া,as,Beng,evening,ai_draft,test
+s098_as,"মাটি কঁপিছে, ভূমিকম্প হৈছে",as,Beng,earthquake,ai_draft,test
+s099_as,আজি,as,Beng,today,ai_draft,test
+s100_as,কেইটা বাজিছে?,as,Beng,time,ai_draft,test
+s102_as,বানপানী আহিছে,as,Beng,flood,ai_draft,test
+s103_as,সন্ধিয়াৰ সময়ত,as,Beng,evening,ai_draft,test
+s105_as,এইটোৰ দাম কিমান,as,Beng,how_much|price,ai_draft,test
+s106_as,কালি,as,Beng,yesterday|tomorrow,ai_draft,test
+s108_as,বেছি দাম,as,Beng,expensive,ai_draft,test
+s109_as,বৰ দামী,as,Beng,expensive,ai_draft,test
+s110_as,আজিৰ দিনটো,as,Beng,today|day,ai_draft,test
+s112_as,নগদ ধন,as,Beng,money,ai_draft,test
+s113_as,"জেপ একেবাৰে খালী, এটকাও নাই",as,Beng,money,ai_draft,test
+s115_as,বহুত দামী,as,Beng,expensive,ai_draft,test
+s116_as,বিল পৰিশোধ কৰা,as,Beng,bill|pay,ai_draft,test
+s118_as,কিমান দাম,as,Beng,how_much|price,ai_draft,test
+s119_as,বজাৰলৈ যাব লাগে,as,Beng,market,ai_draft,test
+s120_as,মুদিৰ দোকান,as,Beng,shop|market,ai_draft,test
+s122_as,বৰ দামী অ' ভাই,as,Beng,expensive,ai_draft,test
+s123_as,বাছ কেতিয়া আহিব,as,Beng,bus|when,ai_draft,test
+s125_as,ৰেলখন দুঘণ্টা পলমকৈ চলিছে,as,Beng,train|late,ai_draft,test
+s126_as,অলপ সস্তাকৈ দিয়া,as,Beng,cheap,ai_draft,test
+s128_as,ৰেল ষ্টেচন,as,Beng,station|train,ai_draft,test
+s129_as,টিকট ক'ত পাম,as,Beng,ticket,ai_draft,test
+s130_as,বিলখন দিয়ক,as,Beng,bill,ai_draft,test
+s132_as,টেক্সি,as,Beng,taxi,ai_draft,test
+s133_as,বচাওক!,as,Beng,help,ai_draft,test
+s135_as,কোনোবাই আৰক্ষী মাতা,as,Beng,police,ai_draft,test
+s136_as,ছিগনেলত বাওঁফালে ঘূৰা,as,Beng,left,ai_draft,test
+s138_as,বাছ আস্থান ক'ত,as,Beng,bus,ai_draft,test
+s139_as,জুই লাগিছে,as,Beng,fire,ai_draft,test
+s140_as,কোনোবাই ১০০ নম্বৰত ফোন কৰা,as,Beng,police|call,ai_draft,test
+s142_as,অটো মাতা,as,Beng,auto_rickshaw,ai_draft,test
+s143_as,মোৰ বৰ ভয় লাগিছে,as,Beng,afraid,ai_draft,test
+s145_as,চোৰটো পলাই গ'ল,as,Beng,thief,ai_draft,test
+s146_as,টিকট,as,Beng,ticket,ai_draft,test
+s148_as,মোৰ ভয় লাগিছে,as,Beng,afraid,ai_draft,test
+s149_as,মই ভয় খাইছোঁ,as,Beng,afraid,ai_draft,test
+s150_as,পোনে পোনে যোৱা,as,Beng,straight,ai_draft,test
+s152_as,মই বৰ ভাগৰি পৰিছোঁ,as,Beng,tired,ai_draft,test
+s153_as,মই বৰ সুখী,as,Beng,happy,ai_draft,test
+s155_as,ধন্যবাদ,as,Beng,thank_you,ai_draft,test
+s156_as,বহুত বহুত ধন্যবাদ!!,as,Beng,thank_you,ai_draft,test
+s158_as,বৰষুণ,as,Beng,rain,ai_draft,test
+s159_as,ক্ষমা কৰিব,as,Beng,sorry,ai_draft,test
+s160_as,মোৰ ভুল,as,Beng,sorry,ai_draft,test
+s162_as,"বৰ ঠাণ্ডা বতাহ বলিছে, কঁপি আছোঁ",as,Beng,cold,ai_draft,test
+s163_as,হয়,as,Beng,yes,ai_draft,test
+s165_as,মাফ কৰিব,as,Beng,sorry,ai_draft,test
+s166_as,খং নকৰিবা,as,Beng,angry,ai_draft,test
+s168_as,নহয়,as,Beng,no,ai_draft,test
+s169_as,আকৌ কোৱা,as,Beng,again,ai_draft,test
+s170_as,বৰ সুখী মই,as,Beng,happy,ai_draft,test
+s172_as,বিদায়,as,Beng,goodbye,ai_draft,test
+s173_as,অলপ লাহে লাহে কওক,as,Beng,slow,ai_draft,test
+s175_as,কিয়?,as,Beng,why,ai_draft,test
+s176_as,হেৰা,as,Beng,hello,ai_draft,test
+s178_as,ধন্যবাদ দিলোঁ,as,Beng,thank_you,ai_draft,test
+s179_as,বিদ্যালয়লৈ যাব লাগে,as,Beng,school,ai_draft,test
+s180_as,শিক্ষক,as,Beng,teacher,ai_draft,test
+s182_as,হয়,as,Beng,yes,ai_draft,test
+s183_as,কিতাপ পঢ়া,as,Beng,book|read,ai_draft,test
+s185_as,কাৰেণ্ট গ'ল,as,Beng,electricity|light,ai_draft,test
+s186_as,নাই,as,Beng,no,ai_draft,test
+s188_as,লাইট নুমাই গ'ল,as,Beng,electricity|light,ai_draft,test
+s189_as,পাংখাটো অলপ চলাই দিয়া,as,Beng,fan,ai_draft,test
+s190_as,কোন,as,Beng,who,ai_draft,test
+s192_as,টিভি চোৱা,as,Beng,television,ai_draft,test
+s193_as,পৰীক্ষা কেতিয়া,as,Beng,exam,ai_draft,test
+s195_as,গা ধোৱা,as,Beng,bath,ai_draft,test
+s196_as,চাবোনেৰে হাত ধুই আহা,as,Beng,wash|hand,ai_draft,test
+s198_as,দুৱাৰখন বন্ধ কৰা,as,Beng,door|close,ai_draft,test
+s199_as,শোৱাৰ সময়,as,Beng,sleep|night,ai_draft,test
+s200_as,দেওবাৰে বন্ধ,as,Beng,sunday|holiday,ai_draft,test
+s202_as,ফোনটো ক'ত থ'লোঁ,as,Beng,mobile_phone,ai_draft,test
+s203_as,গা ধুব লাগে,as,Beng,bath,ai_draft,test
+s205_as,এতিয়া শুই পৰা,as,Beng,sleep,ai_draft,test
+s_moved_01_as,পখিলা,as,Beng,butterfly,ai_draft,test
+s_moved_03_as,পখিলা,as,Beng,butterfly,ai_draft,test
+s_moved_04_as,মেকুৰী,as,Beng,cat,ai_draft,test
+s_moved_06_as,মেকুৰী,as,Beng,cat,ai_draft,test
+s_moved_07_as,কুকুৰ,as,Beng,dog,ai_draft,test
+s_moved_08_as,সিংহ,as,Beng,lion,ai_draft,test
+s_moved_10_as,ক্ৰিকেট বেট,as,Beng,cricket_bat,ai_draft,test
+s002_bn,আমার তেষ্টা পেয়েছে,bn,Beng,thirsty|water,ai_draft,test
+s003_bn,"গলা শুকিয়ে কাঠ, কিছু পান করতে দাও",bn,Beng,thirsty|water,ai_draft,test
+s005_bn,আমার খুব খিদে পেয়েছে,bn,Beng,hungry,ai_draft,test
+s006_bn,খিদে পেয়েছে রে,bn,Beng,hungry,ai_draft,test
+s008_bn,খিদেয় মরে যাচ্ছি,bn,Beng,hungry,ai_draft,test
+s009_bn,ডাক্তার ডাকুন,bn,Beng,doctor,ai_draft,test
+s010_bn,খাবার খেয়েছ?,bn,Beng,food|eat,ai_draft,test
+s012_bn,একজন ডাক্তার ডাকতে পারবে?,bn,Beng,doctor|call,ai_draft,test
+s013_bn,পেটে খুব ব্যথা হচ্ছে,bn,Beng,stomach|pain,ai_draft,test
+s015_bn,জল দাও,bn,Beng,water,ai_draft,test
+s016_bn,আমার পেট ব্যথা করছে,bn,Beng,stomach|pain,ai_draft,test
+s018_bn,চা বানাও না,bn,Beng,tea,ai_draft,test
+s019_bn,তোমার জন্য একটু কড়া চা বানাব?,bn,Beng,tea,ai_draft,test
+s020_bn,মাথা ব্যথায় ফেটে যাচ্ছে,bn,Beng,headache,ai_draft,test
+s022_bn,ডিমের ভুর্জি,bn,Beng,egg,ai_draft,test
+s023_bn,সবজি কিনতে হবে,bn,Beng,vegetable,ai_draft,test
+s025_bn,ওষুধ কখন খেতে হবে,bn,Beng,medicine|tablet,ai_draft,test
+s026_bn,আলু,bn,Beng,potato,ai_draft,test
+s028_bn,শৌচাগার কোথায়,bn,Beng,toilet,ai_draft,test
+s029_bn,সবচেয়ে কাছের সরকারি হাসপাতাল কোন দিকে,bn,Beng,hospital,ai_draft,test
+s030_bn,নুন কম হয়েছে,bn,Beng,salt,ai_draft,test
+s032_bn,ব্যথার ওষুধ লাগবে,bn,Beng,medicine|tablet,ai_draft,test
+s033_bn,মা কোথায়,bn,Beng,mother,ai_draft,test
+s035_bn,মা কোথায় আছে,bn,Beng,mother,ai_draft,test
+s036_bn,ও মা হতে চলেছে,bn,Beng,pregnant,ai_draft,test
+s038_bn,মামণি কোথায়,bn,Beng,mother,ai_draft,test
+s039_bn,আমার ভাই,bn,Beng,brother,ai_draft,test
+s040_bn,শরীর খারাপ লাগছে,bn,Beng,sick|vomit,ai_draft,test
+s042_bn,বাবা বাড়িতে আছে,bn,Beng,father,ai_draft,test
+s043_bn,আমার বোন,bn,Beng,sister,ai_draft,test
+s045_bn,বোনের বিয়ে,bn,Beng,sister|marriage,ai_draft,test
+s046_bn,দাদা,bn,Beng,brother,ai_draft,test
+s048_bn,বাবা,bn,Beng,father,ai_draft,test
+s049_bn,ঠাকুমা এসে গেছেন,bn,Beng,grandmother,ai_draft,test
+s050_bn,দিদি,bn,Beng,sister,ai_draft,test
+s052_bn,ভাইটা আমার,bn,Beng,brother,ai_draft,test
+s053_bn,ছোটটা অনেকক্ষণ ধরে কাঁদছে,bn,Beng,baby|child|cry,ai_draft,test
+s055_bn,আমার বন্ধু,bn,Beng,friend,ai_draft,test
+s056_bn,ঠাকুমা,bn,Beng,grandmother,ai_draft,test
+s058_bn,মাথাটা ভারী ভারী লাগছে,bn,Beng,headache,ai_draft,test
+s059_bn,মাথা ব্যথা করছে,bn,Beng,headache|pain,ai_draft,test
+s060_bn,স্বামী,bn,Beng,husband,ai_draft,test
+s062_bn,জ্বর হয়েছে,bn,Beng,fever,ai_draft,test
+s063_bn,আমার জ্বর এসেছে,bn,Beng,fever,ai_draft,test
+s065_bn,রুটি আর তরকারি,bn,Beng,roti|vegetable,ai_draft,test
+s066_bn,কাশি থামছেই না,bn,Beng,cough,ai_draft,test
+s068_bn,জলখাবারের সময়,bn,Beng,breakfast,ai_draft,test
+s069_bn,আমটা খুব মিষ্টি,bn,Beng,mango|sweet,ai_draft,test
+s070_bn,বমি হচ্ছে,bn,Beng,vomit,ai_draft,test
+s072_bn,শাকসবজি,bn,Beng,vegetable,ai_draft,test
+s073_bn,বৃষ্টি হচ্ছে,bn,Beng,rain,ai_draft,test
+s075_bn,ওষুধ খাও,bn,Beng,medicine,ai_draft,test
+s076_bn,মুষলধারে বৃষ্টি হচ্ছে,bn,Beng,rain,ai_draft,test
+s078_bn,চোট লেগেছে,bn,Beng,injury|pain,ai_draft,test
+s079_bn,কেউ ডাক্তারবাবুকে ফোন করো,bn,Beng,doctor|call,ai_draft,test
+s080_bn,বাইরে হাড়কাঁপানো ঠান্ডা,bn,Beng,cold,ai_draft,test
+s082_bn,ওষুধ দাও,bn,Beng,medicine,ai_draft,test
+s083_bn,বৃষ্টি পড়ছে,bn,Beng,rain,ai_draft,test
+s085_bn,কাল দেখা হবে,bn,Beng,tomorrow|meet,ai_draft,test
+s086_bn,তাড়াতাড়ি অ্যাম্বুলেন্স ডাকো,bn,Beng,ambulance,ai_draft,test
+s088_bn,তাহলে কাল দেখা হচ্ছে,bn,Beng,tomorrow|meet,ai_draft,test
+s089_bn,এক্ষুনি এখানে চলে এসো,bn,Beng,now|come,ai_draft,test
+s090_bn,সাহায্য করো,bn,Beng,help,ai_draft,test
+s092_bn,এখনই,bn,Beng,now,ai_draft,test
+s093_bn,পরে কথা বলব,bn,Beng,later,ai_draft,test
+s095_bn,কাল সকালে আবার দেখা করি,bn,Beng,tomorrow|meet,ai_draft,test
+s096_bn,সন্ধ্যাবেলা,bn,Beng,evening,ai_draft,test
+s098_bn,"মাটি কাঁপছে, ভূমিকম্প হচ্ছে",bn,Beng,earthquake,ai_draft,test
+s099_bn,আজ,bn,Beng,today,ai_draft,test
+s100_bn,কটা বাজে?,bn,Beng,time,ai_draft,test
+s102_bn,বন্যা এসেছে,bn,Beng,flood,ai_draft,test
+s103_bn,সন্ধ্যায়,bn,Beng,evening,ai_draft,test
+s105_bn,এটার দাম কত,bn,Beng,how_much|price,ai_draft,test
+s106_bn,গতকাল,bn,Beng,yesterday|tomorrow,ai_draft,test
+s108_bn,খুব বেশি দাম,bn,Beng,expensive,ai_draft,test
+s109_bn,খুব দামি,bn,Beng,expensive,ai_draft,test
+s110_bn,আজকের দিন,bn,Beng,today|day,ai_draft,test
+s112_bn,নগদ টাকা,bn,Beng,money,ai_draft,test
+s113_bn,"পকেট একদম ফাঁকা, একটা টাকাও নেই",bn,Beng,money,ai_draft,test
+s115_bn,অনেক দাম,bn,Beng,expensive,ai_draft,test
+s116_bn,বিল মিটিয়ে দাও,bn,Beng,bill|pay,ai_draft,test
+s118_bn,কত দাম,bn,Beng,how_much|price,ai_draft,test
+s119_bn,বাজারে যেতে হবে,bn,Beng,market,ai_draft,test
+s120_bn,মুদির দোকান,bn,Beng,shop|market,ai_draft,test
+s122_bn,বড্ড দাম ভাই,bn,Beng,expensive,ai_draft,test
+s123_bn,বাস কখন আসবে,bn,Beng,bus|when,ai_draft,test
+s125_bn,ট্রেন দু ঘণ্টা দেরিতে চলছে,bn,Beng,train|late,ai_draft,test
+s126_bn,একটু সস্তায় দাও,bn,Beng,cheap,ai_draft,test
+s128_bn,রেল স্টেশন,bn,Beng,station|train,ai_draft,test
+s129_bn,টিকিট কোথায় পাওয়া যাবে,bn,Beng,ticket,ai_draft,test
+s130_bn,বিলটা দিন,bn,Beng,bill,ai_draft,test
+s132_bn,ট্যাক্সি,bn,Beng,taxi,ai_draft,test
+s133_bn,বাঁচাও!,bn,Beng,help,ai_draft,test
+s135_bn,কেউ পুলিশ ডাকো,bn,Beng,police,ai_draft,test
+s136_bn,সিগন্যালে বাঁদিকে ঘোরো,bn,Beng,left,ai_draft,test
+s138_bn,বাস স্টপ কোথায়,bn,Beng,bus,ai_draft,test
+s139_bn,আগুন লেগেছে,bn,Beng,fire,ai_draft,test
+s140_bn,কেউ ১০০ নম্বরে ফোন করো,bn,Beng,police|call,ai_draft,test
+s142_bn,অটো ডাকো,bn,Beng,auto_rickshaw,ai_draft,test
+s143_bn,আমার খুব ভয় করছে,bn,Beng,afraid,ai_draft,test
+s145_bn,চোর পালিয়ে গেল,bn,Beng,thief,ai_draft,test
+s146_bn,টিকিট,bn,Beng,ticket,ai_draft,test
+s148_bn,আমি ভয় পাচ্ছি,bn,Beng,afraid,ai_draft,test
+s149_bn,আমার ভয় লাগছে,bn,Beng,afraid,ai_draft,test
+s150_bn,সোজা যাও,bn,Beng,straight,ai_draft,test
+s152_bn,আমি খুব ক্লান্ত,bn,Beng,tired,ai_draft,test
+s153_bn,আমি খুব খুশি,bn,Beng,happy,ai_draft,test
+s155_bn,ধন্যবাদ,bn,Beng,thank_you,ai_draft,test
+s156_bn,অনেক অনেক ধন্যবাদ!!,bn,Beng,thank_you,ai_draft,test
+s158_bn,বৃষ্টি,bn,Beng,rain,ai_draft,test
+s159_bn,মাফ করবেন,bn,Beng,sorry,ai_draft,test
+s160_bn,আমার ভুল,bn,Beng,sorry,ai_draft,test
+s162_bn,"খুব ঠান্ডা হাওয়া দিচ্ছে, কাঁপছি",bn,Beng,cold,ai_draft,test
+s163_bn,হ্যাঁ,bn,Beng,yes,ai_draft,test
+s165_bn,ক্ষমা করবেন,bn,Beng,sorry,ai_draft,test
+s166_bn,রাগ কোরো না,bn,Beng,angry,ai_draft,test
+s168_bn,না রে,bn,Beng,no,ai_draft,test
+s169_bn,আবার বলো,bn,Beng,again,ai_draft,test
+s170_bn,খুব খুশি আমি,bn,Beng,happy,ai_draft,test
+s172_bn,বিদায়,bn,Beng,goodbye,ai_draft,test
+s173_bn,একটু আস্তে বলুন,bn,Beng,slow,ai_draft,test
+s175_bn,কেন?,bn,Beng,why,ai_draft,test
+s176_bn,এই যে,bn,Beng,hello,ai_draft,test
+s178_bn,ধন্যবাদ জানাই,bn,Beng,thank_you,ai_draft,test
+s179_bn,স্কুলে যেতে হবে,bn,Beng,school,ai_draft,test
+s180_bn,শিক্ষক,bn,Beng,teacher,ai_draft,test
+s182_bn,হ্যাঁ,bn,Beng,yes,ai_draft,test
+s183_bn,বই পড়ো,bn,Beng,book|read,ai_draft,test
+s185_bn,কারেন্ট চলে গেছে,bn,Beng,electricity|light,ai_draft,test
+s186_bn,না,bn,Beng,no,ai_draft,test
+s188_bn,আলো নিভে গেছে,bn,Beng,electricity|light,ai_draft,test
+s189_bn,একটু পাখাটা চালিয়ে দাও,bn,Beng,fan,ai_draft,test
+s190_bn,কে,bn,Beng,who,ai_draft,test
+s192_bn,টিভি দেখো,bn,Beng,television,ai_draft,test
+s193_bn,পরীক্ষা কবে,bn,Beng,exam,ai_draft,test
+s195_bn,স্নান করো,bn,Beng,bath,ai_draft,test
+s196_bn,সাবান দিয়ে হাত ধুয়ে এসো,bn,Beng,wash|hand,ai_draft,test
+s198_bn,দরজা বন্ধ করো,bn,Beng,door|close,ai_draft,test
+s199_bn,ঘুমোনোর সময়,bn,Beng,sleep|night,ai_draft,test
+s200_bn,রবিবার ছুটি,bn,Beng,sunday|holiday,ai_draft,test
+s202_bn,ফোনটা কোথায় রাখলাম,bn,Beng,mobile_phone,ai_draft,test
+s203_bn,স্নান করতে হবে,bn,Beng,bath,ai_draft,test
+s205_bn,এবার ঘুমিয়ে পড়ো,bn,Beng,sleep,ai_draft,test
+s_moved_01_bn,প্রজাপতি,bn,Beng,butterfly,ai_draft,test
+s_moved_03_bn,প্রজাপতি,bn,Beng,butterfly,ai_draft,test
+s_moved_04_bn,বিড়াল,bn,Beng,cat,ai_draft,test
+s_moved_06_bn,বেড়াল,bn,Beng,cat,ai_draft,test
+s_moved_07_bn,কুকুর,bn,Beng,dog,ai_draft,test
+s_moved_08_bn,সিংহ,bn,Beng,lion,ai_draft,test
+s_moved_10_bn,ক্রিকেট ব্যাট,bn,Beng,cricket_bat,ai_draft,test
+s002_brx,आंनो दै गोंयो,brx,Deva,thirsty|water,ai_draft,test
+s003_brx,"गोलाया गोरान जाबाय, माबा लोंनो हो",brx,Deva,thirsty|water,ai_draft,test
+s005_brx,आंनो जोबोद उखैयो,brx,Deva,hungry,ai_draft,test
+s006_brx,उखैयो लोगो,brx,Deva,hungry,ai_draft,test
+s008_brx,उखैनायाव थैखांदों,brx,Deva,hungry,ai_draft,test
+s009_brx,डाक्टरखौ लिंहर,brx,Deva,doctor,ai_draft,test
+s010_brx,ओंखाम जाखोमा?,brx,Deva,food|eat,ai_draft,test
+s012_brx,नों मोनसे डाक्टरखौ लिंनो हागोना,brx,Deva,doctor|call,ai_draft,test
+s013_brx,उदैआव जोबोद सानाय मोनो,brx,Deva,stomach|pain,ai_draft,test
+s015_brx,दै हो,brx,Deva,water,ai_draft,test
+s016_brx,आंनि उदैआ सानो,brx,Deva,stomach|pain,ai_draft,test
+s018_brx,सा दाफु,brx,Deva,tea,ai_draft,test
+s019_brx,नोंनि थाखाय गोजौ सा दाफुनो?,brx,Deva,tea,ai_draft,test
+s020_brx,खरा सानानैबो फाथायो,brx,Deva,headache,ai_draft,test
+s022_brx,दाउदै भुर्जी,brx,Deva,egg,ai_draft,test
+s023_brx,गोजा-खांखि बायनो नांगौ,brx,Deva,vegetable,ai_draft,test
+s025_brx,मुलि माब्ला लोंनो नांगौ,brx,Deva,medicine|tablet,ai_draft,test
+s026_brx,आलु,brx,Deva,potato,ai_draft,test
+s028_brx,शौचालय बबेयाव,brx,Deva,toilet,ai_draft,test
+s029_brx,खाथियाव थानाय सरकारि हास्पिताल बबे फार,brx,Deva,hospital,ai_draft,test
+s030_brx,सोंथाय खमसि,brx,Deva,salt,ai_draft,test
+s032_brx,सानाय मुलि नांगौ,brx,Deva,medicine|tablet,ai_draft,test
+s033_brx,आइ बबेयाव,brx,Deva,mother,ai_draft,test
+s035_brx,बिमा बबेयाव दं,brx,Deva,mother,ai_draft,test
+s036_brx,बिनि फिसा जागोन,brx,Deva,pregnant,ai_draft,test
+s038_brx,मामि बबेयाव,brx,Deva,mother,ai_draft,test
+s039_brx,आंनि बिनानाव,brx,Deva,brother,ai_draft,test
+s040_brx,गाहाम मोनाखै,brx,Deva,sick|vomit,ai_draft,test
+s042_brx,आफा नोआव दं,brx,Deva,father,ai_draft,test
+s043_brx,आंनि बिनानौ,brx,Deva,sister,ai_draft,test
+s045_brx,बिनानौनि हाबा,brx,Deva,sister|marriage,ai_draft,test
+s046_brx,आदा,brx,Deva,brother,ai_draft,test
+s048_brx,आफा,brx,Deva,father,ai_draft,test
+s049_brx,आबो फैबाय,brx,Deva,grandmother,ai_draft,test
+s050_brx,आबाय,brx,Deva,sister,ai_draft,test
+s052_brx,आंनि आदा,brx,Deva,brother,ai_draft,test
+s053_brx,फिसा गथोआ गोबां समनिफ्राय गाब दों,brx,Deva,baby|child|cry,ai_draft,test
+s055_brx,आंनि लोगो,brx,Deva,friend,ai_draft,test
+s056_brx,आबो,brx,Deva,grandmother,ai_draft,test
+s058_brx,खराया गोबां मोनो,brx,Deva,headache,ai_draft,test
+s059_brx,खरा सानो,brx,Deva,headache|pain,ai_draft,test
+s060_brx,बिसाय,brx,Deva,husband,ai_draft,test
+s062_brx,लोमजायनाय दं,brx,Deva,fever,ai_draft,test
+s063_brx,आंनो जर जाबाय,brx,Deva,fever,ai_draft,test
+s065_brx,रुटि आरो गोजा,brx,Deva,roti|vegetable,ai_draft,test
+s066_brx,खुसुआ थाद'नो नाङा,brx,Deva,cough,ai_draft,test
+s068_brx,फुंनि जाथाय समाव,brx,Deva,breakfast,ai_draft,test
+s069_brx,थाइजौआ जोबोद गुदुं,brx,Deva,mango|sweet,ai_draft,test
+s070_brx,ओख्रां फैयो,brx,Deva,vomit,ai_draft,test
+s072_brx,गोजा-खांखि,brx,Deva,vegetable,ai_draft,test
+s073_brx,नोख्रां हायो,brx,Deva,rain,ai_draft,test
+s075_brx,मुलि लों,brx,Deva,medicine,ai_draft,test
+s076_brx,गोबां नोख्रां हायो,brx,Deva,rain,ai_draft,test
+s078_brx,खाथा मोनबाय,brx,Deva,injury|pain,ai_draft,test
+s079_brx,सोरबा डाक्टरनो फोन खालाम,brx,Deva,doctor|call,ai_draft,test
+s080_brx,बाहिराव जोबोद गुसु,brx,Deva,cold,ai_draft,test
+s082_brx,मुलि हो,brx,Deva,medicine,ai_draft,test
+s083_brx,नोख्रां हादों,brx,Deva,rain,ai_draft,test
+s085_brx,गाबोन लोगो मोनगोन,brx,Deva,tomorrow|meet,ai_draft,test
+s086_brx,गोख्रों एम्बुलेन्स लिं,brx,Deva,ambulance,ai_draft,test
+s088_brx,अब्ला गाबोन लोगो मोनगोन,brx,Deva,tomorrow|meet,ai_draft,test
+s089_brx,दानो इयाव फै,brx,Deva,now|come,ai_draft,test
+s090_brx,मदद हो,brx,Deva,help,ai_draft,test
+s092_brx,दानोदि,brx,Deva,now,ai_draft,test
+s093_brx,उनाव सुंगोन,brx,Deva,later,ai_draft,test
+s095_brx,गाबोन फुंआव फिन लोगो मोनगोन,brx,Deva,tomorrow|meet,ai_draft,test
+s096_brx,बेलासियाव,brx,Deva,evening,ai_draft,test
+s098_brx,"हाया सिफलायो, भुमिकम्प",brx,Deva,earthquake,ai_draft,test
+s099_brx,दिनै,brx,Deva,today,ai_draft,test
+s100_brx,बेसेबां बाजिबाय?,brx,Deva,time,ai_draft,test
+s102_brx,दै बाराबाय,brx,Deva,flood,ai_draft,test
+s103_brx,बेलासि समाव,brx,Deva,evening,ai_draft,test
+s105_brx,बेनि बेसेन बेसेबां,brx,Deva,how_much|price,ai_draft,test
+s106_brx,मैया,brx,Deva,yesterday|tomorrow,ai_draft,test
+s108_brx,जोबोद बेसेन गेदेर,brx,Deva,expensive,ai_draft,test
+s109_brx,गोबां बेसेन,brx,Deva,expensive,ai_draft,test
+s110_brx,दिनैनि सान,brx,Deva,today|day,ai_draft,test
+s112_brx,नगद रां,brx,Deva,money,ai_draft,test
+s113_brx,"जेबा गासैबो खालि, मोनसे रांबो गैया",brx,Deva,money,ai_draft,test
+s115_brx,बेसेन गेदेर,brx,Deva,expensive,ai_draft,test
+s116_brx,बिल हो,brx,Deva,bill|pay,ai_draft,test
+s118_brx,बेसेबां बेसेन,brx,Deva,how_much|price,ai_draft,test
+s119_brx,हाटाव थांनो नांगौ,brx,Deva,market,ai_draft,test
+s120_brx,किराना दुकान,brx,Deva,shop|market,ai_draft,test
+s122_brx,जोबोद बेसेन गेदेर आदा,brx,Deva,expensive,ai_draft,test
+s123_brx,बास माब्ला फैगोन,brx,Deva,bus|when,ai_draft,test
+s125_brx,रेलगाडिया सोमोन घन्टा लेट,brx,Deva,train|late,ai_draft,test
+s126_brx,खिथिसिं बेसेनाव हो,brx,Deva,cheap,ai_draft,test
+s128_brx,रेल स्टेसन,brx,Deva,station|train,ai_draft,test
+s129_brx,टिकेट बबेयाव मोनगोन,brx,Deva,ticket,ai_draft,test
+s130_brx,बिल हो,brx,Deva,bill,ai_draft,test
+s132_brx,टेक्सि,brx,Deva,taxi,ai_draft,test
+s133_brx,रैखा खालाम!,brx,Deva,help,ai_draft,test
+s135_brx,सोरबा पुलिस लिं,brx,Deva,police,ai_draft,test
+s136_brx,सिग्नेलाव आगसि फार गिदिं,brx,Deva,left,ai_draft,test
+s138_brx,बास स्टप बबेयाव,brx,Deva,bus,ai_draft,test
+s139_brx,अर सावबाय,brx,Deva,fire,ai_draft,test
+s140_brx,सोरबा 100 नम्बराव फोन खालाम,brx,Deva,police|call,ai_draft,test
+s142_brx,अटो लिं,brx,Deva,auto_rickshaw,ai_draft,test
+s143_brx,आंनो जोबोद गिनाय मोनो,brx,Deva,afraid,ai_draft,test
+s145_brx,सिखाउआ खारबाय,brx,Deva,thief,ai_draft,test
+s146_brx,टिकेट,brx,Deva,ticket,ai_draft,test
+s148_brx,आं गिनो,brx,Deva,afraid,ai_draft,test
+s149_brx,आंनो गिनाय जायो,brx,Deva,afraid,ai_draft,test
+s150_brx,सिधा थां,brx,Deva,straight,ai_draft,test
+s152_brx,आं जोबोद गोग्लैबाय,brx,Deva,tired,ai_draft,test
+s153_brx,आं जोबोद गोजोन,brx,Deva,happy,ai_draft,test
+s155_brx,सावराय,brx,Deva,thank_you,ai_draft,test
+s156_brx,गोबां गोबां सावराय!!,brx,Deva,thank_you,ai_draft,test
+s158_brx,नोख्रां,brx,Deva,rain,ai_draft,test
+s159_brx,निमाहा हो,brx,Deva,sorry,ai_draft,test
+s160_brx,आंनि गोरोन्थि,brx,Deva,sorry,ai_draft,test
+s162_brx,"जोबोद गुसु बार बोयो, आं खुरोयो",brx,Deva,cold,ai_draft,test
+s163_brx,नंगौ,brx,Deva,yes,ai_draft,test
+s165_brx,माफ खालाम,brx,Deva,sorry,ai_draft,test
+s166_brx,राग जायनो नाङा,brx,Deva,angry,ai_draft,test
+s168_brx,नङा,brx,Deva,no,ai_draft,test
+s169_brx,फिन बुङा,brx,Deva,again,ai_draft,test
+s170_brx,जोबोद गोजोन,brx,Deva,happy,ai_draft,test
+s172_brx,थांदों,brx,Deva,goodbye,ai_draft,test
+s173_brx,खिथिसि लासै बुङा,brx,Deva,slow,ai_draft,test
+s175_brx,मानो?,brx,Deva,why,ai_draft,test
+s176_brx,हे,brx,Deva,hello,ai_draft,test
+s178_brx,सावराय,brx,Deva,thank_you,ai_draft,test
+s179_brx,फरायसालियाव थांनो नांगौ,brx,Deva,school,ai_draft,test
+s180_brx,फोरोंगिरि,brx,Deva,teacher,ai_draft,test
+s182_brx,नंगौ नंगौ,brx,Deva,yes,ai_draft,test
+s183_brx,बिजाब फराय,brx,Deva,book|read,ai_draft,test
+s185_brx,कारेन्ट थांबाय,brx,Deva,electricity|light,ai_draft,test
+s186_brx,नङा नङा,brx,Deva,no,ai_draft,test
+s188_brx,लाइट खोमोरबाय,brx,Deva,electricity|light,ai_draft,test
+s189_brx,फेनखौ खिथिसि सालाय,brx,Deva,fan,ai_draft,test
+s190_brx,सोर,brx,Deva,who,ai_draft,test
+s192_brx,टिभि नाय,brx,Deva,television,ai_draft,test
+s193_brx,आनजाद माब्ला,brx,Deva,exam,ai_draft,test
+s195_brx,दुं,brx,Deva,bath,ai_draft,test
+s196_brx,साबनजों आखाय सुनानै फै,brx,Deva,wash|hand,ai_draft,test
+s198_brx,दुवारखौ खार,brx,Deva,door|close,ai_draft,test
+s199_brx,उन्दुनाय समाव,brx,Deva,sleep|night,ai_draft,test
+s200_brx,रबिबारआव बन्द,brx,Deva,sunday|holiday,ai_draft,test
+s202_brx,फोनखौ बबेयाव दोनबाय,brx,Deva,mobile_phone,ai_draft,test
+s203_brx,दुंनो नांगौ,brx,Deva,bath,ai_draft,test
+s205_brx,दानो उन्दु,brx,Deva,sleep,ai_draft,test
+s_moved_01_brx,फेमेला,brx,Deva,butterfly,ai_draft,test
+s_moved_03_brx,फेमेला,brx,Deva,butterfly,ai_draft,test
+s_moved_04_brx,मावजि,brx,Deva,cat,ai_draft,test
+s_moved_06_brx,मावजि,brx,Deva,cat,ai_draft,test
+s_moved_07_brx,सिमा,brx,Deva,dog,ai_draft,test
+s_moved_08_brx,सिंह,brx,Deva,lion,ai_draft,test
+s_moved_10_brx,क्रिकेट बेट,brx,Deva,cricket_bat,ai_draft,test
+s002_doi,मिगी त्रेह् लग्गी दी ऐ,doi,Deva,thirsty|water,ai_draft,test
+s003_doi,"गला सुक्की गेआ, किश पीने गी देओ",doi,Deva,thirsty|water,ai_draft,test
+s005_doi,मिगी बड़ी भुक्ख लग्गी दी ऐ,doi,Deva,hungry,ai_draft,test
+s006_doi,भुक्ख लग्गी ऐ यार,doi,Deva,hungry,ai_draft,test
+s008_doi,भुक्खा मरा करदा आं,doi,Deva,hungry,ai_draft,test
+s009_doi,डाक्टर गी सद्दो,doi,Deva,doctor,ai_draft,test
+s010_doi,रोटी खादी?,doi,Deva,food|eat,ai_draft,test
+s012_doi,केह् तुस डाक्टर गी सद्दी सकदे ओ,doi,Deva,doctor|call,ai_draft,test
+s013_doi,ढिड्डै च बड़ा दर्द होआ करदा ऐ,doi,Deva,stomach|pain,ai_draft,test
+s015_doi,पानी देओ,doi,Deva,water,ai_draft,test
+s016_doi,मेरा ढिड्ड दुखा करदा ऐ,doi,Deva,stomach|pain,ai_draft,test
+s018_doi,चा बनाओ,doi,Deva,tea,ai_draft,test
+s019_doi,तुंदे आस्तै थोह्ड़ी कड़क चा बनां?,doi,Deva,tea,ai_draft,test
+s020_doi,सिर फटा करदा ऐ दर्दै कन्नै,doi,Deva,headache,ai_draft,test
+s022_doi,अंडे दी भुर्जी,doi,Deva,egg,ai_draft,test
+s023_doi,सब्जी आह्नी ऐ,doi,Deva,vegetable,ai_draft,test
+s025_doi,दुआई कदूं लैनी ऐ,doi,Deva,medicine|tablet,ai_draft,test
+s026_doi,आलू,doi,Deva,potato,ai_draft,test
+s028_doi,पखाना कुत्थें ऐ,doi,Deva,toilet,ai_draft,test
+s029_doi,सब्भनें शा नेड़े सरकारी हस्पताल कुस पास्सै ऐ,doi,Deva,hospital,ai_draft,test
+s030_doi,लून घट्ट ऐ,doi,Deva,salt,ai_draft,test
+s032_doi,दर्दै दी गोली चाहिदी,doi,Deva,medicine|tablet,ai_draft,test
+s033_doi,मां कुत्थें ऐ,doi,Deva,mother,ai_draft,test
+s035_doi,बेबे कुत्थें ऐ,doi,Deva,mother,ai_draft,test
+s036_doi,ओह् मां बनने आह्ली ऐ,doi,Deva,pregnant,ai_draft,test
+s038_doi,मम्मी कुत्थें ऐ,doi,Deva,mother,ai_draft,test
+s039_doi,मेरा भ्राऽ,doi,Deva,brother,ai_draft,test
+s040_doi,तबीयत ठीक नेईं,doi,Deva,sick|vomit,ai_draft,test
+s042_doi,बापू घर ऐ,doi,Deva,father,ai_draft,test
+s043_doi,मेरी भैन,doi,Deva,sister,ai_draft,test
+s045_doi,भैनू दा ब्याह् ऐ,doi,Deva,sister|marriage,ai_draft,test
+s046_doi,बड्डा भ्राऽ,doi,Deva,brother,ai_draft,test
+s048_doi,पिता जी,doi,Deva,father,ai_draft,test
+s049_doi,दादी आई गेई,doi,Deva,grandmother,ai_draft,test
+s050_doi,बड्डी भैन,doi,Deva,sister,ai_draft,test
+s052_doi,मेरा वीर,doi,Deva,brother,ai_draft,test
+s053_doi,निक्का कदूं दा रोआ करदा ऐ,doi,Deva,baby|child|cry,ai_draft,test
+s055_doi,मेरा दोस्त,doi,Deva,friend,ai_draft,test
+s056_doi,दादी,doi,Deva,grandmother,ai_draft,test
+s058_doi,सिर भारा-भारा लगदा ऐ,doi,Deva,headache,ai_draft,test
+s059_doi,सिर दुखा करदा ऐ,doi,Deva,headache|pain,ai_draft,test
+s060_doi,घरै आह्ला,doi,Deva,husband,ai_draft,test
+s062_doi,बुखार ऐ,doi,Deva,fever,ai_draft,test
+s063_doi,मिगी ताप चढ़ेआ ऐ,doi,Deva,fever,ai_draft,test
+s065_doi,रोटी ते सब्जी,doi,Deva,roti|vegetable,ai_draft,test
+s066_doi,खंघ रुकदी गै नेईं,doi,Deva,cough,ai_draft,test
+s068_doi,नाश्ते दा बेल्ला,doi,Deva,breakfast,ai_draft,test
+s069_doi,अंब बड़ा मिट्ठा ऐ,doi,Deva,mango|sweet,ai_draft,test
+s070_doi,उल्टी आवा करदी ऐ,doi,Deva,vomit,ai_draft,test
+s072_doi,सब्जियां,doi,Deva,vegetable,ai_draft,test
+s073_doi,बरखा होआ करदी ऐ,doi,Deva,rain,ai_draft,test
+s075_doi,दुआई लैओ,doi,Deva,medicine,ai_draft,test
+s076_doi,मूसलाधार बरखा होआ करदी ऐ,doi,Deva,rain,ai_draft,test
+s078_doi,सट्ट लग्गी गेई,doi,Deva,injury|pain,ai_draft,test
+s079_doi,कोई डाक्टर साह्ब गी फोन करो,doi,Deva,doctor|call,ai_draft,test
+s080_doi,बाह्र कड़ाके दी ठंड ऐ,doi,Deva,cold,ai_draft,test
+s082_doi,दुआई देओ,doi,Deva,medicine,ai_draft,test
+s083_doi,बरखा पवा करदी ऐ,doi,Deva,rain,ai_draft,test
+s085_doi,कल मिलगे,doi,Deva,tomorrow|meet,ai_draft,test
+s086_doi,तौले एंबुलेंस सद्दो,doi,Deva,ambulance,ai_draft,test
+s088_doi,तां फ्ही कल मिलने आं,doi,Deva,tomorrow|meet,ai_draft,test
+s089_doi,हुनै इत्थें आई जाओ,doi,Deva,now|come,ai_draft,test
+s090_doi,मदद करो,doi,Deva,help,ai_draft,test
+s092_doi,हुनै गै,doi,Deva,now,ai_draft,test
+s093_doi,बाद च गल्ल करगे,doi,Deva,later,ai_draft,test
+s095_doi,कल सवेरे फ्ही मिलचै,doi,Deva,tomorrow|meet,ai_draft,test
+s096_doi,संञां,doi,Deva,evening,ai_draft,test
+s098_doi,"धरती हिल्ला करदी ऐ, भुंचाल आया",doi,Deva,earthquake,ai_draft,test
+s099_doi,अज्ज,doi,Deva,today,ai_draft,test
+s100_doi,किन्ने बज्जे न?,doi,Deva,time,ai_draft,test
+s102_doi,हड़ आई गेआ,doi,Deva,flood,ai_draft,test
+s103_doi,संञां बेल्लै,doi,Deva,evening,ai_draft,test
+s105_doi,एह् कितने दा ऐ,doi,Deva,how_much|price,ai_draft,test
+s106_doi,कल,doi,Deva,yesterday|tomorrow,ai_draft,test
+s108_doi,बड़ा मैंह्गा,doi,Deva,expensive,ai_draft,test
+s109_doi,मता मैंह्गा ऐ,doi,Deva,expensive,ai_draft,test
+s110_doi,अज्जै दा दिन,doi,Deva,today|day,ai_draft,test
+s112_doi,नकद पैसे,doi,Deva,money,ai_draft,test
+s113_doi,"जेब बिल्कुल खाल्ली ऐ, इक रपेआ बी नेईं",doi,Deva,money,ai_draft,test
+s115_doi,बड़ा मैंह्गा ऐ,doi,Deva,expensive,ai_draft,test
+s116_doi,बिल भरी देओ,doi,Deva,bill|pay,ai_draft,test
+s118_doi,कितने दा ऐ,doi,Deva,how_much|price,ai_draft,test
+s119_doi,बजार जाना ऐ,doi,Deva,market,ai_draft,test
+s120_doi,करियाने दी हट्टी,doi,Deva,shop|market,ai_draft,test
+s122_doi,बड़ा मैंह्गा ऐ भाऽ,doi,Deva,expensive,ai_draft,test
+s123_doi,बस कदूं औग,doi,Deva,bus|when,ai_draft,test
+s125_doi,गड्डी दो घैंटे लेट चला करदी ऐ,doi,Deva,train|late,ai_draft,test
+s126_doi,थोह्ड़ा सस्ता देओ,doi,Deva,cheap,ai_draft,test
+s128_doi,रेलवे स्टेशन,doi,Deva,station|train,ai_draft,test
+s129_doi,टिकट कुत्थें मिलग,doi,Deva,ticket,ai_draft,test
+s130_doi,बिल देओ,doi,Deva,bill,ai_draft,test
+s132_doi,टैक्सी,doi,Deva,taxi,ai_draft,test
+s133_doi,बचाओ!,doi,Deva,help,ai_draft,test
+s135_doi,कोई पुलस सद्दो,doi,Deva,police,ai_draft,test
+s136_doi,सिग्नल उप्पर खब्बे मुड़ो,doi,Deva,left,ai_draft,test
+s138_doi,बस अड्डा कुत्थें ऐ,doi,Deva,bus,ai_draft,test
+s139_doi,अग्ग लग्गी गेई,doi,Deva,fire,ai_draft,test
+s140_doi,कोई 100 नंबर उप्पर फोन करो,doi,Deva,police|call,ai_draft,test
+s142_doi,आटो सद्दो,doi,Deva,auto_rickshaw,ai_draft,test
+s143_doi,मिगी बड़ी घबराहट होआ करदी ऐ,doi,Deva,afraid,ai_draft,test
+s145_doi,चोर नस्सी गेआ,doi,Deva,thief,ai_draft,test
+s146_doi,टिकट,doi,Deva,ticket,ai_draft,test
+s148_doi,मैं डरे दा आं,doi,Deva,afraid,ai_draft,test
+s149_doi,मिगी डर लगा करदा ऐ,doi,Deva,afraid,ai_draft,test
+s150_doi,सिद्धे जाओ,doi,Deva,straight,ai_draft,test
+s152_doi,मैं बड़ा थक्की गेआ आं,doi,Deva,tired,ai_draft,test
+s153_doi,मैं बड़ा खुश आं,doi,Deva,happy,ai_draft,test
+s155_doi,धन्नवाद,doi,Deva,thank_you,ai_draft,test
+s156_doi,बड़ा-बड़ा शुक्रिया!!,doi,Deva,thank_you,ai_draft,test
+s158_doi,बरखा,doi,Deva,rain,ai_draft,test
+s159_doi,माफ करो,doi,Deva,sorry,ai_draft,test
+s160_doi,मेरी गलती,doi,Deva,sorry,ai_draft,test
+s162_doi,"बड़ी ठंडी ब्हा चला करदी ऐ, कंबा करदा आं",doi,Deva,cold,ai_draft,test
+s163_doi,हां,doi,Deva,yes,ai_draft,test
+s165_doi,माफी चाह्न्ना,doi,Deva,sorry,ai_draft,test
+s166_doi,गुस्सा नेईं करो,doi,Deva,angry,ai_draft,test
+s168_doi,नेईं जी,doi,Deva,no,ai_draft,test
+s169_doi,फ्ही बोल्लो,doi,Deva,again,ai_draft,test
+s170_doi,बड़ा खुश आं,doi,Deva,happy,ai_draft,test
+s172_doi,अलविदा,doi,Deva,goodbye,ai_draft,test
+s173_doi,जरा होली बोल्लो,doi,Deva,slow,ai_draft,test
+s175_doi,कीऽ?,doi,Deva,why,ai_draft,test
+s176_doi,ओ सुनो,doi,Deva,hello,ai_draft,test
+s178_doi,शुक्रिया,doi,Deva,thank_you,ai_draft,test
+s179_doi,स्कूल जाना ऐ,doi,Deva,school,ai_draft,test
+s180_doi,मास्टर जी,doi,Deva,teacher,ai_draft,test
+s182_doi,हां जी,doi,Deva,yes,ai_draft,test
+s183_doi,कताब पढ़ो,doi,Deva,book|read,ai_draft,test
+s185_doi,बत्ती गुल होई गेई ऐ,doi,Deva,electricity|light,ai_draft,test
+s186_doi,नेईं,doi,Deva,no,ai_draft,test
+s188_doi,बत्तियां बुज्झी गेइयां,doi,Deva,electricity|light,ai_draft,test
+s189_doi,जरा पक्खा चलाई देओ,doi,Deva,fan,ai_draft,test
+s190_doi,कौन ऐ,doi,Deva,who,ai_draft,test
+s192_doi,टीवी दिक्खो,doi,Deva,television,ai_draft,test
+s193_doi,परीक्षा कदूं ऐ,doi,Deva,exam,ai_draft,test
+s195_doi,न्हाई लैओ,doi,Deva,bath,ai_draft,test
+s196_doi,साबन कन्नै हत्थ धोइयै आओ,doi,Deva,wash|hand,ai_draft,test
+s198_doi,बूह्आ बंद करी देओ,doi,Deva,door|close,ai_draft,test
+s199_doi,सौने दा बेल्ला,doi,Deva,sleep|night,ai_draft,test
+s200_doi,ऐतवार गी छुट्टी ऐ,doi,Deva,sunday|holiday,ai_draft,test
+s202_doi,फोन कुत्थें रक्खेआ,doi,Deva,mobile_phone,ai_draft,test
+s203_doi,न्हाना ऐ,doi,Deva,bath,ai_draft,test
+s205_doi,हुन सेई जाओ,doi,Deva,sleep,ai_draft,test
+s_moved_01_doi,तितली,doi,Deva,butterfly,ai_draft,test
+s_moved_03_doi,तितली,doi,Deva,butterfly,ai_draft,test
+s_moved_04_doi,बिल्ली,doi,Deva,cat,ai_draft,test
+s_moved_06_doi,बिल्ली,doi,Deva,cat,ai_draft,test
+s_moved_07_doi,कुत्ता,doi,Deva,dog,ai_draft,test
+s_moved_08_doi,शेर,doi,Deva,lion,ai_draft,test
+s_moved_10_doi,क्रिकेट बैट,doi,Deva,cricket_bat,ai_draft,test
+s002_gu,મને તરસ લાગી છે,gu,Gujr,thirsty|water,ai_draft,test
+s003_gu,"ગળું સુકાઈ ગયું છે, કંઈક પીવાનું આપો",gu,Gujr,thirsty|water,ai_draft,test
+s005_gu,મને બહુ ભૂખ લાગી છે,gu,Gujr,hungry,ai_draft,test
+s006_gu,ભૂખ લાગી છે યાર,gu,Gujr,hungry,ai_draft,test
+s008_gu,ભૂખથી મરી રહ્યો છું,gu,Gujr,hungry,ai_draft,test
+s009_gu,ડૉક્ટરને બોલાવો,gu,Gujr,doctor,ai_draft,test
+s010_gu,જમ્યા?,gu,Gujr,food|eat,ai_draft,test
+s012_gu,ડૉક્ટરને બોલાવી શકશો,gu,Gujr,doctor|call,ai_draft,test
+s013_gu,પેટમાં બહુ દુખાવો થાય છે,gu,Gujr,stomach|pain,ai_draft,test
+s015_gu,પાણી આપો ને,gu,Gujr,water,ai_draft,test
+s016_gu,મારું પેટ દુખે છે,gu,Gujr,stomach|pain,ai_draft,test
+s018_gu,ચા બનાવો ને,gu,Gujr,tea,ai_draft,test
+s019_gu,તમારા માટે થોડી કડક ચા બનાવું?,gu,Gujr,tea,ai_draft,test
+s020_gu,માથું ફાટી જાય એવો દુખાવો,gu,Gujr,headache,ai_draft,test
+s022_gu,ઈંડાની ભુરજી,gu,Gujr,egg,ai_draft,test
+s023_gu,શાકભાજી લાવવી છે,gu,Gujr,vegetable,ai_draft,test
+s025_gu,દવા ક્યારે લેવાની છે,gu,Gujr,medicine|tablet,ai_draft,test
+s026_gu,બટાકા,gu,Gujr,potato,ai_draft,test
+s028_gu,શૌચાલય ક્યાં છે,gu,Gujr,toilet,ai_draft,test
+s029_gu,સૌથી નજીકની સરકારી હોસ્પિટલ કઈ બાજુ છે,gu,Gujr,hospital,ai_draft,test
+s030_gu,મીઠું ઓછું છે,gu,Gujr,salt,ai_draft,test
+s032_gu,દુખાવાની ગોળી જોઈએ,gu,Gujr,medicine|tablet,ai_draft,test
+s033_gu,મા ક્યાં છે,gu,Gujr,mother,ai_draft,test
+s035_gu,બા ક્યાં છે,gu,Gujr,mother,ai_draft,test
+s036_gu,એ મા બનવાની છે,gu,Gujr,pregnant,ai_draft,test
+s038_gu,મમ્મી ક્યાં છે,gu,Gujr,mother,ai_draft,test
+s039_gu,મારો ભાઈ,gu,Gujr,brother,ai_draft,test
+s040_gu,તબિયત સારી નથી લાગતી,gu,Gujr,sick|vomit,ai_draft,test
+s042_gu,પપ્પા ઘરે છે,gu,Gujr,father,ai_draft,test
+s043_gu,મારી બહેન,gu,Gujr,sister,ai_draft,test
+s045_gu,બહેનના લગ્ન છે,gu,Gujr,sister|marriage,ai_draft,test
+s046_gu,મોટાભાઈ,gu,Gujr,brother,ai_draft,test
+s048_gu,પપ્પા,gu,Gujr,father,ai_draft,test
+s049_gu,દાદીમા આવી ગયાં,gu,Gujr,grandmother,ai_draft,test
+s050_gu,મોટી બહેન,gu,Gujr,sister,ai_draft,test
+s052_gu,મારો ભઈલો,gu,Gujr,brother,ai_draft,test
+s053_gu,નાનકો ક્યારનો રડ્યા કરે છે,gu,Gujr,baby|child|cry,ai_draft,test
+s055_gu,મારો મિત્ર,gu,Gujr,friend,ai_draft,test
+s056_gu,દાદીમા,gu,Gujr,grandmother,ai_draft,test
+s058_gu,માથું ભારે ભારે લાગે છે,gu,Gujr,headache,ai_draft,test
+s059_gu,માથું દુખે છે,gu,Gujr,headache|pain,ai_draft,test
+s060_gu,પતિ,gu,Gujr,husband,ai_draft,test
+s062_gu,તાવ આવ્યો છે,gu,Gujr,fever,ai_draft,test
+s063_gu,મને તાવ છે,gu,Gujr,fever,ai_draft,test
+s065_gu,રોટલી અને શાક,gu,Gujr,roti|vegetable,ai_draft,test
+s066_gu,ઉધરસ બંધ જ નથી થતી,gu,Gujr,cough,ai_draft,test
+s068_gu,નાસ્તાનો સમય,gu,Gujr,breakfast,ai_draft,test
+s069_gu,કેરી બહુ મીઠી છે,gu,Gujr,mango|sweet,ai_draft,test
+s070_gu,ઊલટી થાય છે,gu,Gujr,vomit,ai_draft,test
+s072_gu,શાકભાજી,gu,Gujr,vegetable,ai_draft,test
+s073_gu,વરસાદ પડે છે,gu,Gujr,rain,ai_draft,test
+s075_gu,દવા લે,gu,Gujr,medicine,ai_draft,test
+s076_gu,ધોધમાર વરસાદ પડે છે,gu,Gujr,rain,ai_draft,test
+s078_gu,વાગી ગયું,gu,Gujr,injury|pain,ai_draft,test
+s079_gu,કોઈ ડૉક્ટર સાહેબને ફોન કરો,gu,Gujr,doctor|call,ai_draft,test
+s080_gu,બહાર કડકડતી ઠંડી છે,gu,Gujr,cold,ai_draft,test
+s082_gu,દવા આપો,gu,Gujr,medicine,ai_draft,test
+s083_gu,વરસાદ આવે છે,gu,Gujr,rain,ai_draft,test
+s085_gu,કાલે મળીએ,gu,Gujr,tomorrow|meet,ai_draft,test
+s086_gu,જલદી એમ્બ્યુલન્સ બોલાવો,gu,Gujr,ambulance,ai_draft,test
+s088_gu,તો કાલે મળીએ,gu,Gujr,tomorrow|meet,ai_draft,test
+s089_gu,તરત અહીં આવો,gu,Gujr,now|come,ai_draft,test
+s090_gu,મદદ કરો,gu,Gujr,help,ai_draft,test
+s092_gu,હમણાં જ,gu,Gujr,now,ai_draft,test
+s093_gu,પછી વાત કરીશું,gu,Gujr,later,ai_draft,test
+s095_gu,કાલે સવારે ફરી મળીએ,gu,Gujr,tomorrow|meet,ai_draft,test
+s096_gu,સાંજે,gu,Gujr,evening,ai_draft,test
+s098_gu,"જમીન હલે છે, ભૂકંપ આવ્યો",gu,Gujr,earthquake,ai_draft,test
+s099_gu,આજે,gu,Gujr,today,ai_draft,test
+s100_gu,કેટલા વાગ્યા?,gu,Gujr,time,ai_draft,test
+s102_gu,પૂર આવ્યું છે,gu,Gujr,flood,ai_draft,test
+s103_gu,સાંજના સમયે,gu,Gujr,evening,ai_draft,test
+s105_gu,આ કેટલાનું છે,gu,Gujr,how_much|price,ai_draft,test
+s106_gu,ગઈકાલે,gu,Gujr,yesterday|tomorrow,ai_draft,test
+s108_gu,બહુ મોંઘું,gu,Gujr,expensive,ai_draft,test
+s109_gu,ખૂબ મોંઘું છે,gu,Gujr,expensive,ai_draft,test
+s110_gu,આજનો દિવસ,gu,Gujr,today|day,ai_draft,test
+s112_gu,રોકડા,gu,Gujr,money,ai_draft,test
+s113_gu,"ખિસ્સું સાવ ખાલી છે, એક રૂપિયો પણ નથી",gu,Gujr,money,ai_draft,test
+s115_gu,બહુ મોંઘું છે,gu,Gujr,expensive,ai_draft,test
+s116_gu,બિલ ભરી દો,gu,Gujr,bill|pay,ai_draft,test
+s118_gu,કેટલાનું છે,gu,Gujr,how_much|price,ai_draft,test
+s119_gu,બજારમાં જવું છે,gu,Gujr,market,ai_draft,test
+s120_gu,કરિયાણાની દુકાન,gu,Gujr,shop|market,ai_draft,test
+s122_gu,બહુ મોંઘું છે ભાઈ,gu,Gujr,expensive,ai_draft,test
+s123_gu,બસ ક્યારે આવશે,gu,Gujr,bus|when,ai_draft,test
+s125_gu,ટ્રેન બે કલાક મોડી ચાલે છે,gu,Gujr,train|late,ai_draft,test
+s126_gu,થોડું સસ્તું આપો,gu,Gujr,cheap,ai_draft,test
+s128_gu,રેલવે સ્ટેશન,gu,Gujr,station|train,ai_draft,test
+s129_gu,ટિકિટ ક્યાં મળશે,gu,Gujr,ticket,ai_draft,test
+s130_gu,બિલ આપો,gu,Gujr,bill,ai_draft,test
+s132_gu,ટેક્સી,gu,Gujr,taxi,ai_draft,test
+s133_gu,બચાવો!,gu,Gujr,help,ai_draft,test
+s135_gu,કોઈ પોલીસ બોલાવો,gu,Gujr,police,ai_draft,test
+s136_gu,સિગ્નલ પાસે ડાબી બાજુ વળો,gu,Gujr,left,ai_draft,test
+s138_gu,બસ સ્ટોપ ક્યાં છે,gu,Gujr,bus,ai_draft,test
+s139_gu,આગ લાગી છે,gu,Gujr,fire,ai_draft,test
+s140_gu,કોઈ 100 નંબર પર ફોન કરો,gu,Gujr,police|call,ai_draft,test
+s142_gu,રિક્ષા બોલાવો,gu,Gujr,auto_rickshaw,ai_draft,test
+s143_gu,મને બહુ બીક લાગે છે,gu,Gujr,afraid,ai_draft,test
+s145_gu,ચોર ભાગી ગયો,gu,Gujr,thief,ai_draft,test
+s146_gu,ટિકિટ,gu,Gujr,ticket,ai_draft,test
+s148_gu,મને ડર લાગે છે,gu,Gujr,afraid,ai_draft,test
+s149_gu,હું ડરી ગયો છું,gu,Gujr,afraid,ai_draft,test
+s150_gu,સીધા જાઓ,gu,Gujr,straight,ai_draft,test
+s152_gu,હું બહુ થાકી ગયો છું,gu,Gujr,tired,ai_draft,test
+s153_gu,હું બહુ ખુશ છું,gu,Gujr,happy,ai_draft,test
+s155_gu,આભાર,gu,Gujr,thank_you,ai_draft,test
+s156_gu,ખૂબ ખૂબ આભાર!!,gu,Gujr,thank_you,ai_draft,test
+s158_gu,વરસાદ,gu,Gujr,rain,ai_draft,test
+s159_gu,માફ કરજો,gu,Gujr,sorry,ai_draft,test
+s160_gu,મારી ભૂલ,gu,Gujr,sorry,ai_draft,test
+s162_gu,"બહુ ઠંડો પવન ફૂંકાય છે, ધ્રૂજું છું",gu,Gujr,cold,ai_draft,test
+s163_gu,હા,gu,Gujr,yes,ai_draft,test
+s165_gu,માફ કરશો,gu,Gujr,sorry,ai_draft,test
+s166_gu,ગુસ્સો ન કરો,gu,Gujr,angry,ai_draft,test
+s168_gu,ના,gu,Gujr,no,ai_draft,test
+s169_gu,ફરીથી બોલો,gu,Gujr,again,ai_draft,test
+s170_gu,બહુ ખુશ છું,gu,Gujr,happy,ai_draft,test
+s172_gu,આવજો,gu,Gujr,goodbye,ai_draft,test
+s173_gu,જરા ધીમે બોલો,gu,Gujr,slow,ai_draft,test
+s175_gu,કેમ?,gu,Gujr,why,ai_draft,test
+s176_gu,એ સાંભળ,gu,Gujr,hello,ai_draft,test
+s178_gu,શુક્રિયા,gu,Gujr,thank_you,ai_draft,test
+s179_gu,નિશાળે જવું છે,gu,Gujr,school,ai_draft,test
+s180_gu,શિક્ષક,gu,Gujr,teacher,ai_draft,test
+s182_gu,હા જી,gu,Gujr,yes,ai_draft,test
+s183_gu,ચોપડી વાંચ,gu,Gujr,book|read,ai_draft,test
+s185_gu,લાઈટ જતી રહી,gu,Gujr,electricity|light,ai_draft,test
+s186_gu,નહીં,gu,Gujr,no,ai_draft,test
+s188_gu,બત્તી ગુલ થઈ ગઈ,gu,Gujr,electricity|light,ai_draft,test
+s189_gu,જરા પંખો ચાલુ કરો,gu,Gujr,fan,ai_draft,test
+s190_gu,કોણ છે,gu,Gujr,who,ai_draft,test
+s192_gu,ટીવી જો,gu,Gujr,television,ai_draft,test
+s193_gu,પરીક્ષા ક્યારે છે,gu,Gujr,exam,ai_draft,test
+s195_gu,નાહી લે,gu,Gujr,bath,ai_draft,test
+s196_gu,સાબુથી હાથ ધોઈને આવ,gu,Gujr,wash|hand,ai_draft,test
+s198_gu,બારણું બંધ કરો,gu,Gujr,door|close,ai_draft,test
+s199_gu,સૂવાનો સમય,gu,Gujr,sleep|night,ai_draft,test
+s200_gu,રવિવારે રજા છે,gu,Gujr,sunday|holiday,ai_draft,test
+s202_gu,ફોન ક્યાં મૂક્યો,gu,Gujr,mobile_phone,ai_draft,test
+s203_gu,નહાવું છે,gu,Gujr,bath,ai_draft,test
+s205_gu,હવે સૂઈ જા,gu,Gujr,sleep,ai_draft,test
+s_moved_01_gu,પતંગિયું,gu,Gujr,butterfly,ai_draft,test
+s_moved_03_gu,પતંગિયું,gu,Gujr,butterfly,ai_draft,test
+s_moved_04_gu,બિલાડી,gu,Gujr,cat,ai_draft,test
+s_moved_06_gu,બિલાડી,gu,Gujr,cat,ai_draft,test
+s_moved_07_gu,કૂતરો,gu,Gujr,dog,ai_draft,test
+s_moved_08_gu,સિંહ,gu,Gujr,lion,ai_draft,test
+s_moved_10_gu,ક્રિકેટ બેટ,gu,Gujr,cricket_bat,ai_draft,test
+s002_kn,ನನಗೆ ಬಾಯಾರಿಕೆ ಆಗಿದೆ,kn,Knda,thirsty|water,ai_draft,test
+s003_kn,"ಗಂಟಲು ಒಣಗಿದೆ, ಏನಾದರೂ ಕುಡಿಯಲು ಕೊಡಿ",kn,Knda,thirsty|water,ai_draft,test
+s005_kn,ನನಗೆ ತುಂಬಾ ಹಸಿವಾಗಿದೆ,kn,Knda,hungry,ai_draft,test
+s006_kn,ಹಸಿವಾಗ್ತಿದೆ ಕಣೋ,kn,Knda,hungry,ai_draft,test
+s008_kn,ಹಸಿವಿನಿಂದ ಸಾಯುತ್ತಿದ್ದೇನೆ,kn,Knda,hungry,ai_draft,test
+s009_kn,ವೈದ್ಯರನ್ನು ಕರೆಯಿರಿ,kn,Knda,doctor,ai_draft,test
+s010_kn,ಊಟ ಆಯ್ತಾ?,kn,Knda,food|eat,ai_draft,test
+s012_kn,ಒಬ್ಬ ಡಾಕ್ಟರನ್ನು ಕರೆಯಬಹುದಾ,kn,Knda,doctor|call,ai_draft,test
+s013_kn,ಹೊಟ್ಟೆ ತುಂಬಾ ನೋಯುತ್ತಿದೆ,kn,Knda,stomach|pain,ai_draft,test
+s015_kn,ನೀರು ಕೊಡು,kn,Knda,water,ai_draft,test
+s016_kn,ನನ್ನ ಹೊಟ್ಟೆ ನೋವು,kn,Knda,stomach|pain,ai_draft,test
+s018_kn,ಚಹಾ ಮಾಡು,kn,Knda,tea,ai_draft,test
+s019_kn,ನಿಮಗೆ ಸ್ವಲ್ಪ ಸ್ಟ್ರಾಂಗ್ ಟೀ ಮಾಡಲಾ?,kn,Knda,tea,ai_draft,test
+s020_kn,ತಲೆ ಒಡೆದು ಹೋಗುವಷ್ಟು ನೋವು,kn,Knda,headache,ai_draft,test
+s022_kn,ಮೊಟ್ಟೆ ಬುರ್ಜಿ,kn,Knda,egg,ai_draft,test
+s023_kn,ತರಕಾರಿ ತರಬೇಕು,kn,Knda,vegetable,ai_draft,test
+s025_kn,ಔಷಧಿ ಯಾವಾಗ ತೆಗೆದುಕೊಳ್ಳಬೇಕು,kn,Knda,medicine|tablet,ai_draft,test
+s026_kn,ಆಲೂಗಡ್ಡೆ,kn,Knda,potato,ai_draft,test
+s028_kn,ಶೌಚಾಲಯ ಎಲ್ಲಿದೆ,kn,Knda,toilet,ai_draft,test
+s029_kn,ಹತ್ತಿರದ ಸರ್ಕಾರಿ ಆಸ್ಪತ್ರೆ ಯಾವ ಕಡೆ,kn,Knda,hospital,ai_draft,test
+s030_kn,ಉಪ್ಪು ಕಡಿಮೆ ಇದೆ,kn,Knda,salt,ai_draft,test
+s032_kn,ನೋವಿನ ಮಾತ್ರೆ ಬೇಕು,kn,Knda,medicine|tablet,ai_draft,test
+s033_kn,ಅಮ್ಮ ಎಲ್ಲಿ,kn,Knda,mother,ai_draft,test
+s035_kn,ಅಮ್ಮ ಎಲ್ಲಿದ್ದಾರೆ,kn,Knda,mother,ai_draft,test
+s036_kn,ಅವಳು ಗರ್ಭಿಣಿ,kn,Knda,pregnant,ai_draft,test
+s038_kn,ಮಮ್ಮಿ ಎಲ್ಲಿ,kn,Knda,mother,ai_draft,test
+s039_kn,ನನ್ನ ತಮ್ಮ,kn,Knda,brother,ai_draft,test
+s040_kn,ಹುಷಾರಿಲ್ಲ,kn,Knda,sick|vomit,ai_draft,test
+s042_kn,ಅಪ್ಪ ಮನೆಯಲ್ಲಿದ್ದಾರೆ,kn,Knda,father,ai_draft,test
+s043_kn,ನನ್ನ ತಂಗಿ,kn,Knda,sister,ai_draft,test
+s045_kn,ಅಕ್ಕನ ಮದುವೆ,kn,Knda,sister|marriage,ai_draft,test
+s046_kn,ಅಣ್ಣ,kn,Knda,brother,ai_draft,test
+s048_kn,ಅಪ್ಪ,kn,Knda,father,ai_draft,test
+s049_kn,ಅಜ್ಜಿ ಬಂದರು,kn,Knda,grandmother,ai_draft,test
+s050_kn,ಅಕ್ಕ,kn,Knda,sister,ai_draft,test
+s052_kn,ನನ್ನ ಅಣ್ಣ,kn,Knda,brother,ai_draft,test
+s053_kn,ಪುಟ್ಟ ತುಂಬಾ ಹೊತ್ತಿನಿಂದ ಅಳುತ್ತಿದ್ದಾನೆ,kn,Knda,baby|child|cry,ai_draft,test
+s055_kn,ನನ್ನ ಸ್ನೇಹಿತ,kn,Knda,friend,ai_draft,test
+s056_kn,ಅಜ್ಜಿ,kn,Knda,grandmother,ai_draft,test
+s058_kn,ತಲೆ ಭಾರ ಆಗಿದೆ,kn,Knda,headache,ai_draft,test
+s059_kn,ತಲೆ ನೋಯುತ್ತಿದೆ,kn,Knda,headache|pain,ai_draft,test
+s060_kn,ಗಂಡ,kn,Knda,husband,ai_draft,test
+s062_kn,ಜ್ವರ ಇದೆ,kn,Knda,fever,ai_draft,test
+s063_kn,ನನಗೆ ಜ್ವರ ಬಂದಿದೆ,kn,Knda,fever,ai_draft,test
+s065_kn,ರೊಟ್ಟಿ ಮತ್ತು ಪಲ್ಯ,kn,Knda,roti|vegetable,ai_draft,test
+s066_kn,ಕೆಮ್ಮು ನಿಲ್ಲುತ್ತಲೇ ಇಲ್ಲ,kn,Knda,cough,ai_draft,test
+s068_kn,ತಿಂಡಿ ಸಮಯ,kn,Knda,breakfast,ai_draft,test
+s069_kn,ಮಾವಿನ ಹಣ್ಣು ತುಂಬಾ ಸಿಹಿ,kn,Knda,mango|sweet,ai_draft,test
+s070_kn,ವಾಂತಿ ಆಗ್ತಿದೆ,kn,Knda,vomit,ai_draft,test
+s072_kn,ತರಕಾರಿಗಳು,kn,Knda,vegetable,ai_draft,test
+s073_kn,ಮಳೆ ಬರುತ್ತಿದೆ,kn,Knda,rain,ai_draft,test
+s075_kn,ಔಷಧಿ ತಗೋ,kn,Knda,medicine,ai_draft,test
+s076_kn,ಜೋರು ಮಳೆ ಸುರಿಯುತ್ತಿದೆ,kn,Knda,rain,ai_draft,test
+s078_kn,ಪೆಟ್ಟಾಯಿತು,kn,Knda,injury|pain,ai_draft,test
+s079_kn,ಯಾರಾದರೂ ಡಾಕ್ಟರಿಗೆ ಫೋನ್ ಮಾಡಿ,kn,Knda,doctor|call,ai_draft,test
+s080_kn,ಹೊರಗೆ ತುಂಬಾ ಚಳಿ,kn,Knda,cold,ai_draft,test
+s082_kn,ಔಷಧಿ ಕೊಡಿ,kn,Knda,medicine,ai_draft,test
+s083_kn,ಮಳೆ ಬೀಳುತ್ತಿದೆ,kn,Knda,rain,ai_draft,test
+s085_kn,ನಾಳೆ ಸಿಗೋಣ,kn,Knda,tomorrow|meet,ai_draft,test
+s086_kn,ಬೇಗ ಆಂಬುಲೆನ್ಸ್ ಕರೆಯಿರಿ,kn,Knda,ambulance,ai_draft,test
+s088_kn,ಹಾಗಾದರೆ ನಾಳೆ ಸಿಗೋಣ,kn,Knda,tomorrow|meet,ai_draft,test
+s089_kn,ತಕ್ಷಣ ಇಲ್ಲಿಗೆ ಬಾ,kn,Knda,now|come,ai_draft,test
+s090_kn,ಸಹಾಯ ಮಾಡಿ,kn,Knda,help,ai_draft,test
+s092_kn,ಈಗಲೇ,kn,Knda,now,ai_draft,test
+s093_kn,ಆಮೇಲೆ ಮಾತಾಡೋಣ,kn,Knda,later,ai_draft,test
+s095_kn,ನಾಳೆ ಬೆಳಿಗ್ಗೆ ಮತ್ತೆ ಭೇಟಿಯಾಗೋಣ,kn,Knda,tomorrow|meet,ai_draft,test
+s096_kn,ಸಂಜೆ,kn,Knda,evening,ai_draft,test
+s098_kn,"ನೆಲ ಅಲುಗಾಡುತ್ತಿದೆ, ಭೂಕಂಪ",kn,Knda,earthquake,ai_draft,test
+s099_kn,ಇಂದು,kn,Knda,today,ai_draft,test
+s100_kn,ಸಮಯ ಎಷ್ಟು?,kn,Knda,time,ai_draft,test
+s102_kn,ಪ್ರವಾಹ ಬಂದಿದೆ,kn,Knda,flood,ai_draft,test
+s103_kn,ಸಂಜೆ ಹೊತ್ತು,kn,Knda,evening,ai_draft,test
+s105_kn,ಇದು ಎಷ್ಟು,kn,Knda,how_much|price,ai_draft,test
+s106_kn,ನಿನ್ನೆ,kn,Knda,yesterday|tomorrow,ai_draft,test
+s108_kn,ತುಂಬಾ ದುಬಾರಿ,kn,Knda,expensive,ai_draft,test
+s109_kn,ಬಹಳ ದುಬಾರಿ,kn,Knda,expensive,ai_draft,test
+s110_kn,ಇವತ್ತಿನ ದಿನ,kn,Knda,today|day,ai_draft,test
+s112_kn,ನಗದು,kn,Knda,money,ai_draft,test
+s113_kn,"ಜೇಬು ಪೂರ್ತಿ ಖಾಲಿ, ಒಂದು ರೂಪಾಯಿಯೂ ಇಲ್ಲ",kn,Knda,money,ai_draft,test
+s115_kn,ತುಂಬಾ ಬೆಲೆ,kn,Knda,expensive,ai_draft,test
+s116_kn,ಬಿಲ್ ಕಟ್ಟು,kn,Knda,bill|pay,ai_draft,test
+s118_kn,ಎಷ್ಟು ಬೆಲೆ,kn,Knda,how_much|price,ai_draft,test
+s119_kn,ಮಾರುಕಟ್ಟೆಗೆ ಹೋಗಬೇಕು,kn,Knda,market,ai_draft,test
+s120_kn,ದಿನಸಿ ಅಂಗಡಿ,kn,Knda,shop|market,ai_draft,test
+s122_kn,ತುಂಬಾ ದುಬಾರಿ ಅಣ್ಣಾ,kn,Knda,expensive,ai_draft,test
+s123_kn,ಬಸ್ ಯಾವಾಗ ಬರುತ್ತೆ,kn,Knda,bus|when,ai_draft,test
+s125_kn,ರೈಲು ಎರಡು ಗಂಟೆ ತಡವಾಗಿ ಓಡುತ್ತಿದೆ,kn,Knda,train|late,ai_draft,test
+s126_kn,ಸ್ವಲ್ಪ ಕಡಿಮೆಗೆ ಕೊಡಿ,kn,Knda,cheap,ai_draft,test
+s128_kn,ರೈಲು ನಿಲ್ದಾಣ,kn,Knda,station|train,ai_draft,test
+s129_kn,ಟಿಕೆಟ್ ಎಲ್ಲಿ ಸಿಗುತ್ತೆ,kn,Knda,ticket,ai_draft,test
+s130_kn,ಬಿಲ್ ಕೊಡಿ,kn,Knda,bill,ai_draft,test
+s132_kn,ಟ್ಯಾಕ್ಸಿ,kn,Knda,taxi,ai_draft,test
+s133_kn,ಕಾಪಾಡಿ!,kn,Knda,help,ai_draft,test
+s135_kn,ಯಾರಾದರೂ ಪೊಲೀಸರನ್ನು ಕರೆಯಿರಿ,kn,Knda,police,ai_draft,test
+s136_kn,ಸಿಗ್ನಲ್‌ನಲ್ಲಿ ಎಡಕ್ಕೆ ತಿರುಗಿ,kn,Knda,left,ai_draft,test
+s138_kn,ಬಸ್ ನಿಲ್ದಾಣ ಎಲ್ಲಿದೆ,kn,Knda,bus,ai_draft,test
+s139_kn,ಬೆಂಕಿ ಬಿದ್ದಿದೆ,kn,Knda,fire,ai_draft,test
+s140_kn,ಯಾರಾದರೂ 100ಕ್ಕೆ ಕರೆ ಮಾಡಿ,kn,Knda,police|call,ai_draft,test
+s142_kn,ಆಟೋ ಕರೆಯಿರಿ,kn,Knda,auto_rickshaw,ai_draft,test
+s143_kn,ನನಗೆ ತುಂಬಾ ಭಯ ಆಗ್ತಿದೆ,kn,Knda,afraid,ai_draft,test
+s145_kn,ಕಳ್ಳ ಓಡಿ ಹೋದ,kn,Knda,thief,ai_draft,test
+s146_kn,ಟಿಕೆಟ್,kn,Knda,ticket,ai_draft,test
+s148_kn,ನನಗೆ ಹೆದರಿಕೆ ಆಗಿದೆ,kn,Knda,afraid,ai_draft,test
+s149_kn,ನನಗೆ ಭಯವಾಗುತ್ತಿದೆ,kn,Knda,afraid,ai_draft,test
+s150_kn,ನೇರವಾಗಿ ಹೋಗಿ,kn,Knda,straight,ai_draft,test
+s152_kn,ನಾನು ತುಂಬಾ ಸುಸ್ತಾಗಿದ್ದೇನೆ,kn,Knda,tired,ai_draft,test
+s153_kn,ನಾನು ತುಂಬಾ ಖುಷಿಯಾಗಿದ್ದೇನೆ,kn,Knda,happy,ai_draft,test
+s155_kn,ಧನ್ಯವಾದಗಳು,kn,Knda,thank_you,ai_draft,test
+s156_kn,ತುಂಬಾ ತುಂಬಾ ಥ್ಯಾಂಕ್ಸ್!!,kn,Knda,thank_you,ai_draft,test
+s158_kn,ಮಳೆ,kn,Knda,rain,ai_draft,test
+s159_kn,ಕ್ಷಮಿಸಿ,kn,Knda,sorry,ai_draft,test
+s160_kn,ನನ್ನ ತಪ್ಪು,kn,Knda,sorry,ai_draft,test
+s162_kn,"ತುಂಬಾ ತಣ್ಣನೆಯ ಗಾಳಿ ಬೀಸುತ್ತಿದೆ, ನಡುಗುತ್ತಿದ್ದೇನೆ",kn,Knda,cold,ai_draft,test
+s163_kn,ಹೌದು,kn,Knda,yes,ai_draft,test
+s165_kn,ಕ್ಷಮಿಸಿಬಿಡಿ,kn,Knda,sorry,ai_draft,test
+s166_kn,ಕೋಪ ಮಾಡಿಕೊಳ್ಳಬೇಡ,kn,Knda,angry,ai_draft,test
+s168_kn,ಇಲ್ಲ,kn,Knda,no,ai_draft,test
+s169_kn,ಇನ್ನೊಮ್ಮೆ ಹೇಳು,kn,Knda,again,ai_draft,test
+s170_kn,ತುಂಬಾ ಖುಷಿ,kn,Knda,happy,ai_draft,test
+s172_kn,ಹೋಗಿ ಬರುತ್ತೇನೆ,kn,Knda,goodbye,ai_draft,test
+s173_kn,ಸ್ವಲ್ಪ ನಿಧಾನವಾಗಿ ಮಾತಾಡಿ,kn,Knda,slow,ai_draft,test
+s175_kn,ಯಾಕೆ?,kn,Knda,why,ai_draft,test
+s176_kn,ಹಾಯ್,kn,Knda,hello,ai_draft,test
+s178_kn,ವಂದನೆಗಳು,kn,Knda,thank_you,ai_draft,test
+s179_kn,ಶಾಲೆಗೆ ಹೋಗಬೇಕು,kn,Knda,school,ai_draft,test
+s180_kn,ಶಿಕ್ಷಕರು,kn,Knda,teacher,ai_draft,test
+s182_kn,ಹೌದು ಹೌದು,kn,Knda,yes,ai_draft,test
+s183_kn,ಪುಸ್ತಕ ಓದು,kn,Knda,book|read,ai_draft,test
+s185_kn,ಕರೆಂಟ್ ಹೋಯಿತು,kn,Knda,electricity|light,ai_draft,test
+s186_kn,ಬೇಡ,kn,Knda,no,ai_draft,test
+s188_kn,ದೀಪ ಆರಿ ಹೋಯಿತು,kn,Knda,electricity|light,ai_draft,test
+s189_kn,ಸ್ವಲ್ಪ ಫ್ಯಾನ್ ಹಾಕು,kn,Knda,fan,ai_draft,test
+s190_kn,ಯಾರು,kn,Knda,who,ai_draft,test
+s192_kn,ಟಿವಿ ನೋಡು,kn,Knda,television,ai_draft,test
+s193_kn,ಪರೀಕ್ಷೆ ಯಾವಾಗ,kn,Knda,exam,ai_draft,test
+s195_kn,ಸ್ನಾನ ಮಾಡು,kn,Knda,bath,ai_draft,test
+s196_kn,ಸೋಪಿನಿಂದ ಕೈ ತೊಳೆದು ಬಾ,kn,Knda,wash|hand,ai_draft,test
+s198_kn,ಬಾಗಿಲು ಮುಚ್ಚು,kn,Knda,door|close,ai_draft,test
+s199_kn,ಮಲಗುವ ಸಮಯ,kn,Knda,sleep|night,ai_draft,test
+s200_kn,ಭಾನುವಾರ ರಜೆ,kn,Knda,sunday|holiday,ai_draft,test
+s202_kn,ಫೋನ್ ಎಲ್ಲಿ ಇಟ್ಟೆ,kn,Knda,mobile_phone,ai_draft,test
+s203_kn,ಸ್ನಾನ ಮಾಡಬೇಕು,kn,Knda,bath,ai_draft,test
+s205_kn,ಈಗ ಮಲಗು,kn,Knda,sleep,ai_draft,test
+s_moved_01_kn,ಚಿಟ್ಟೆ,kn,Knda,butterfly,ai_draft,test
+s_moved_03_kn,ಚಿಟ್ಟೆ,kn,Knda,butterfly,ai_draft,test
+s_moved_04_kn,ಬೆಕ್ಕು,kn,Knda,cat,ai_draft,test
+s_moved_06_kn,ಬೆಕ್ಕು,kn,Knda,cat,ai_draft,test
+s_moved_07_kn,ನಾಯಿ,kn,Knda,dog,ai_draft,test
+s_moved_08_kn,ಸಿಂಹ,kn,Knda,lion,ai_draft,test
+s_moved_10_kn,ಕ್ರಿಕೆಟ್ ಬ್ಯಾಟ್,kn,Knda,cricket_bat,ai_draft,test
+s002_ks,مےٚ چھےٚ تریش,ks,Arab,thirsty|water,ai_draft,test
+s003_ks,ہوٚٹ چھُ ہوٚکھمُت، کینٛہہ چینہٕ خٲطرٕ دِیو,ks,Arab,thirsty|water,ai_draft,test
+s005_ks,مےٚ چھےٚ سخ بۄچھ,ks,Arab,hungry,ai_draft,test
+s006_ks,بۄچھ چھےٚ لٔجمٕژ یار,ks,Arab,hungry,ai_draft,test
+s008_ks,بۄچھہِ سٟتۍ چھُس مَران,ks,Arab,hungry,ai_draft,test
+s009_ks,ڈاکٹرس کٔرِو آلو,ks,Arab,doctor,ai_draft,test
+s010_ks,بَتہٕ کھیوٚوٕ؟,ks,Arab,food|eat,ai_draft,test
+s012_ks,کیاہ تۄہہ ہیٚکِو ڈاکٹرس آلو کٔرِتھ,ks,Arab,doctor|call,ai_draft,test
+s013_ks,یڑس منٛز چھُ سخ دود,ks,Arab,stomach|pain,ai_draft,test
+s015_ks,آب دِیو,ks,Arab,water,ai_draft,test
+s016_ks,میٲنۍ یڑ چھےٚ دَگان,ks,Arab,stomach|pain,ai_draft,test
+s018_ks,چاے بنٲوِو,ks,Arab,tea,ai_draft,test
+s019_ks,تۄہہ خٲطرٕ بنٲوٕ کینٛہہ تیز چاے؟,ks,Arab,tea,ai_draft,test
+s020_ks,کَلہٕ چھُ دودٕ سٟتۍ پھٕٹان,ks,Arab,headache,ai_draft,test
+s022_ks,ٹھولہٕ بُرجی,ks,Arab,egg,ai_draft,test
+s023_ks,سبزی چھےٚ اَنٕنۍ,ks,Arab,vegetable,ai_draft,test
+s025_ks,دَوا کر چھےٚ ہیٚنۍ,ks,Arab,medicine|tablet,ai_draft,test
+s026_ks,اَلہٕ,ks,Arab,potato,ai_draft,test
+s028_ks,بیت الخلا کتہِ چھُ,ks,Arab,toilet,ai_draft,test
+s029_ks,نزدیٖکی سرکٲری ہسپتال کُس طرف چھُ,ks,Arab,hospital,ai_draft,test
+s030_ks,نون چھُ کم,ks,Arab,salt,ai_draft,test
+s032_ks,دودٕچ گولی چھےٚ ضرورت,ks,Arab,medicine|tablet,ai_draft,test
+s033_ks,موج کتہِ چھےٚ,ks,Arab,mother,ai_draft,test
+s035_ks,مٲج کتہِ چھےٚ,ks,Arab,mother,ai_draft,test
+s036_ks,سۄ چھےٚ ماج بنَن وٲلۍ,ks,Arab,pregnant,ai_draft,test
+s038_ks,مَمی کتہِ چھےٚ,ks,Arab,mother,ai_draft,test
+s039_ks,میون بوے,ks,Arab,brother,ai_draft,test
+s040_ks,طبیعت چھےٚ خراب,ks,Arab,sick|vomit,ai_draft,test
+s042_ks,مۄل چھُ گرِ,ks,Arab,father,ai_draft,test
+s043_ks,میٲنۍ بینہِ,ks,Arab,sister,ai_draft,test
+s045_ks,بینہِ ہُند خانہٕ دٲری,ks,Arab,sister|marriage,ai_draft,test
+s046_ks,بوڈ بوے,ks,Arab,brother,ai_draft,test
+s048_ks,مۄل,ks,Arab,father,ai_draft,test
+s049_ks,ناندٕ آیہٕ,ks,Arab,grandmother,ai_draft,test
+s050_ks,بٔڑ بینہِ,ks,Arab,sister,ai_draft,test
+s052_ks,میون بوے جان,ks,Arab,brother,ai_draft,test
+s053_ks,لۄکٕٹ شُر چھُ زیادہ کالہٕ پیٚٹھ وَدان,ks,Arab,baby|child|cry,ai_draft,test
+s055_ks,میون دوس,ks,Arab,friend,ai_draft,test
+s056_ks,ناندٕ,ks,Arab,grandmother,ai_draft,test
+s058_ks,کَلہٕ چھُ گوب گوب,ks,Arab,headache,ai_draft,test
+s059_ks,کَلہٕ چھُ دَگان,ks,Arab,headache|pain,ai_draft,test
+s060_ks,خانہٕ دار,ks,Arab,husband,ai_draft,test
+s062_ks,تَپ چھُ,ks,Arab,fever,ai_draft,test
+s063_ks,مےٚ آو تَپ,ks,Arab,fever,ai_draft,test
+s065_ks,ژوٚچہِ تہٕ سبزی,ks,Arab,roti|vegetable,ai_draft,test
+s066_ks,کھۄنگ چھےٚ نہٕ رُکان,ks,Arab,cough,ai_draft,test
+s068_ks,ناشتہٕ کُک وَقت,ks,Arab,breakfast,ai_draft,test
+s069_ks,آم چھُ سخ مۄدُر,ks,Arab,mango|sweet,ai_draft,test
+s070_ks,ہیوٚنۍ چھےٚ یِوان,ks,Arab,vomit,ai_draft,test
+s072_ks,سبزیہِ,ks,Arab,vegetable,ai_draft,test
+s073_ks,روٗد چھُ پیوان,ks,Arab,rain,ai_draft,test
+s075_ks,دَوا ہیٚو,ks,Arab,medicine,ai_draft,test
+s076_ks,زورٕ روٗد چھُ پیوان,ks,Arab,rain,ai_draft,test
+s078_ks,چوٹ لٔج,ks,Arab,injury|pain,ai_draft,test
+s079_ks,کانٛہہ کٔرِو ڈاکٹر صٲبس فون,ks,Arab,doctor|call,ai_draft,test
+s080_ks,نیبر چھُ سخ شین,ks,Arab,cold,ai_draft,test
+s082_ks,دَوا دِیو,ks,Arab,medicine,ai_draft,test
+s083_ks,روٗد چھُ وَسان,ks,Arab,rain,ai_draft,test
+s085_ks,پگاہ میلو,ks,Arab,tomorrow|meet,ai_draft,test
+s086_ks,جَلدی کٔرِو ایمبولینسس آلو,ks,Arab,ambulance,ai_draft,test
+s088_ks,تیلہِ پگاہ میلو,ks,Arab,tomorrow|meet,ai_draft,test
+s089_ks,یٔزۍ یِیو یَتہِ,ks,Arab,now|come,ai_draft,test
+s090_ks,مدد کٔرِو,ks,Arab,help,ai_draft,test
+s092_ks,وۄنۍ,ks,Arab,now,ai_draft,test
+s093_ks,پتہٕ کرو کتھ,ks,Arab,later,ai_draft,test
+s095_ks,پگاہ صُبحن میلو بیٚیہِ,ks,Arab,tomorrow|meet,ai_draft,test
+s096_ks,شامس,ks,Arab,evening,ai_draft,test
+s098_ks,زمین چھےٚ ہِلان، بونچال,ks,Arab,earthquake,ai_draft,test
+s099_ks,از,ks,Arab,today,ai_draft,test
+s100_ks,کیا بجیہِ؟,ks,Arab,time,ai_draft,test
+s102_ks,سیلاب آو,ks,Arab,flood,ai_draft,test
+s103_ks,شامہٕ وَقتہٕ,ks,Arab,evening,ai_draft,test
+s105_ks,یہِ کوٚتُس چھُ,ks,Arab,how_much|price,ai_draft,test
+s106_ks,راتھ,ks,Arab,yesterday|tomorrow,ai_draft,test
+s108_ks,سخ مۄہنگ,ks,Arab,expensive,ai_draft,test
+s109_ks,واریاہ مۄہنگ,ks,Arab,expensive,ai_draft,test
+s110_ks,ازُک دۄہ,ks,Arab,today|day,ai_draft,test
+s112_ks,نَقد پونٛسہٕ,ks,Arab,money,ai_draft,test
+s113_ks,جیب چھےٚ بِلکُل خٲلۍ، اکھ رۄپیہِ تہِ چھُ نہٕ,ks,Arab,money,ai_draft,test
+s115_ks,سخ مۄہنگ,ks,Arab,expensive,ai_draft,test
+s116_ks,بِل دِیو,ks,Arab,bill|pay,ai_draft,test
+s118_ks,کوٚتُس چھُ,ks,Arab,how_much|price,ai_draft,test
+s119_ks,بازر چھُ گژھُن,ks,Arab,market,ai_draft,test
+s120_ks,کریانہٕ دُکان,ks,Arab,shop|market,ai_draft,test
+s122_ks,سخ مۄہنگ چھُ بایہٕ,ks,Arab,expensive,ai_draft,test
+s123_ks,بس کر یِیہِ,ks,Arab,bus|when,ai_draft,test
+s125_ks,ریل چھےٚ زٕ گنٹہٕ دیر پیٚٹھ,ks,Arab,train|late,ai_draft,test
+s126_ks,کینٛہہ سستہٕ دِیو,ks,Arab,cheap,ai_draft,test
+s128_ks,ریلوے سٹیشن,ks,Arab,station|train,ai_draft,test
+s129_ks,ٹکٹ کتہِ میلہِ,ks,Arab,ticket,ai_draft,test
+s130_ks,بِل دِیو,ks,Arab,bill,ai_draft,test
+s132_ks,ٹیکسی,ks,Arab,taxi,ai_draft,test
+s133_ks,بچٲوِو!,ks,Arab,help,ai_draft,test
+s135_ks,کانٛہہ کٔرِو پولیسس آلو,ks,Arab,police,ai_draft,test
+s136_ks,سِگنلس پیٚٹھ کھوٚوُر پاسہٕ پھیٚرِو,ks,Arab,left,ai_draft,test
+s138_ks,بس سٹاپ کتہِ چھُ,ks,Arab,bus,ai_draft,test
+s139_ks,نار لوٚگ,ks,Arab,fire,ai_draft,test
+s140_ks,کانٛہہ کٔرِو 100 نمبرس فون,ks,Arab,police|call,ai_draft,test
+s142_ks,آٹو کٔرِو آلو,ks,Arab,auto_rickshaw,ai_draft,test
+s143_ks,مےٚ چھُ سخ کھوژ لگان,ks,Arab,afraid,ai_draft,test
+s145_ks,ژور ژول,ks,Arab,thief,ai_draft,test
+s146_ks,ٹکٹ,ks,Arab,ticket,ai_draft,test
+s148_ks,بہٕ چھُس کھوژمُت,ks,Arab,afraid,ai_draft,test
+s149_ks,مےٚ چھُ کھوژ لگان,ks,Arab,afraid,ai_draft,test
+s150_ks,سیود گژھِو,ks,Arab,straight,ai_draft,test
+s152_ks,بہٕ چھُس سخ تھکمُت,ks,Arab,tired,ai_draft,test
+s153_ks,بہٕ چھُس سخ خوش,ks,Arab,happy,ai_draft,test
+s155_ks,شُکریہ,ks,Arab,thank_you,ai_draft,test
+s156_ks,واریاہ واریاہ شُکریہ!!,ks,Arab,thank_you,ai_draft,test
+s158_ks,روٗد,ks,Arab,rain,ai_draft,test
+s159_ks,معاف کٔرِو,ks,Arab,sorry,ai_draft,test
+s160_ks,میٲنۍ غلطی,ks,Arab,sorry,ai_draft,test
+s162_ks,سخ شیٖل واو چھُ، بہٕ چھُس تھرتھران,ks,Arab,cold,ai_draft,test
+s163_ks,آ,ks,Arab,yes,ai_draft,test
+s165_ks,معٲفی,ks,Arab,sorry,ai_draft,test
+s166_ks,غُصہٕ مَہ کٔرِو,ks,Arab,angry,ai_draft,test
+s168_ks,نہ,ks,Arab,no,ai_draft,test
+s169_ks,بیٚیہِ ونِو,ks,Arab,again,ai_draft,test
+s170_ks,سخ خوش,ks,Arab,happy,ai_draft,test
+s172_ks,خدا حافظ,ks,Arab,goodbye,ai_draft,test
+s173_ks,کینٛہہ آہستہ کٔرِو کتھ,ks,Arab,slow,ai_draft,test
+s175_ks,کیازِ؟,ks,Arab,why,ai_draft,test
+s176_ks,ہیو,ks,Arab,hello,ai_draft,test
+s178_ks,مہربٲنی,ks,Arab,thank_you,ai_draft,test
+s179_ks,سکول چھُ گژھُن,ks,Arab,school,ai_draft,test
+s180_ks,وۄستاد,ks,Arab,teacher,ai_draft,test
+s182_ks,آ جی,ks,Arab,yes,ai_draft,test
+s183_ks,کتاب پٔرِو,ks,Arab,book|read,ai_draft,test
+s185_ks,بِجلی گٔیہِ,ks,Arab,electricity|light,ai_draft,test
+s186_ks,نہٕ,ks,Arab,no,ai_draft,test
+s188_ks,ٹاٹھ گٔیہِ چھیٚتۍ,ks,Arab,electricity|light,ai_draft,test
+s189_ks,پکھہٕ چلٲوِو,ks,Arab,fan,ai_draft,test
+s190_ks,کُس,ks,Arab,who,ai_draft,test
+s192_ks,ٹی وی وُچھِو,ks,Arab,television,ai_draft,test
+s193_ks,امتحان کر چھُ,ks,Arab,exam,ai_draft,test
+s195_ks,شرَن کٔرِو,ks,Arab,bath,ai_draft,test
+s196_ks,صابنہٕ سٟتۍ اتھ چھٲلِتھ یِیو,ks,Arab,wash|hand,ai_draft,test
+s198_ks,دروازٕ کٔرِو بند,ks,Arab,door|close,ai_draft,test
+s199_ks,شوٚنگنُک وَقت,ks,Arab,sleep|night,ai_draft,test
+s200_ks,آتھوارِ چھےٚ چھُٹی,ks,Arab,sunday|holiday,ai_draft,test
+s202_ks,فون کتہِ تھوو,ks,Arab,mobile_phone,ai_draft,test
+s203_ks,شرَن چھُ کَرُن,ks,Arab,bath,ai_draft,test
+s205_ks,وۄنۍ شوٚنگِو,ks,Arab,sleep,ai_draft,test
+s_moved_01_ks,پَتنگ,ks,Arab,butterfly,ai_draft,test
+s_moved_03_ks,تِتلی,ks,Arab,butterfly,ai_draft,test
+s_moved_04_ks,برٲر,ks,Arab,cat,ai_draft,test
+s_moved_06_ks,برٲر,ks,Arab,cat,ai_draft,test
+s_moved_07_ks,ہوٗن,ks,Arab,dog,ai_draft,test
+s_moved_08_ks,سہہ,ks,Arab,lion,ai_draft,test
+s_moved_10_ks,کرکٹ بیٹ,ks,Arab,cricket_bat,ai_draft,test
+s002_kok,म्हाका तान लागल्या,kok,Deva,thirsty|water,ai_draft,test
+s003_kok,"गळो सुकला, कितें तरी पियेवंक दी",kok,Deva,thirsty|water,ai_draft,test
+s005_kok,म्हाका खूब भूक लागल्या,kok,Deva,hungry,ai_draft,test
+s006_kok,भूक लागल्या रे,kok,Deva,hungry,ai_draft,test
+s008_kok,भुकेन मरतां,kok,Deva,hungry,ai_draft,test
+s009_kok,दोतोराक आपय,kok,Deva,doctor,ai_draft,test
+s010_kok,जेवलो?,kok,Deva,food|eat,ai_draft,test
+s012_kok,एका दोतोराक आपोवंक शकता,kok,Deva,doctor|call,ai_draft,test
+s013_kok,पोटांत खूब दुख्ता,kok,Deva,stomach|pain,ai_draft,test
+s015_kok,उदक दी,kok,Deva,water,ai_draft,test
+s016_kok,म्हजें पोट दुख्ता,kok,Deva,stomach|pain,ai_draft,test
+s018_kok,चा कर,kok,Deva,tea,ai_draft,test
+s019_kok,तुजे खातीर थोडो कडक चा करूं?,kok,Deva,tea,ai_draft,test
+s020_kok,तकली फुटपाचे भशेन दुख्ता,kok,Deva,headache,ai_draft,test
+s022_kok,तांतीयांची भुर्जी,kok,Deva,egg,ai_draft,test
+s023_kok,भाजी हाडूंक जाय,kok,Deva,vegetable,ai_draft,test
+s025_kok,वखद केन्ना घेवचें,kok,Deva,medicine|tablet,ai_draft,test
+s026_kok,बटाट,kok,Deva,potato,ai_draft,test
+s028_kok,शौचालय खंय आसा,kok,Deva,toilet,ai_draft,test
+s029_kok,लागीचें सरकारी हॉस्पिटल खंय वटेन,kok,Deva,hospital,ai_draft,test
+s030_kok,मीठ उणें जालां,kok,Deva,salt,ai_draft,test
+s032_kok,दुखण्याच्यो गुळयो जाय,kok,Deva,medicine|tablet,ai_draft,test
+s033_kok,आवय खंय आसा,kok,Deva,mother,ai_draft,test
+s035_kok,आई खंय आसा,kok,Deva,mother,ai_draft,test
+s036_kok,ती आवय जावपाची आसा,kok,Deva,pregnant,ai_draft,test
+s038_kok,मम्मी खंय आसा,kok,Deva,mother,ai_draft,test
+s039_kok,म्हजो भाव,kok,Deva,brother,ai_draft,test
+s040_kok,बरें दिसना,kok,Deva,sick|vomit,ai_draft,test
+s042_kok,बापूय घरा आसा,kok,Deva,father,ai_draft,test
+s043_kok,म्हजी भयण,kok,Deva,sister,ai_draft,test
+s045_kok,भयणीचें लग्न आसा,kok,Deva,sister|marriage,ai_draft,test
+s046_kok,व्हडलो भाव,kok,Deva,brother,ai_draft,test
+s048_kok,बापूय,kok,Deva,father,ai_draft,test
+s049_kok,आज्जी पावली,kok,Deva,grandmother,ai_draft,test
+s050_kok,व्हडली भयण,kok,Deva,sister,ai_draft,test
+s052_kok,म्हजो भावू,kok,Deva,brother,ai_draft,test
+s053_kok,ल्हान भुरगें खूब वेळ रडटा,kok,Deva,baby|child|cry,ai_draft,test
+s055_kok,म्हजो इश्ट,kok,Deva,friend,ai_draft,test
+s056_kok,आज्जी,kok,Deva,grandmother,ai_draft,test
+s058_kok,तकली जड जड दिसता,kok,Deva,headache,ai_draft,test
+s059_kok,तकली दुख्ता,kok,Deva,headache|pain,ai_draft,test
+s060_kok,घोव,kok,Deva,husband,ai_draft,test
+s062_kok,ताप आयला,kok,Deva,fever,ai_draft,test
+s063_kok,म्हाका ताप आसा,kok,Deva,fever,ai_draft,test
+s065_kok,भाकरी आनी भाजी,kok,Deva,roti|vegetable,ai_draft,test
+s066_kok,खोंकली थांबना,kok,Deva,cough,ai_draft,test
+s068_kok,न्हेरेचो वेळ,kok,Deva,breakfast,ai_draft,test
+s069_kok,आंबो खूब गोड आसा,kok,Deva,mango|sweet,ai_draft,test
+s070_kok,ओकारी येता,kok,Deva,vomit,ai_draft,test
+s072_kok,भाज्यो,kok,Deva,vegetable,ai_draft,test
+s073_kok,पावस पडटा,kok,Deva,rain,ai_draft,test
+s075_kok,वखद घे,kok,Deva,medicine,ai_draft,test
+s076_kok,मुसळधार पावस पडटा,kok,Deva,rain,ai_draft,test
+s078_kok,लागलां,kok,Deva,injury|pain,ai_draft,test
+s079_kok,कोणें तरी दोतोराक फोन कर,kok,Deva,doctor|call,ai_draft,test
+s080_kok,भायर खूब थंडी,kok,Deva,cold,ai_draft,test
+s082_kok,वखद दी,kok,Deva,medicine,ai_draft,test
+s083_kok,पावस येता,kok,Deva,rain,ai_draft,test
+s085_kok,फाल्यां मेळूंया,kok,Deva,tomorrow|meet,ai_draft,test
+s086_kok,बेगीन ॲम्बुलन्स आपय,kok,Deva,ambulance,ai_draft,test
+s088_kok,तर फाल्यां मेळटात,kok,Deva,tomorrow|meet,ai_draft,test
+s089_kok,आतांच हांगा ये,kok,Deva,now|come,ai_draft,test
+s090_kok,मजत कर,kok,Deva,help,ai_draft,test
+s092_kok,आतांच,kok,Deva,now,ai_draft,test
+s093_kok,मागीर उलोवंया,kok,Deva,later,ai_draft,test
+s095_kok,फाल्यां सकाळीं परत मेळूंया,kok,Deva,tomorrow|meet,ai_draft,test
+s096_kok,सांजे,kok,Deva,evening,ai_draft,test
+s098_kok,"जमीन हालता, धरणीकांप जाला",kok,Deva,earthquake,ai_draft,test
+s099_kok,आयज,kok,Deva,today,ai_draft,test
+s100_kok,आतां कितले वाजले?,kok,Deva,time,ai_draft,test
+s102_kok,हुंवार आयला,kok,Deva,flood,ai_draft,test
+s103_kok,सांजेच्या वेळार,kok,Deva,evening,ai_draft,test
+s105_kok,हें कितल्याक,kok,Deva,how_much|price,ai_draft,test
+s106_kok,काल,kok,Deva,yesterday|tomorrow,ai_draft,test
+s108_kok,खूब म्हारग,kok,Deva,expensive,ai_draft,test
+s109_kok,भोव म्हारग,kok,Deva,expensive,ai_draft,test
+s110_kok,आयजूचो दीस,kok,Deva,today|day,ai_draft,test
+s112_kok,रोख पयशे,kok,Deva,money,ai_draft,test
+s113_kok,"बोलसो पुराय रिकामो, एक रुपया लेगीत ना",kok,Deva,money,ai_draft,test
+s115_kok,चड म्हारग,kok,Deva,expensive,ai_draft,test
+s116_kok,बील भर,kok,Deva,bill|pay,ai_draft,test
+s118_kok,कितल्याक,kok,Deva,how_much|price,ai_draft,test
+s119_kok,बाजाराक वचपाचें आसा,kok,Deva,market,ai_draft,test
+s120_kok,वाणयाचें दुकान,kok,Deva,shop|market,ai_draft,test
+s122_kok,खूब म्हारग रे भावा,kok,Deva,expensive,ai_draft,test
+s123_kok,बस केन्ना येतली,kok,Deva,bus|when,ai_draft,test
+s125_kok,ट्रेन दोन वरां उशिरान धांवता,kok,Deva,train|late,ai_draft,test
+s126_kok,थोडें स्वस्त दी,kok,Deva,cheap,ai_draft,test
+s128_kok,रेल्वे स्टेशन,kok,Deva,station|train,ai_draft,test
+s129_kok,तिकेट खंय मेळटलें,kok,Deva,ticket,ai_draft,test
+s130_kok,बील दी,kok,Deva,bill,ai_draft,test
+s132_kok,टॅक्सी,kok,Deva,taxi,ai_draft,test
+s133_kok,वाचयात!,kok,Deva,help,ai_draft,test
+s135_kok,कोणें तरी पुलिसांक आपय,kok,Deva,police,ai_draft,test
+s136_kok,सिग्नलार दाव्यान वळ,kok,Deva,left,ai_draft,test
+s138_kok,बस स्टॉप खंय आसा,kok,Deva,bus,ai_draft,test
+s139_kok,उजो लागला,kok,Deva,fire,ai_draft,test
+s140_kok,कोणें तरी 100 क फोन कर,kok,Deva,police|call,ai_draft,test
+s142_kok,रिक्शा आपय,kok,Deva,auto_rickshaw,ai_draft,test
+s143_kok,म्हाका खूब भंय दिसता,kok,Deva,afraid,ai_draft,test
+s145_kok,चोर पळून गेलो,kok,Deva,thief,ai_draft,test
+s146_kok,तिकेट,kok,Deva,ticket,ai_draft,test
+s148_kok,हांव भियेल्लों,kok,Deva,afraid,ai_draft,test
+s149_kok,म्हाका भंय दिसता,kok,Deva,afraid,ai_draft,test
+s150_kok,सरळ वच,kok,Deva,straight,ai_draft,test
+s152_kok,हांव खूब थकलां,kok,Deva,tired,ai_draft,test
+s153_kok,हांव खूब खोशी आसां,kok,Deva,happy,ai_draft,test
+s155_kok,देव बरें करूं,kok,Deva,thank_you,ai_draft,test
+s156_kok,खूब खूब उपकार!!,kok,Deva,thank_you,ai_draft,test
+s158_kok,पावस,kok,Deva,rain,ai_draft,test
+s159_kok,माफ कर,kok,Deva,sorry,ai_draft,test
+s160_kok,म्हजी चूक,kok,Deva,sorry,ai_draft,test
+s162_kok,"खूब थंड वारें व्हांवता, कांपतां",kok,Deva,cold,ai_draft,test
+s163_kok,हय,kok,Deva,yes,ai_draft,test
+s165_kok,माफ करात,kok,Deva,sorry,ai_draft,test
+s166_kok,राग करूं नाका,kok,Deva,angry,ai_draft,test
+s168_kok,ना,kok,Deva,no,ai_draft,test
+s169_kok,परत सांग,kok,Deva,again,ai_draft,test
+s170_kok,खूब खोशी,kok,Deva,happy,ai_draft,test
+s172_kok,येतां,kok,Deva,goodbye,ai_draft,test
+s173_kok,मातशें हळू उलयात,kok,Deva,slow,ai_draft,test
+s175_kok,कित्याक?,kok,Deva,why,ai_draft,test
+s176_kok,ए आयक,kok,Deva,hello,ai_draft,test
+s178_kok,उपकार,kok,Deva,thank_you,ai_draft,test
+s179_kok,शाळेंत वचपाचें आसा,kok,Deva,school,ai_draft,test
+s180_kok,शिक्षक,kok,Deva,teacher,ai_draft,test
+s182_kok,हय हय,kok,Deva,yes,ai_draft,test
+s183_kok,पुस्तक वाच,kok,Deva,book|read,ai_draft,test
+s185_kok,वीज गेली,kok,Deva,electricity|light,ai_draft,test
+s186_kok,ना ना,kok,Deva,no,ai_draft,test
+s188_kok,दिवे विजले,kok,Deva,electricity|light,ai_draft,test
+s189_kok,मातशें पंखो लाव,kok,Deva,fan,ai_draft,test
+s190_kok,कोण,kok,Deva,who,ai_draft,test
+s192_kok,टीव्ही पळय,kok,Deva,television,ai_draft,test
+s193_kok,परिक्षा केन्ना,kok,Deva,exam,ai_draft,test
+s195_kok,न्हाण,kok,Deva,bath,ai_draft,test
+s196_kok,साबणान हात धुवन ये,kok,Deva,wash|hand,ai_draft,test
+s198_kok,दार बंद कर,kok,Deva,door|close,ai_draft,test
+s199_kok,न्हिदपाचो वेळ,kok,Deva,sleep|night,ai_draft,test
+s200_kok,आयतारा सुटी आसा,kok,Deva,sunday|holiday,ai_draft,test
+s202_kok,फोन खंय दवरलो,kok,Deva,mobile_phone,ai_draft,test
+s203_kok,न्हावपाचें आसा,kok,Deva,bath,ai_draft,test
+s205_kok,आतां न्हीद,kok,Deva,sleep,ai_draft,test
+s_moved_01_kok,फुलपाखरूं,kok,Deva,butterfly,ai_draft,test
+s_moved_03_kok,फुलपाखरूं,kok,Deva,butterfly,ai_draft,test
+s_moved_04_kok,मांजर,kok,Deva,cat,ai_draft,test
+s_moved_06_kok,मांजर,kok,Deva,cat,ai_draft,test
+s_moved_07_kok,कुत्रो,kok,Deva,dog,ai_draft,test
+s_moved_08_kok,शींव,kok,Deva,lion,ai_draft,test
+s_moved_10_kok,क्रिकेट बॅट,kok,Deva,cricket_bat,ai_draft,test
+s002_mai,हमरा पियास लागल अछि,mai,Deva,thirsty|water,ai_draft,test
+s003_mai,"कंठ सुखा गेल, किछु पीबय लेल दिअ",mai,Deva,thirsty|water,ai_draft,test
+s005_mai,हमरा बड्ड भूख लागल अछि,mai,Deva,hungry,ai_draft,test
+s006_mai,भूख लागल अछि यौ,mai,Deva,hungry,ai_draft,test
+s008_mai,भूखे मरि रहल छी,mai,Deva,hungry,ai_draft,test
+s009_mai,डाक्टर केँ बजाउ,mai,Deva,doctor,ai_draft,test
+s010_mai,खाना खेलहुँ?,mai,Deva,food|eat,ai_draft,test
+s012_mai,की अहाँ डाक्टर केँ बजा सकैत छी,mai,Deva,doctor|call,ai_draft,test
+s013_mai,पेट मे बड्ड दरद भ रहल अछि,mai,Deva,stomach|pain,ai_draft,test
+s015_mai,पानि दिअ ने,mai,Deva,water,ai_draft,test
+s016_mai,हमर पेट दुखा रहल अछि,mai,Deva,stomach|pain,ai_draft,test
+s018_mai,चाह बनाउ ने,mai,Deva,tea,ai_draft,test
+s019_mai,अहाँ लेल कनी कड़क चाह बना दी?,mai,Deva,tea,ai_draft,test
+s020_mai,माथ फाटि रहल अछि दरद सँ,mai,Deva,headache,ai_draft,test
+s022_mai,अंडाक भुर्जी,mai,Deva,egg,ai_draft,test
+s023_mai,तरकारी आनबाक अछि,mai,Deva,vegetable,ai_draft,test
+s025_mai,दबाइ कखन लेबाक अछि,mai,Deva,medicine|tablet,ai_draft,test
+s026_mai,अल्लू,mai,Deva,potato,ai_draft,test
+s028_mai,शौचालय कतय अछि,mai,Deva,toilet,ai_draft,test
+s029_mai,सबसँ लगक सरकारी अस्पताल कोन दिस अछि,mai,Deva,hospital,ai_draft,test
+s030_mai,नून कम अछि,mai,Deva,salt,ai_draft,test
+s032_mai,दरदक गोली चाही,mai,Deva,medicine|tablet,ai_draft,test
+s033_mai,माय कतय छथि,mai,Deva,mother,ai_draft,test
+s035_mai,माँ कतय छथि,mai,Deva,mother,ai_draft,test
+s036_mai,ओ माय बनय वाली छथि,mai,Deva,pregnant,ai_draft,test
+s038_mai,मम्मी कतय छथि,mai,Deva,mother,ai_draft,test
+s039_mai,हमर भाय,mai,Deva,brother,ai_draft,test
+s040_mai,तबियत ठीक नहि लागि रहल अछि,mai,Deva,sick|vomit,ai_draft,test
+s042_mai,बाबूजी घर पर छथि,mai,Deva,father,ai_draft,test
+s043_mai,हमर बहिन,mai,Deva,sister,ai_draft,test
+s045_mai,बहिनक बियाह अछि,mai,Deva,sister|marriage,ai_draft,test
+s046_mai,भैया,mai,Deva,brother,ai_draft,test
+s048_mai,बाबू,mai,Deva,father,ai_draft,test
+s049_mai,दादी आबि गेलीह,mai,Deva,grandmother,ai_draft,test
+s050_mai,दीदी,mai,Deva,sister,ai_draft,test
+s052_mai,हमर भैया,mai,Deva,brother,ai_draft,test
+s053_mai,छोटका कखन सँ कानि रहल अछि,mai,Deva,baby|child|cry,ai_draft,test
+s055_mai,हमर संगी,mai,Deva,friend,ai_draft,test
+s056_mai,दादी,mai,Deva,grandmother,ai_draft,test
+s058_mai,माथ भारी-भारी लागि रहल अछि,mai,Deva,headache,ai_draft,test
+s059_mai,माथ दुखा रहल अछि,mai,Deva,headache|pain,ai_draft,test
+s060_mai,पति,mai,Deva,husband,ai_draft,test
+s062_mai,बोखार अछि,mai,Deva,fever,ai_draft,test
+s063_mai,हमरा बोखार भ गेल,mai,Deva,fever,ai_draft,test
+s065_mai,रोटी आ तरकारी,mai,Deva,roti|vegetable,ai_draft,test
+s066_mai,खोखी रुकिये नहि रहल अछि,mai,Deva,cough,ai_draft,test
+s068_mai,जलखैक समय,mai,Deva,breakfast,ai_draft,test
+s069_mai,आम बड्ड मीठ अछि,mai,Deva,mango|sweet,ai_draft,test
+s070_mai,उल्टी भ रहल अछि,mai,Deva,vomit,ai_draft,test
+s072_mai,तरकारी सभ,mai,Deva,vegetable,ai_draft,test
+s073_mai,बरखा भ रहल अछि,mai,Deva,rain,ai_draft,test
+s075_mai,दबाइ खाउ,mai,Deva,medicine,ai_draft,test
+s076_mai,झमाझम बरखा भ रहल अछि,mai,Deva,rain,ai_draft,test
+s078_mai,चोट लागि गेल,mai,Deva,injury|pain,ai_draft,test
+s079_mai,कियो डाक्टर साहेब केँ फोन करू,mai,Deva,doctor|call,ai_draft,test
+s080_mai,बाहर कड़ाकाक जाड़ अछि,mai,Deva,cold,ai_draft,test
+s082_mai,दबाइ दिअ,mai,Deva,medicine,ai_draft,test
+s083_mai,बरखा पड़ि रहल अछि,mai,Deva,rain,ai_draft,test
+s085_mai,काल्हि भेंट होयत,mai,Deva,tomorrow|meet,ai_draft,test
+s086_mai,जल्दी एम्बुलेंस बजाउ,mai,Deva,ambulance,ai_draft,test
+s088_mai,तँ काल्हि भेंट होइत अछि,mai,Deva,tomorrow|meet,ai_draft,test
+s089_mai,एखने एतय आबि जाउ,mai,Deva,now|come,ai_draft,test
+s090_mai,मदति करू,mai,Deva,help,ai_draft,test
+s092_mai,एखने,mai,Deva,now,ai_draft,test
+s093_mai,बाद मे गप करब,mai,Deva,later,ai_draft,test
+s095_mai,काल्हि भोरे फेर भेंट करी,mai,Deva,tomorrow|meet,ai_draft,test
+s096_mai,साँझ मे,mai,Deva,evening,ai_draft,test
+s098_mai,"धरती डोलि रहल अछि, भूकम्प आयल",mai,Deva,earthquake,ai_draft,test
+s099_mai,आइ,mai,Deva,today,ai_draft,test
+s100_mai,कतेक बाजल?,mai,Deva,time,ai_draft,test
+s102_mai,बाढ़ि आबि गेल,mai,Deva,flood,ai_draft,test
+s103_mai,साँझ खन,mai,Deva,evening,ai_draft,test
+s105_mai,ई कतेक के अछि,mai,Deva,how_much|price,ai_draft,test
+s106_mai,काल्हि,mai,Deva,yesterday|tomorrow,ai_draft,test
+s108_mai,बड्ड महग,mai,Deva,expensive,ai_draft,test
+s109_mai,बहुत महग अछि,mai,Deva,expensive,ai_draft,test
+s110_mai,आजुक दिन,mai,Deva,today|day,ai_draft,test
+s112_mai,नकद टाका,mai,Deva,money,ai_draft,test
+s113_mai,"जेबी एकदम खाली अछि, एको टाका नहि",mai,Deva,money,ai_draft,test
+s115_mai,बड्ड महग अछि,mai,Deva,expensive,ai_draft,test
+s116_mai,बिल भरि दिअ,mai,Deva,bill|pay,ai_draft,test
+s118_mai,कतेक के अछि,mai,Deva,how_much|price,ai_draft,test
+s119_mai,बजार जेबाक अछि,mai,Deva,market,ai_draft,test
+s120_mai,किराना दोकान,mai,Deva,shop|market,ai_draft,test
+s122_mai,बड्ड महग अछि भाय,mai,Deva,expensive,ai_draft,test
+s123_mai,बस कखन आओत,mai,Deva,bus|when,ai_draft,test
+s125_mai,गाड़ी दू घंटा लेट चलि रहल अछि,mai,Deva,train|late,ai_draft,test
+s126_mai,कनी सस्ता दिअ,mai,Deva,cheap,ai_draft,test
+s128_mai,रेलवे स्टेशन,mai,Deva,station|train,ai_draft,test
+s129_mai,टिकट कतय भेटत,mai,Deva,ticket,ai_draft,test
+s130_mai,बिल दिअ,mai,Deva,bill,ai_draft,test
+s132_mai,टैक्सी,mai,Deva,taxi,ai_draft,test
+s133_mai,बचाउ!,mai,Deva,help,ai_draft,test
+s135_mai,कियो पुलिस बजाउ,mai,Deva,police,ai_draft,test
+s136_mai,सिग्नल पर बामा दिस मुड़ू,mai,Deva,left,ai_draft,test
+s138_mai,बस स्टॉप कतय अछि,mai,Deva,bus,ai_draft,test
+s139_mai,आगि लागि गेल,mai,Deva,fire,ai_draft,test
+s140_mai,कियो 100 नंबर पर फोन करू,mai,Deva,police|call,ai_draft,test
+s142_mai,ऑटो बजाउ,mai,Deva,auto_rickshaw,ai_draft,test
+s143_mai,हमरा बड्ड घबराहटि भ रहल अछि,mai,Deva,afraid,ai_draft,test
+s145_mai,चोर भागि गेल,mai,Deva,thief,ai_draft,test
+s146_mai,टिकट,mai,Deva,ticket,ai_draft,test
+s148_mai,हम डरायल छी,mai,Deva,afraid,ai_draft,test
+s149_mai,हमरा डर लागि रहल अछि,mai,Deva,afraid,ai_draft,test
+s150_mai,सोझे जाउ,mai,Deva,straight,ai_draft,test
+s152_mai,हम बड्ड थाकि गेल छी,mai,Deva,tired,ai_draft,test
+s153_mai,हम बड्ड खुश छी,mai,Deva,happy,ai_draft,test
+s155_mai,धन्यवाद,mai,Deva,thank_you,ai_draft,test
+s156_mai,बहुत-बहुत धन्यवाद!!,mai,Deva,thank_you,ai_draft,test
+s158_mai,बरखा,mai,Deva,rain,ai_draft,test
+s159_mai,माफ करू,mai,Deva,sorry,ai_draft,test
+s160_mai,हमर गलती,mai,Deva,sorry,ai_draft,test
+s162_mai,"बड्ड ठंढा हवा चलि रहल अछि, काँपि रहल छी",mai,Deva,cold,ai_draft,test
+s163_mai,हँ,mai,Deva,yes,ai_draft,test
+s165_mai,क्षमा करू,mai,Deva,sorry,ai_draft,test
+s166_mai,तमसाउ नहि,mai,Deva,angry,ai_draft,test
+s168_mai,नहि यौ,mai,Deva,no,ai_draft,test
+s169_mai,फेर सँ बाजू,mai,Deva,again,ai_draft,test
+s170_mai,बड्ड खुश छी,mai,Deva,happy,ai_draft,test
+s172_mai,विदा,mai,Deva,goodbye,ai_draft,test
+s173_mai,कनी धीरे बाजू,mai,Deva,slow,ai_draft,test
+s175_mai,किएक?,mai,Deva,why,ai_draft,test
+s176_mai,हे सुनू,mai,Deva,hello,ai_draft,test
+s178_mai,शुक्रिया,mai,Deva,thank_you,ai_draft,test
+s179_mai,स्कूल जेबाक अछि,mai,Deva,school,ai_draft,test
+s180_mai,शिक्षक,mai,Deva,teacher,ai_draft,test
+s182_mai,हँ जी,mai,Deva,yes,ai_draft,test
+s183_mai,किताब पढ़ू,mai,Deva,book|read,ai_draft,test
+s185_mai,बिजली चलि गेल,mai,Deva,electricity|light,ai_draft,test
+s186_mai,नहि,mai,Deva,no,ai_draft,test
+s188_mai,बत्ती मिझा गेल,mai,Deva,electricity|light,ai_draft,test
+s189_mai,कनी पंखा चला दिअ,mai,Deva,fan,ai_draft,test
+s190_mai,के अछि,mai,Deva,who,ai_draft,test
+s192_mai,टीवी देखू,mai,Deva,television,ai_draft,test
+s193_mai,परीक्षा कहिया अछि,mai,Deva,exam,ai_draft,test
+s195_mai,नहा लिअ,mai,Deva,bath,ai_draft,test
+s196_mai,साबुन सँ हाथ धो क आउ,mai,Deva,wash|hand,ai_draft,test
+s198_mai,केबाड़ बंद करू,mai,Deva,door|close,ai_draft,test
+s199_mai,सुतबाक समय,mai,Deva,sleep|night,ai_draft,test
+s200_mai,रवि दिन छुट्टी अछि,mai,Deva,sunday|holiday,ai_draft,test
+s202_mai,फोन कतय रखलहुँ,mai,Deva,mobile_phone,ai_draft,test
+s203_mai,नहयबाक अछि,mai,Deva,bath,ai_draft,test
+s205_mai,आब सुति रहू,mai,Deva,sleep,ai_draft,test
+s_moved_01_mai,तितली,mai,Deva,butterfly,ai_draft,test
+s_moved_03_mai,तितली,mai,Deva,butterfly,ai_draft,test
+s_moved_04_mai,बिलाड़ि,mai,Deva,cat,ai_draft,test
+s_moved_06_mai,बिल्ली,mai,Deva,cat,ai_draft,test
+s_moved_07_mai,कुकुर,mai,Deva,dog,ai_draft,test
+s_moved_08_mai,सिंह,mai,Deva,lion,ai_draft,test
+s_moved_10_mai,क्रिकेट बैट,mai,Deva,cricket_bat,ai_draft,test
+s002_ml,എനിക്ക് ദാഹിക്കുന്നു,ml,Mlym,thirsty|water,ai_draft,test
+s003_ml,"തൊണ്ട വരണ്ടു, കുടിക്കാൻ എന്തെങ്കിലും താ",ml,Mlym,thirsty|water,ai_draft,test
+s005_ml,എനിക്ക് നല്ല വിശപ്പുണ്ട്,ml,Mlym,hungry,ai_draft,test
+s006_ml,വിശക്കുന്നു ഡാ,ml,Mlym,hungry,ai_draft,test
+s008_ml,വിശന്നു ചാവുന്നു,ml,Mlym,hungry,ai_draft,test
+s009_ml,ഡോക്ടറെ വിളിക്കൂ,ml,Mlym,doctor,ai_draft,test
+s010_ml,ഭക്ഷണം കഴിച്ചോ?,ml,Mlym,food|eat,ai_draft,test
+s012_ml,ഒരു ഡോക്ടറെ വിളിക്കാമോ,ml,Mlym,doctor|call,ai_draft,test
+s013_ml,വയറ്റിൽ നല്ല വേദനയുണ്ട്,ml,Mlym,stomach|pain,ai_draft,test
+s015_ml,വെള്ളം താ,ml,Mlym,water,ai_draft,test
+s016_ml,എന്റെ വയറു വേദനിക്കുന്നു,ml,Mlym,stomach|pain,ai_draft,test
+s018_ml,ചായ ഉണ്ടാക്ക്,ml,Mlym,tea,ai_draft,test
+s019_ml,നിങ്ങൾക്ക് കുറച്ച് കടുപ്പത്തിൽ ചായ ഇടട്ടെ?,ml,Mlym,tea,ai_draft,test
+s020_ml,തല പൊട്ടുന്ന വേദന,ml,Mlym,headache,ai_draft,test
+s022_ml,മുട്ട ചിക്കിയത്,ml,Mlym,egg,ai_draft,test
+s023_ml,പച്ചക്കറി വാങ്ങണം,ml,Mlym,vegetable,ai_draft,test
+s025_ml,മരുന്ന് എപ്പോൾ കഴിക്കണം,ml,Mlym,medicine|tablet,ai_draft,test
+s026_ml,ഉരുളക്കിഴങ്ങ്,ml,Mlym,potato,ai_draft,test
+s028_ml,ശുചിമുറി എവിടെ,ml,Mlym,toilet,ai_draft,test
+s029_ml,ഏറ്റവും അടുത്തുള്ള സർക്കാർ ആശുപത്രി ഏത് വഴിക്കാണ്,ml,Mlym,hospital,ai_draft,test
+s030_ml,ഉപ്പ് കുറവാണ്,ml,Mlym,salt,ai_draft,test
+s032_ml,വേദനസംഹാരി വേണം,ml,Mlym,medicine|tablet,ai_draft,test
+s033_ml,അമ്മ എവിടെ,ml,Mlym,mother,ai_draft,test
+s035_ml,അമ്മ എവിടെയാണ്,ml,Mlym,mother,ai_draft,test
+s036_ml,അവൾ ഗർഭിണിയാണ്,ml,Mlym,pregnant,ai_draft,test
+s038_ml,മമ്മി എവിടെ,ml,Mlym,mother,ai_draft,test
+s039_ml,എന്റെ അനിയൻ,ml,Mlym,brother,ai_draft,test
+s040_ml,സുഖമില്ല,ml,Mlym,sick|vomit,ai_draft,test
+s042_ml,അച്ഛൻ വീട്ടിലുണ്ട്,ml,Mlym,father,ai_draft,test
+s043_ml,എന്റെ അനിയത്തി,ml,Mlym,sister,ai_draft,test
+s045_ml,ചേച്ചിയുടെ കല്യാണമാണ്,ml,Mlym,sister|marriage,ai_draft,test
+s046_ml,ചേട്ടൻ,ml,Mlym,brother,ai_draft,test
+s048_ml,അച്ഛൻ,ml,Mlym,father,ai_draft,test
+s049_ml,അമ്മൂമ്മ വന്നു,ml,Mlym,grandmother,ai_draft,test
+s050_ml,ചേച്ചി,ml,Mlym,sister,ai_draft,test
+s052_ml,എന്റെ ചേട്ടൻ,ml,Mlym,brother,ai_draft,test
+s053_ml,കുഞ്ഞ് കുറേ നേരമായി കരയുന്നു,ml,Mlym,baby|child|cry,ai_draft,test
+s055_ml,എന്റെ കൂട്ടുകാരൻ,ml,Mlym,friend,ai_draft,test
+s056_ml,അമ്മൂമ്മ,ml,Mlym,grandmother,ai_draft,test
+s058_ml,തലയ്ക്ക് ഭാരം പോലെ,ml,Mlym,headache,ai_draft,test
+s059_ml,തലവേദനിക്കുന്നു,ml,Mlym,headache|pain,ai_draft,test
+s060_ml,ഭർത്താവ്,ml,Mlym,husband,ai_draft,test
+s062_ml,പനിയുണ്ട്,ml,Mlym,fever,ai_draft,test
+s063_ml,എനിക്ക് പനി വന്നു,ml,Mlym,fever,ai_draft,test
+s065_ml,ചപ്പാത്തിയും കറിയും,ml,Mlym,roti|vegetable,ai_draft,test
+s066_ml,ചുമ നിൽക്കുന്നില്ല,ml,Mlym,cough,ai_draft,test
+s068_ml,പ്രഭാതഭക്ഷണ സമയം,ml,Mlym,breakfast,ai_draft,test
+s069_ml,മാമ്പഴം നല്ല മധുരമുണ്ട്,ml,Mlym,mango|sweet,ai_draft,test
+s070_ml,ഛർദ്ദിക്കുന്നു,ml,Mlym,vomit,ai_draft,test
+s072_ml,പച്ചക്കറികൾ,ml,Mlym,vegetable,ai_draft,test
+s073_ml,മഴ പെയ്യുന്നു,ml,Mlym,rain,ai_draft,test
+s075_ml,മരുന്ന് കഴിക്ക്,ml,Mlym,medicine,ai_draft,test
+s076_ml,തകർത്തു പെയ്യുന്നു,ml,Mlym,rain,ai_draft,test
+s078_ml,മുറിവേറ്റു,ml,Mlym,injury|pain,ai_draft,test
+s079_ml,ആരെങ്കിലും ഡോക്ടറെ ഫോൺ ചെയ്യൂ,ml,Mlym,doctor|call,ai_draft,test
+s080_ml,പുറത്ത് കൊടും തണുപ്പ്,ml,Mlym,cold,ai_draft,test
+s082_ml,മരുന്ന് താ,ml,Mlym,medicine,ai_draft,test
+s083_ml,മഴ പെയ്യുന്നുണ്ട്,ml,Mlym,rain,ai_draft,test
+s085_ml,നാളെ കാണാം,ml,Mlym,tomorrow|meet,ai_draft,test
+s086_ml,വേഗം ആംബുലൻസ് വിളിക്ക്,ml,Mlym,ambulance,ai_draft,test
+s088_ml,എന്നാൽ നാളെ കാണാം,ml,Mlym,tomorrow|meet,ai_draft,test
+s089_ml,ഉടനെ ഇങ്ങോട്ട് വാ,ml,Mlym,now|come,ai_draft,test
+s090_ml,സഹായിക്കൂ,ml,Mlym,help,ai_draft,test
+s092_ml,ഇപ്പോൾ തന്നെ,ml,Mlym,now,ai_draft,test
+s093_ml,പിന്നെ സംസാരിക്കാം,ml,Mlym,later,ai_draft,test
+s095_ml,നാളെ രാവിലെ വീണ്ടും കാണാം,ml,Mlym,tomorrow|meet,ai_draft,test
+s096_ml,വൈകുന്നേരം,ml,Mlym,evening,ai_draft,test
+s098_ml,"ഭൂമി കുലുങ്ങുന്നു, ഭൂകമ്പം",ml,Mlym,earthquake,ai_draft,test
+s099_ml,ഇന്ന്,ml,Mlym,today,ai_draft,test
+s100_ml,സമയം എത്രയായി?,ml,Mlym,time,ai_draft,test
+s102_ml,വെള്ളപ്പൊക്കം വന്നു,ml,Mlym,flood,ai_draft,test
+s103_ml,സന്ധ്യക്ക്,ml,Mlym,evening,ai_draft,test
+s105_ml,ഇതിന് എത്ര വില,ml,Mlym,how_much|price,ai_draft,test
+s106_ml,ഇന്നലെ,ml,Mlym,yesterday|tomorrow,ai_draft,test
+s108_ml,വളരെ കൂടിയ വില,ml,Mlym,expensive,ai_draft,test
+s109_ml,നല്ല വിലയാണ്,ml,Mlym,expensive,ai_draft,test
+s110_ml,ഇന്നത്തെ ദിവസം,ml,Mlym,today|day,ai_draft,test
+s112_ml,കാശ്,ml,Mlym,money,ai_draft,test
+s113_ml,"പോക്കറ്റ് കാലി, ഒരു രൂപ പോലുമില്ല",ml,Mlym,money,ai_draft,test
+s115_ml,വല്ലാത്ത വില,ml,Mlym,expensive,ai_draft,test
+s116_ml,ബില്ല് അടയ്ക്ക്,ml,Mlym,bill|pay,ai_draft,test
+s118_ml,എത്രയാ വില,ml,Mlym,how_much|price,ai_draft,test
+s119_ml,ചന്തയിൽ പോകണം,ml,Mlym,market,ai_draft,test
+s120_ml,പലചരക്ക് കട,ml,Mlym,shop|market,ai_draft,test
+s122_ml,ഭയങ്കര വിലയാണ് ചേട്ടാ,ml,Mlym,expensive,ai_draft,test
+s123_ml,ബസ് എപ്പോൾ വരും,ml,Mlym,bus|when,ai_draft,test
+s125_ml,ട്രെയിൻ രണ്ടു മണിക്കൂർ വൈകിയാണ് ഓടുന്നത്,ml,Mlym,train|late,ai_draft,test
+s126_ml,കുറച്ച് കുറച്ചു താ,ml,Mlym,cheap,ai_draft,test
+s128_ml,റെയിൽവേ സ്റ്റേഷൻ,ml,Mlym,station|train,ai_draft,test
+s129_ml,ടിക്കറ്റ് എവിടെ കിട്ടും,ml,Mlym,ticket,ai_draft,test
+s130_ml,ബില്ല് തരൂ,ml,Mlym,bill,ai_draft,test
+s132_ml,ടാക്സി,ml,Mlym,taxi,ai_draft,test
+s133_ml,രക്ഷിക്കണേ!,ml,Mlym,help,ai_draft,test
+s135_ml,ആരെങ്കിലും പോലീസിനെ വിളിക്ക്,ml,Mlym,police,ai_draft,test
+s136_ml,സിഗ്നലിൽ ഇടത്തോട്ട് തിരിയ്,ml,Mlym,left,ai_draft,test
+s138_ml,ബസ് സ്റ്റോപ്പ് എവിടെ,ml,Mlym,bus,ai_draft,test
+s139_ml,തീ പിടിച്ചു,ml,Mlym,fire,ai_draft,test
+s140_ml,ആരെങ്കിലും 100ൽ വിളിക്ക്,ml,Mlym,police|call,ai_draft,test
+s142_ml,ഓട്ടോ വിളിക്ക്,ml,Mlym,auto_rickshaw,ai_draft,test
+s143_ml,എനിക്ക് വല്ലാതെ പേടി തോന്നുന്നു,ml,Mlym,afraid,ai_draft,test
+s145_ml,കള്ളൻ ഓടിപ്പോയി,ml,Mlym,thief,ai_draft,test
+s146_ml,ടിക്കറ്റ്,ml,Mlym,ticket,ai_draft,test
+s148_ml,എനിക്ക് പേടിയാണ്,ml,Mlym,afraid,ai_draft,test
+s149_ml,എനിക്ക് ഭയമാകുന്നു,ml,Mlym,afraid,ai_draft,test
+s150_ml,നേരെ പോ,ml,Mlym,straight,ai_draft,test
+s152_ml,ഞാൻ നന്നായി ക്ഷീണിച്ചു,ml,Mlym,tired,ai_draft,test
+s153_ml,എനിക്ക് വളരെ സന്തോഷമുണ്ട്,ml,Mlym,happy,ai_draft,test
+s155_ml,നന്ദി,ml,Mlym,thank_you,ai_draft,test
+s156_ml,വളരെ വളരെ നന്ദി!!,ml,Mlym,thank_you,ai_draft,test
+s158_ml,മഴ,ml,Mlym,rain,ai_draft,test
+s159_ml,ക്ഷമിക്കണം,ml,Mlym,sorry,ai_draft,test
+s160_ml,എന്റെ തെറ്റാണ്,ml,Mlym,sorry,ai_draft,test
+s162_ml,"നല്ല തണുത്ത കാറ്റ്, വിറയ്ക്കുന്നു",ml,Mlym,cold,ai_draft,test
+s163_ml,അതെ,ml,Mlym,yes,ai_draft,test
+s165_ml,ക്ഷമിക്കൂ,ml,Mlym,sorry,ai_draft,test
+s166_ml,ദേഷ്യപ്പെടല്ലേ,ml,Mlym,angry,ai_draft,test
+s168_ml,ഇല്ല,ml,Mlym,no,ai_draft,test
+s169_ml,ഒന്നുകൂടി പറയൂ,ml,Mlym,again,ai_draft,test
+s170_ml,വല്ലാത്ത സന്തോഷം,ml,Mlym,happy,ai_draft,test
+s172_ml,പോട്ടെ,ml,Mlym,goodbye,ai_draft,test
+s173_ml,കുറച്ച് പതുക്കെ സംസാരിക്കൂ,ml,Mlym,slow,ai_draft,test
+s175_ml,എന്തിന്?,ml,Mlym,why,ai_draft,test
+s176_ml,ഹലോ,ml,Mlym,hello,ai_draft,test
+s178_ml,നന്ദിയുണ്ട്,ml,Mlym,thank_you,ai_draft,test
+s179_ml,സ്കൂളിൽ പോകണം,ml,Mlym,school,ai_draft,test
+s180_ml,അധ്യാപകൻ,ml,Mlym,teacher,ai_draft,test
+s182_ml,ആം,ml,Mlym,yes,ai_draft,test
+s183_ml,പുസ്തകം വായിക്ക്,ml,Mlym,book|read,ai_draft,test
+s185_ml,കറന്റ് പോയി,ml,Mlym,electricity|light,ai_draft,test
+s186_ml,വേണ്ട,ml,Mlym,no,ai_draft,test
+s188_ml,ലൈറ്റ് അണഞ്ഞു,ml,Mlym,electricity|light,ai_draft,test
+s189_ml,ഫാൻ ഒന്ന് ഇട്,ml,Mlym,fan,ai_draft,test
+s190_ml,ആരാ,ml,Mlym,who,ai_draft,test
+s192_ml,ടിവി കാണ്,ml,Mlym,television,ai_draft,test
+s193_ml,പരീക്ഷ എപ്പോഴാണ്,ml,Mlym,exam,ai_draft,test
+s195_ml,കുളിക്ക്,ml,Mlym,bath,ai_draft,test
+s196_ml,സോപ്പിട്ട് കൈ കഴുകി വാ,ml,Mlym,wash|hand,ai_draft,test
+s198_ml,വാതിൽ അടയ്ക്ക്,ml,Mlym,door|close,ai_draft,test
+s199_ml,ഉറങ്ങാനുള്ള സമയം,ml,Mlym,sleep|night,ai_draft,test
+s200_ml,ഞായറാഴ്ച അവധിയാണ്,ml,Mlym,sunday|holiday,ai_draft,test
+s202_ml,ഫോൺ എവിടെ വെച്ചു,ml,Mlym,mobile_phone,ai_draft,test
+s203_ml,കുളിക്കണം,ml,Mlym,bath,ai_draft,test
+s205_ml,ഇനി ഉറങ്ങ്,ml,Mlym,sleep,ai_draft,test
+s_moved_01_ml,പൂമ്പാറ്റ,ml,Mlym,butterfly,ai_draft,test
+s_moved_03_ml,ചിത്രശലഭം,ml,Mlym,butterfly,ai_draft,test
+s_moved_04_ml,പൂച്ച,ml,Mlym,cat,ai_draft,test
+s_moved_06_ml,പൂച്ച,ml,Mlym,cat,ai_draft,test
+s_moved_07_ml,നായ,ml,Mlym,dog,ai_draft,test
+s_moved_08_ml,സിംഹം,ml,Mlym,lion,ai_draft,test
+s_moved_10_ml,ക്രിക്കറ്റ് ബാറ്റ്,ml,Mlym,cricket_bat,ai_draft,test
+s002_mni,ꯑꯩꯍꯛ ꯏꯁꯤꯡ ꯊꯛꯄ ꯄꯝꯂꯦ,mni,Mtei,thirsty|water,ai_draft,test
+s003_mni,"ꯑꯩꯒꯤ ꯈꯥꯛ ꯀꯡꯂꯦ, ꯊꯛꯅꯕ ꯀꯔꯤ ꯑꯃꯥ ꯄꯤꯌꯨ",mni,Mtei,thirsty|water,ai_draft,test
+s005_mni,ꯑꯩꯍꯛ ꯌꯥꯝꯅ ꯆꯛ ꯂꯝꯂꯦ,mni,Mtei,hungry,ai_draft,test
+s006_mni,ꯆꯛ ꯂꯝꯂꯦ,mni,Mtei,hungry,ai_draft,test
+s008_mni,ꯆꯛ ꯂꯝꯗꯨꯅ ꯁꯤꯒꯗꯧꯔꯦ,mni,Mtei,hungry,ai_draft,test
+s009_mni,ꯗꯥꯛꯇꯔ꯭ ꯀꯧꯌꯨ,mni,Mtei,doctor,ai_draft,test
+s010_mni,ꯆꯛ ꯆꯥꯔꯕ꯭ꯔ?,mni,Mtei,food|eat,ai_draft,test
+s012_mni,ꯅꯍꯛꯅ ꯗꯥꯛꯇꯔ꯭ ꯑꯃꯥ ꯀꯧꯕ ꯉꯝꯒꯗ꯭ꯔ,mni,Mtei,doctor|call,ai_draft,test
+s013_mni,ꯄꯨꯛ ꯌꯥꯝꯅ ꯅꯥꯔꯦ,mni,Mtei,stomach|pain,ai_draft,test
+s015_mni,ꯏꯁꯤꯡ ꯄꯤꯌꯨ,mni,Mtei,water,ai_draft,test
+s016_mni,ꯑꯩꯒꯤ ꯄꯨꯛ ꯅꯥꯔꯦ,mni,Mtei,stomach|pain,ai_draft,test
+s018_mni,ꯆꯥ ꯁꯦꯝꯃꯨ,mni,Mtei,tea,ai_draft,test
+s019_mni,ꯅꯡꯒꯤ ꯗꯣꯝꯕꯥ ꯆꯥ ꯑꯃꯥ ꯁꯦꯝꯒꯗ꯭ꯔꯥ?,mni,Mtei,tea,ai_draft,test
+s020_mni,ꯀꯣꯛ ꯌꯥꯝꯅ ꯅꯥꯔꯦ,mni,Mtei,headache,ai_draft,test
+s022_mni,ꯌꯦꯔꯨꯝ ꯚꯨꯔ꯭ꯖꯤ,mni,Mtei,egg,ai_draft,test
+s023_mni,ꯃꯅ ꯃꯉꯜ ꯂꯩꯒꯗꯕꯅꯤ,mni,Mtei,vegetable,ai_draft,test
+s025_mni,ꯍꯤꯗꯛ ꯀꯗꯥꯢꯗ ꯆꯥꯒꯗꯒꯦ,mni,Mtei,medicine|tablet,ai_draft,test
+s026_mni,ꯑꯥꯂꯨ,mni,Mtei,potato,ai_draft,test
+s028_mni,ꯇꯣꯢꯂꯦꯠ ꯀꯗꯥꯢꯗ ꯂꯩ,mni,Mtei,toilet,ai_draft,test
+s029_mni,ꯈ꯭ꯋꯥꯡꯕ ꯁꯔ꯭ꯀꯥꯔ꯭ ꯍꯥꯁ꯭ꯄꯤꯇꯜ ꯀꯗꯥꯢꯗ ꯂꯩ,mni,Mtei,hospital,ai_draft,test
+s030_mni,ꯊꯨꯝ ꯍꯟꯊꯔꯦ,mni,Mtei,salt,ai_draft,test
+s032_mni,ꯅꯥꯕ ꯍꯤꯗꯛ ꯄꯝꯂꯦ,mni,Mtei,medicine|tablet,ai_draft,test
+s033_mni,ꯏꯃꯥ ꯀꯗꯥꯢꯗ ꯂꯩ,mni,Mtei,mother,ai_draft,test
+s035_mni,ꯏꯃꯥ ꯀꯗꯥꯢꯗ ꯂꯩꯕꯒꯦ,mni,Mtei,mother,ai_draft,test
+s036_mni,ꯃ ꯏꯃꯥ ꯑꯣꯢꯒꯗꯧꯔꯤ,mni,Mtei,pregnant,ai_draft,test
+s038_mni,ꯃꯃꯤ ꯀꯗꯥꯢꯗ ꯂꯩ,mni,Mtei,mother,ai_draft,test
+s039_mni,ꯑꯩꯒꯤ ꯏꯅꯑꯣꯆ,mni,Mtei,brother,ai_draft,test
+s040_mni,ꯑꯩꯍꯛ ꯐꯖꯗꯦ,mni,Mtei,sick|vomit,ai_draft,test
+s042_mni,ꯏꯄꯥ ꯌꯨꯝꯗ ꯂꯩ,mni,Mtei,father,ai_draft,test
+s043_mni,ꯑꯩꯒꯤ ꯏꯆꯅꯨꯄꯤ,mni,Mtei,sister,ai_draft,test
+s045_mni,ꯏꯆꯦꯒꯤ ꯂꯨꯍꯣꯡꯕ,mni,Mtei,sister|marriage,ai_draft,test
+s046_mni,ꯏꯆꯤꯜ,mni,Mtei,brother,ai_draft,test
+s048_mni,ꯏꯄꯥ,mni,Mtei,father,ai_draft,test
+s049_mni,ꯏꯕꯦꯟꯙꯧ ꯂꯛꯂꯦ,mni,Mtei,grandmother,ai_draft,test
+s050_mni,ꯏꯆꯦ,mni,Mtei,sister,ai_draft,test
+s052_mni,ꯑꯩꯒꯤ ꯏꯆꯤꯜ,mni,Mtei,brother,ai_draft,test
+s053_mni,ꯑꯉꯥꯡ ꯃꯆꯥ ꯃꯇꯝ ꯁꯥꯡꯅ ꯀꯞꯂꯤ,mni,Mtei,baby|child|cry,ai_draft,test
+s055_mni,ꯑꯩꯒꯤ ꯃꯔꯨꯞ,mni,Mtei,friend,ai_draft,test
+s056_mni,ꯏꯕꯦꯟꯙꯧ,mni,Mtei,grandmother,ai_draft,test
+s058_mni,ꯀꯣꯛ ꯑꯔꯨꯕ ꯑꯣꯢꯔꯦ,mni,Mtei,headache,ai_draft,test
+s059_mni,ꯀꯣꯛ ꯅꯥꯔꯦ,mni,Mtei,headache|pain,ai_draft,test
+s060_mni,ꯃꯄꯨꯔꯣꯕꯥ,mni,Mtei,husband,ai_draft,test
+s062_mni,ꯖ꯭ꯋꯔ꯭ ꯂꯩꯔꯦ,mni,Mtei,fever,ai_draft,test
+s063_mni,ꯑꯩꯍꯛ ꯖ꯭ꯋꯔ꯭ ꯂꯥꯛꯂꯦ,mni,Mtei,fever,ai_draft,test
+s065_mni,ꯔꯣꯇꯤ ꯑꯃꯁꯨꯡ ꯃꯅ,mni,Mtei,roti|vegetable,ai_draft,test
+s066_mni,ꯈꯥ ꯂꯦꯞꯠꯔꯦ,mni,Mtei,cough,ai_draft,test
+s068_mni,ꯑꯌꯨꯛ ꯆꯥꯛ ꯃꯇꯝ,mni,Mtei,breakfast,ai_draft,test
+s069_mni,ꯍꯩꯅꯧ ꯌꯥꯝꯅ ꯊꯨꯝꯃꯤ,mni,Mtei,mango|sweet,ai_draft,test
+s070_mni,ꯏꯁꯞ ꯂꯥꯛꯂꯤ,mni,Mtei,vomit,ai_draft,test
+s072_mni,ꯃꯅ ꯃꯉꯜ,mni,Mtei,vegetable,ai_draft,test
+s073_mni,ꯅꯣꯡ ꯆꯨꯔꯤ,mni,Mtei,rain,ai_draft,test
+s075_mni,ꯍꯤꯗꯛ ꯆꯥꯑꯣ,mni,Mtei,medicine,ai_draft,test
+s076_mni,ꯅꯣꯡ ꯌꯥꯝꯅ ꯆꯨꯔꯤ,mni,Mtei,rain,ai_draft,test
+s078_mni,ꯁꯣꯛꯂꯦ,mni,Mtei,injury|pain,ai_draft,test
+s079_mni,ꯀꯅꯥ ꯑꯃꯅ ꯗꯥꯛꯇꯔ꯭ꯗ ꯐꯣꯅꯦ ꯇꯧꯌꯨ,mni,Mtei,doctor|call,ai_draft,test
+s080_mni,ꯃꯥꯡꯗ ꯌꯥꯝꯅ ꯉꯑꯣꯕꯥ,mni,Mtei,cold,ai_draft,test
+s082_mni,ꯍꯤꯗꯛ ꯄꯤꯌꯨ,mni,Mtei,medicine,ai_draft,test
+s083_mni,ꯅꯣꯡ ꯇꯥꯔꯤ,mni,Mtei,rain,ai_draft,test
+s085_mni,ꯍꯌꯦꯡ ꯎꯟꯅꯁꯤ,mni,Mtei,tomorrow|meet,ai_draft,test
+s086_mni,ꯊꯨꯅ ꯑꯝꯕꯨꯂꯟꯀꯦ ꯀꯧꯌꯨ,mni,Mtei,ambulance,ai_draft,test
+s088_mni,ꯑꯗꯨ ꯑꯣꯢꯔꯒ ꯍꯌꯦꯡ ꯎꯟꯅꯁꯤ,mni,Mtei,tomorrow|meet,ai_draft,test
+s089_mni,ꯍꯧꯖꯤꯛ ꯃꯐꯝꯁꯤꯗ ꯂꯛ,mni,Mtei,now|come,ai_draft,test
+s090_mni,ꯃꯇꯦꯡ ꯄꯡꯕꯤꯌꯨ,mni,Mtei,help,ai_draft,test
+s092_mni,ꯍꯧꯖꯤꯛꯇ,mni,Mtei,now,ai_draft,test
+s093_mni,ꯃꯇꯨꯡ ꯗ ꯋ ꯉꯥꯡꯁꯤ,mni,Mtei,later,ai_draft,test
+s095_mni,ꯍꯌꯦꯡ ꯑꯌꯨꯛꯇ ꯑꯃꯨꯛ ꯎꯟꯅꯁꯤ,mni,Mtei,tomorrow|meet,ai_draft,test
+s096_mni,ꯅꯨꯡꯒꯥꯢ,mni,Mtei,evening,ai_draft,test
+s098_mni,"ꯂꯩꯃꯥꯡ ꯅꯤꯡꯈꯠꯂꯤ, ꯅꯤꯡꯈꯠ",mni,Mtei,earthquake,ai_draft,test
+s099_mni,ꯉꯁꯤ,mni,Mtei,today,ai_draft,test
+s100_mni,ꯀꯌꯥ ꯉꯥꯈ꯭ꯔꯦ?,mni,Mtei,time,ai_draft,test
+s102_mni,ꯏꯁꯤꯡ ꯇꯝꯂꯦ,mni,Mtei,flood,ai_draft,test
+s103_mni,ꯅꯨꯡꯒꯥꯢ ꯃꯇꯝ,mni,Mtei,evening,ai_draft,test
+s105_mni,ꯃꯁꯤ ꯀꯌꯥ,mni,Mtei,how_much|price,ai_draft,test
+s106_mni,ꯉꯔꯥꯡ,mni,Mtei,yesterday|tomorrow,ai_draft,test
+s108_mni,ꯌꯥꯝꯅ ꯃꯃꯜ ꯌꯥꯡ,mni,Mtei,expensive,ai_draft,test
+s109_mni,ꯃꯃꯜ ꯌꯥꯝꯅ ꯌꯥꯡ,mni,Mtei,expensive,ai_draft,test
+s110_mni,ꯉꯁꯤꯒꯤ ꯅꯨꯃꯤꯠ,mni,Mtei,today|day,ai_draft,test
+s112_mni,ꯁꯦꯜ,mni,Mtei,money,ai_draft,test
+s113_mni,ꯄꯣꯀ꯭ꯀꯦꯠ ꯑꯗ ꯁꯦꯜ ꯑꯃꯠꯇ ꯂꯩꯇꯦ,mni,Mtei,money,ai_draft,test
+s115_mni,ꯃꯃꯜ ꯌꯥꯡꯕ,mni,Mtei,expensive,ai_draft,test
+s116_mni,ꯕꯤꯜꯜ ꯄꯤꯌꯨ,mni,Mtei,bill|pay,ai_draft,test
+s118_mni,ꯃꯃꯜ ꯀꯌꯥ,mni,Mtei,how_much|price,ai_draft,test
+s119_mni,ꯀꯩꯊꯦꯜ ꯆꯠꯀꯗꯕꯅꯤ,mni,Mtei,market,ai_draft,test
+s120_mni,ꯗꯨꯀꯥꯟ,mni,Mtei,shop|market,ai_draft,test
+s122_mni,ꯃꯃꯜ ꯌꯥꯝꯅ ꯌꯥꯡ ꯏꯆꯤꯜ,mni,Mtei,expensive,ai_draft,test
+s123_mni,ꯕꯨꯁ꯭ ꯀꯔꯝꯕ ꯃꯇꯝꯗ ꯂꯥꯛꯀꯅꯤ,mni,Mtei,bus|when,ai_draft,test
+s125_mni,ꯠꯔꯥꯢꯟ ꯘꯟꯇ ꯑꯅꯤ ꯃꯅꯨꯡꯗ ꯆꯦꯜꯂꯤ,mni,Mtei,train|late,ai_draft,test
+s126_mni,ꯈꯔꯥ ꯍꯥꯏꯕꯥ ꯄꯤꯌꯨ,mni,Mtei,cheap,ai_draft,test
+s128_mni,ꯔꯦꯜ ꯁ꯭ꯇꯇꯤꯑꯣꯟ,mni,Mtei,station|train,ai_draft,test
+s129_mni,ꯇꯤꯀ꯭ꯀꯦꯠ ꯀꯗꯥꯢꯗ ꯐꯉꯅꯤ,mni,Mtei,ticket,ai_draft,test
+s130_mni,ꯕꯤꯜꯜ ꯄꯤꯌꯨ,mni,Mtei,bill,ai_draft,test
+s132_mni,ꯇꯀꯁꯤ,mni,Mtei,taxi,ai_draft,test
+s133_mni,ꯍꯤꯡꯕꯤꯌꯨ!,mni,Mtei,help,ai_draft,test
+s135_mni,ꯀꯅꯥ ꯑꯃꯅ ꯄꯣꯂꯤꯀꯦ ꯀꯧꯌꯨ,mni,Mtei,police,ai_draft,test
+s136_mni,ꯁꯤꯒ꯭ꯅꯜ ꯗ ꯑꯣꯢ ꯈꯨꯠ ꯆꯦꯜꯂꯨ,mni,Mtei,left,ai_draft,test
+s138_mni,ꯕꯨꯁ꯭ ꯁ꯭ꯇꯣꯞ ꯀꯗꯥꯢꯗ ꯂꯩ,mni,Mtei,bus,ai_draft,test
+s139_mni,ꯃꯩ ꯆꯥꯛꯂꯦ,mni,Mtei,fire,ai_draft,test
+s140_mni,ꯀꯅꯥ ꯑꯃꯅ 100 ꯗ ꯐꯣꯅꯦ ꯇꯧꯌꯨ,mni,Mtei,police|call,ai_draft,test
+s142_mni,ꯑꯎꯇꯣ ꯀꯧꯌꯨ,mni,Mtei,auto_rickshaw,ai_draft,test
+s143_mni,ꯑꯩꯍꯛ ꯌꯥꯝꯅ ꯀꯤꯔꯤ,mni,Mtei,afraid,ai_draft,test
+s145_mni,ꯍꯨꯔꯥꯟꯕꯅ ꯆꯦꯟꯅꯈ꯭ꯔꯦ,mni,Mtei,thief,ai_draft,test
+s146_mni,ꯇꯤꯀ꯭ꯀꯦꯠ,mni,Mtei,ticket,ai_draft,test
+s148_mni,ꯑꯩꯍꯛ ꯀꯤꯔꯤ,mni,Mtei,afraid,ai_draft,test
+s149_mni,ꯑꯩꯍꯛ ꯀꯤꯕ ꯌꯥꯔꯦ,mni,Mtei,afraid,ai_draft,test
+s150_mni,ꯆꯨꯝꯅ ꯆꯠꯂꯨ,mni,Mtei,straight,ai_draft,test
+s152_mni,ꯑꯩꯍꯛ ꯌꯥꯝꯅ ꯁꯣꯟꯈ꯭ꯔꯦ,mni,Mtei,tired,ai_draft,test
+s153_mni,ꯑꯩꯍꯛ ꯌꯥꯝꯅ ꯍꯔꯑꯣꯄꯦ,mni,Mtei,happy,ai_draft,test
+s155_mni,ꯊꯥꯒꯠꯆꯔꯤ,mni,Mtei,thank_you,ai_draft,test
+s156_mni,ꯌꯥꯝꯅ ꯊꯥꯒꯠꯆꯔꯤ!!,mni,Mtei,thank_you,ai_draft,test
+s158_mni,ꯅꯣꯡ,mni,Mtei,rain,ai_draft,test
+s159_mni,ꯉꯥꯛꯇꯥꯕꯤꯌꯨ,mni,Mtei,sorry,ai_draft,test
+s160_mni,ꯑꯩꯒꯤ ꯑꯥꯔꯥꯕ,mni,Mtei,sorry,ai_draft,test
+s162_mni,"ꯌꯥꯝꯅ ꯉꯑꯣꯕꯥ ꯅꯨꯡꯁꯤꯠ ꯍꯨꯠꯂꯤ, ꯑꯩꯍꯛ ꯅꯤꯔꯤ",mni,Mtei,cold,ai_draft,test
+s163_mni,ꯍꯣꯢ,mni,Mtei,yes,ai_draft,test
+s165_mni,ꯉꯥꯛꯇꯥꯕꯤꯌꯨ,mni,Mtei,sorry,ai_draft,test
+s166_mni,ꯁꯥꯒꯅꯨ,mni,Mtei,angry,ai_draft,test
+s168_mni,ꯅꯠꯇꯦ,mni,Mtei,no,ai_draft,test
+s169_mni,ꯑꯃꯨꯛ ꯍꯥꯢꯕꯤꯌꯨ,mni,Mtei,again,ai_draft,test
+s170_mni,ꯌꯥꯝꯅ ꯍꯔꯑꯣꯄꯦ,mni,Mtei,happy,ai_draft,test
+s172_mni,ꯆꯠꯂꯒꯦ,mni,Mtei,goodbye,ai_draft,test
+s173_mni,ꯈꯔꯥ ꯊꯣꯢꯅ ꯋ ꯉꯥꯡꯕꯤꯌꯨ,mni,Mtei,slow,ai_draft,test
+s175_mni,ꯀꯔꯤꯒꯤ?,mni,Mtei,why,ai_draft,test
+s176_mni,ꯍꯦꯌ꯭,mni,Mtei,hello,ai_draft,test
+s178_mni,ꯊꯥꯒꯠꯆꯔꯤ,mni,Mtei,thank_you,ai_draft,test
+s179_mni,ꯁ꯭ꯆꯨꯜ ꯆꯠꯀꯗꯕꯅꯤ,mni,Mtei,school,ai_draft,test
+s180_mni,ꯑꯣꯖꯥ,mni,Mtei,teacher,ai_draft,test
+s182_mni,ꯍꯣꯢ ꯍꯣꯢ,mni,Mtei,yes,ai_draft,test
+s183_mni,ꯂꯥꯢꯔꯤꯛ ꯄꯥꯑꯣ,mni,Mtei,book|read,ai_draft,test
+s185_mni,ꯀꯨꯔ꯭ꯔꯦꯟꯠ ꯆꯠꯈ꯭ꯔꯦ,mni,Mtei,electricity|light,ai_draft,test
+s186_mni,ꯅꯠꯇꯦ ꯅꯠꯇꯦ,mni,Mtei,no,ai_draft,test
+s188_mni,ꯃꯩ ꯃꯤꯁꯤꯟꯈ꯭ꯔꯦ,mni,Mtei,electricity|light,ai_draft,test
+s189_mni,ꯄꯟꯈꯥ ꯊꯥꯟꯕꯤꯌꯨ,mni,Mtei,fan,ai_draft,test
+s190_mni,ꯀꯅꯥꯅꯣ,mni,Mtei,who,ai_draft,test
+s192_mni,ꯠꯚ꯭ ꯌꯦꯡ,mni,Mtei,television,ai_draft,test
+s193_mni,ꯑꯦꯀꯁꯝ ꯀꯔꯝꯕ ꯃꯇꯝꯗ,mni,Mtei,exam,ai_draft,test
+s195_mni,ꯏꯔꯨ,mni,Mtei,bath,ai_draft,test
+s196_mni,ꯁꯕꯣꯟ ꯅ ꯈꯨꯠ ꯁꯦꯡꯗꯨꯅ ꯂꯛ,mni,Mtei,wash|hand,ai_draft,test
+s198_mni,ꯊꯣꯡꯖꯥꯞ ꯊꯤꯉꯨ,mni,Mtei,door|close,ai_draft,test
+s199_mni,ꯇꯨꯝꯕ ꯃꯇꯝ,mni,Mtei,sleep|night,ai_draft,test
+s200_mni,ꯅꯣꯡꯃꯥꯢꯖꯤꯡ ꯆꯨꯊꯤ,mni,Mtei,sunday|holiday,ai_draft,test
+s202_mni,ꯐꯣꯅꯦ ꯀꯗꯥꯢꯗ ꯊꯝꯂꯦ,mni,Mtei,mobile_phone,ai_draft,test
+s203_mni,ꯏꯔꯨ ꯀꯗꯕꯅꯤ,mni,Mtei,bath,ai_draft,test
+s205_mni,ꯍꯧꯖꯤꯛ ꯇꯨꯝꯃꯨ,mni,Mtei,sleep,ai_draft,test
+s_moved_01_mni,ꯇꯤꯠꯂꯤ,mni,Mtei,butterfly,ai_draft,test
+s_moved_03_mni,ꯇꯤꯠꯂꯤ,mni,Mtei,butterfly,ai_draft,test
+s_moved_04_mni,ꯍꯧꯗꯣꯡ,mni,Mtei,cat,ai_draft,test
+s_moved_06_mni,ꯍꯧꯗꯣꯡ,mni,Mtei,cat,ai_draft,test
+s_moved_07_mni,ꯍꯨꯢꯏ,mni,Mtei,dog,ai_draft,test
+s_moved_08_mni,ꯁꯤꯡꯍ,mni,Mtei,lion,ai_draft,test
+s_moved_10_mni,ꯀ꯭ꯔꯤꯀ꯭ꯀꯦꯠ ꯕꯠ,mni,Mtei,cricket_bat,ai_draft,test
+s002_ne,मलाई तिर्खा लाग्यो,ne,Deva,thirsty|water,ai_draft,test
+s003_ne,"घाँटी सुकेको छ, केही पिउन देऊ",ne,Deva,thirsty|water,ai_draft,test
+s005_ne,मलाई धेरै भोक लागेको छ,ne,Deva,hungry,ai_draft,test
+s006_ne,भोक लाग्यो यार,ne,Deva,hungry,ai_draft,test
+s008_ne,भोकले मर्न लागें,ne,Deva,hungry,ai_draft,test
+s009_ne,डाक्टरलाई बोलाउनुहोस्,ne,Deva,doctor,ai_draft,test
+s010_ne,खाना खायौ?,ne,Deva,food|eat,ai_draft,test
+s012_ne,एक जना डाक्टर बोलाउन सक्छौ,ne,Deva,doctor|call,ai_draft,test
+s013_ne,पेट धेरै दुखिरहेको छ,ne,Deva,stomach|pain,ai_draft,test
+s015_ne,पानी देऊ न,ne,Deva,water,ai_draft,test
+s016_ne,मेरो पेट दुख्यो,ne,Deva,stomach|pain,ai_draft,test
+s018_ne,चिया बनाऊ न,ne,Deva,tea,ai_draft,test
+s019_ne,तिम्रो लागि अलि कडा चिया बनाऊँ?,ne,Deva,tea,ai_draft,test
+s020_ne,टाउको फुट्ला जस्तो दुखेको छ,ne,Deva,headache,ai_draft,test
+s022_ne,अण्डा भुर्जी,ne,Deva,egg,ai_draft,test
+s023_ne,तरकारी किन्नु छ,ne,Deva,vegetable,ai_draft,test
+s025_ne,औषधि कहिले खानुपर्छ,ne,Deva,medicine|tablet,ai_draft,test
+s026_ne,आलु,ne,Deva,potato,ai_draft,test
+s028_ne,शौचालय कहाँ छ,ne,Deva,toilet,ai_draft,test
+s029_ne,सबैभन्दा नजिकको सरकारी अस्पताल कता छ,ne,Deva,hospital,ai_draft,test
+s030_ne,नुन कम भयो,ne,Deva,salt,ai_draft,test
+s032_ne,दुखाइको औषधि चाहियो,ne,Deva,medicine|tablet,ai_draft,test
+s033_ne,आमा कहाँ हुनुहुन्छ,ne,Deva,mother,ai_draft,test
+s035_ne,आमा कता हुनुहुन्छ,ne,Deva,mother,ai_draft,test
+s036_ne,उनी आमा बन्दैछिन्,ne,Deva,pregnant,ai_draft,test
+s038_ne,मम्मी कहाँ हुनुहुन्छ,ne,Deva,mother,ai_draft,test
+s039_ne,मेरो भाइ,ne,Deva,brother,ai_draft,test
+s040_ne,सन्चो छैन,ne,Deva,sick|vomit,ai_draft,test
+s042_ne,बुबा घरमा हुनुहुन्छ,ne,Deva,father,ai_draft,test
+s043_ne,मेरी बहिनी,ne,Deva,sister,ai_draft,test
+s045_ne,दिदीको बिहे छ,ne,Deva,sister|marriage,ai_draft,test
+s046_ne,दाइ,ne,Deva,brother,ai_draft,test
+s048_ne,बुबा,ne,Deva,father,ai_draft,test
+s049_ne,हजुरआमा आइपुग्नुभयो,ne,Deva,grandmother,ai_draft,test
+s050_ne,दिदी,ne,Deva,sister,ai_draft,test
+s052_ne,मेरो दाजु,ne,Deva,brother,ai_draft,test
+s053_ne,सानो कति बेरदेखि रोइरहेको छ,ne,Deva,baby|child|cry,ai_draft,test
+s055_ne,मेरो साथी,ne,Deva,friend,ai_draft,test
+s056_ne,हजुरआमा,ne,Deva,grandmother,ai_draft,test
+s058_ne,टाउको भारी भारी भएको छ,ne,Deva,headache,ai_draft,test
+s059_ne,टाउको दुख्यो,ne,Deva,headache|pain,ai_draft,test
+s060_ne,श्रीमान्,ne,Deva,husband,ai_draft,test
+s062_ne,ज्वरो आएको छ,ne,Deva,fever,ai_draft,test
+s063_ne,मलाई ज्वरो आयो,ne,Deva,fever,ai_draft,test
+s065_ne,रोटी र तरकारी,ne,Deva,roti|vegetable,ai_draft,test
+s066_ne,खोकी रोकिँदै रोकिँदैन,ne,Deva,cough,ai_draft,test
+s068_ne,बिहानको खाजाको समय,ne,Deva,breakfast,ai_draft,test
+s069_ne,आँप धेरै गुलियो छ,ne,Deva,mango|sweet,ai_draft,test
+s070_ne,बान्ता भइरहेको छ,ne,Deva,vomit,ai_draft,test
+s072_ne,तरकारीहरू,ne,Deva,vegetable,ai_draft,test
+s073_ne,पानी परिरहेको छ,ne,Deva,rain,ai_draft,test
+s075_ne,औषधि खाऊ,ne,Deva,medicine,ai_draft,test
+s076_ne,मुसलधारे पानी परिरहेको छ,ne,Deva,rain,ai_draft,test
+s078_ne,चोट लाग्यो,ne,Deva,injury|pain,ai_draft,test
+s079_ne,कोही डाक्टर साबलाई फोन गर,ne,Deva,doctor|call,ai_draft,test
+s080_ne,बाहिर कठ्याङ्ग्रिने जाडो छ,ne,Deva,cold,ai_draft,test
+s082_ne,औषधि देऊ,ne,Deva,medicine,ai_draft,test
+s083_ne,झरी परिरहेको छ,ne,Deva,rain,ai_draft,test
+s085_ne,भोलि भेटौंला,ne,Deva,tomorrow|meet,ai_draft,test
+s086_ne,छिटो एम्बुलेन्स बोलाऊ,ne,Deva,ambulance,ai_draft,test
+s088_ne,उसो भए भोलि भेटौंला,ne,Deva,tomorrow|meet,ai_draft,test
+s089_ne,अहिल्यै यहाँ आऊ,ne,Deva,now|come,ai_draft,test
+s090_ne,मद्दत गर,ne,Deva,help,ai_draft,test
+s092_ne,अहिल्यै,ne,Deva,now,ai_draft,test
+s093_ne,पछि कुरा गरौंला,ne,Deva,later,ai_draft,test
+s095_ne,भोलि बिहान फेरि भेटौं,ne,Deva,tomorrow|meet,ai_draft,test
+s096_ne,बेलुका,ne,Deva,evening,ai_draft,test
+s098_ne,"जमिन हल्लिँदैछ, भूकम्प गयो",ne,Deva,earthquake,ai_draft,test
+s099_ne,आज,ne,Deva,today,ai_draft,test
+s100_ne,कति बज्यो?,ne,Deva,time,ai_draft,test
+s102_ne,बाढी आयो,ne,Deva,flood,ai_draft,test
+s103_ne,साँझमा,ne,Deva,evening,ai_draft,test
+s105_ne,यो कतिको हो,ne,Deva,how_much|price,ai_draft,test
+s106_ne,हिजो,ne,Deva,yesterday|tomorrow,ai_draft,test
+s108_ne,धेरै महँगो,ne,Deva,expensive,ai_draft,test
+s109_ne,एकदमै महँगो छ,ne,Deva,expensive,ai_draft,test
+s110_ne,आजको दिन,ne,Deva,today|day,ai_draft,test
+s112_ne,नगद,ne,Deva,money,ai_draft,test
+s113_ne,"खल्ती पूरै खाली छ, एक रुपैयाँ पनि छैन",ne,Deva,money,ai_draft,test
+s115_ne,साह्रै महँगो,ne,Deva,expensive,ai_draft,test
+s116_ne,बिल तिर,ne,Deva,bill|pay,ai_draft,test
+s118_ne,कतिको हो,ne,Deva,how_much|price,ai_draft,test
+s119_ne,बजार जानु छ,ne,Deva,market,ai_draft,test
+s120_ne,किराना पसल,ne,Deva,shop|market,ai_draft,test
+s122_ne,धेरै महँगो छ दाइ,ne,Deva,expensive,ai_draft,test
+s123_ne,बस कहिले आउँछ,ne,Deva,bus|when,ai_draft,test
+s125_ne,रेल दुई घण्टा ढिला चलिरहेको छ,ne,Deva,train|late,ai_draft,test
+s126_ne,अलि सस्तोमा देऊ,ne,Deva,cheap,ai_draft,test
+s128_ne,रेल स्टेशन,ne,Deva,station|train,ai_draft,test
+s129_ne,टिकट कहाँ पाइन्छ,ne,Deva,ticket,ai_draft,test
+s130_ne,बिल दिनुहोस्,ne,Deva,bill,ai_draft,test
+s132_ne,ट्याक्सी,ne,Deva,taxi,ai_draft,test
+s133_ne,बचाऊ!,ne,Deva,help,ai_draft,test
+s135_ne,कोही प्रहरी बोलाऊ,ne,Deva,police,ai_draft,test
+s136_ne,सिग्नलमा बायाँ मोड,ne,Deva,left,ai_draft,test
+s138_ne,बस बिसौनी कहाँ छ,ne,Deva,bus,ai_draft,test
+s139_ne,आगो लाग्यो,ne,Deva,fire,ai_draft,test
+s140_ne,कोही 100 मा फोन गर,ne,Deva,police|call,ai_draft,test
+s142_ne,अटो बोलाऊ,ne,Deva,auto_rickshaw,ai_draft,test
+s143_ne,मलाई धेरै डर लागिरहेको छ,ne,Deva,afraid,ai_draft,test
+s145_ne,चोर भाग्यो,ne,Deva,thief,ai_draft,test
+s146_ne,टिकट,ne,Deva,ticket,ai_draft,test
+s148_ne,म डराएको छु,ne,Deva,afraid,ai_draft,test
+s149_ne,मलाई डर लाग्यो,ne,Deva,afraid,ai_draft,test
+s150_ne,सिधा जानुहोस्,ne,Deva,straight,ai_draft,test
+s152_ne,म धेरै थाकेँ,ne,Deva,tired,ai_draft,test
+s153_ne,म धेरै खुसी छु,ne,Deva,happy,ai_draft,test
+s155_ne,धन्यवाद,ne,Deva,thank_you,ai_draft,test
+s156_ne,धेरै धेरै धन्यवाद!!,ne,Deva,thank_you,ai_draft,test
+s158_ne,वर्षा,ne,Deva,rain,ai_draft,test
+s159_ne,माफ गर्नुहोस्,ne,Deva,sorry,ai_draft,test
+s160_ne,मेरो गल्ती,ne,Deva,sorry,ai_draft,test
+s162_ne,"धेरै चिसो हावा चलिरहेको छ, काँपिरहेको छु",ne,Deva,cold,ai_draft,test
+s163_ne,हो,ne,Deva,yes,ai_draft,test
+s165_ne,क्षमा गर्नुहोस्,ne,Deva,sorry,ai_draft,test
+s166_ne,रिस नगर,ne,Deva,angry,ai_draft,test
+s168_ne,होइन,ne,Deva,no,ai_draft,test
+s169_ne,फेरि भन,ne,Deva,again,ai_draft,test
+s170_ne,धेरै खुसी छु,ne,Deva,happy,ai_draft,test
+s172_ne,बिदा,ne,Deva,goodbye,ai_draft,test
+s173_ne,अलि बिस्तारै बोल्नुहोस्,ne,Deva,slow,ai_draft,test
+s175_ne,किन?,ne,Deva,why,ai_draft,test
+s176_ne,ए सुन,ne,Deva,hello,ai_draft,test
+s178_ne,धन्यवाद है,ne,Deva,thank_you,ai_draft,test
+s179_ne,स्कुल जानु छ,ne,Deva,school,ai_draft,test
+s180_ne,शिक्षक,ne,Deva,teacher,ai_draft,test
+s182_ne,हजुर,ne,Deva,yes,ai_draft,test
+s183_ne,किताब पढ,ne,Deva,book|read,ai_draft,test
+s185_ne,बत्ती गयो,ne,Deva,electricity|light,ai_draft,test
+s186_ne,अहँ,ne,Deva,no,ai_draft,test
+s188_ne,बत्ती निभ्यो,ne,Deva,electricity|light,ai_draft,test
+s189_ne,अलि पङ्खा चलाइदेऊ,ne,Deva,fan,ai_draft,test
+s190_ne,को हो,ne,Deva,who,ai_draft,test
+s192_ne,टिभी हेर,ne,Deva,television,ai_draft,test
+s193_ne,परीक्षा कहिले हो,ne,Deva,exam,ai_draft,test
+s195_ne,नुहाऊ,ne,Deva,bath,ai_draft,test
+s196_ne,साबुनले हात धोएर आऊ,ne,Deva,wash|hand,ai_draft,test
+s198_ne,ढोका बन्द गर,ne,Deva,door|close,ai_draft,test
+s199_ne,सुत्ने बेला,ne,Deva,sleep|night,ai_draft,test
+s200_ne,आइतबार बिदा छ,ne,Deva,sunday|holiday,ai_draft,test
+s202_ne,फोन कहाँ राखें,ne,Deva,mobile_phone,ai_draft,test
+s203_ne,नुहाउनु छ,ne,Deva,bath,ai_draft,test
+s205_ne,अब सुत,ne,Deva,sleep,ai_draft,test
+s_moved_01_ne,पुतली,ne,Deva,butterfly,ai_draft,test
+s_moved_03_ne,पुतली,ne,Deva,butterfly,ai_draft,test
+s_moved_04_ne,बिरालो,ne,Deva,cat,ai_draft,test
+s_moved_06_ne,बिरालो,ne,Deva,cat,ai_draft,test
+s_moved_07_ne,कुकुर,ne,Deva,dog,ai_draft,test
+s_moved_08_ne,सिंह,ne,Deva,lion,ai_draft,test
+s_moved_10_ne,क्रिकेट ब्याट,ne,Deva,cricket_bat,ai_draft,test
+s002_or,ମୋତେ ଶୋଷ ଲାଗୁଛି,or,Orya,thirsty|water,ai_draft,test
+s003_or,"ତଣ୍ଟି ଶୁଖିଗଲାଣି, କିଛି ପିଇବାକୁ ଦିଅ",or,Orya,thirsty|water,ai_draft,test
+s005_or,ମୋତେ ବହୁତ ଭୋକ ଲାଗୁଛି,or,Orya,hungry,ai_draft,test
+s006_or,ଭୋକ ଲାଗୁଛି ରେ,or,Orya,hungry,ai_draft,test
+s008_or,ଭୋକରେ ମରିଯାଉଛି,or,Orya,hungry,ai_draft,test
+s009_or,ଡାକ୍ତରଙ୍କୁ ଡାକନ୍ତୁ,or,Orya,doctor,ai_draft,test
+s010_or,ଖାଇଲ?,or,Orya,food|eat,ai_draft,test
+s012_or,ଜଣେ ଡାକ୍ତରଙ୍କୁ ଡାକିପାରିବ କି,or,Orya,doctor|call,ai_draft,test
+s013_or,ପେଟରେ ବହୁତ ଯନ୍ତ୍ରଣା ହେଉଛି,or,Orya,stomach|pain,ai_draft,test
+s015_or,ପାଣି ଦିଅ,or,Orya,water,ai_draft,test
+s016_or,ମୋ ପେଟ ବିନ୍ଧୁଛି,or,Orya,stomach|pain,ai_draft,test
+s018_or,ଚା କର,or,Orya,tea,ai_draft,test
+s019_or,ତୁମ ପାଇଁ ଟିକେ କଡ଼ା ଚା କରିବି କି?,or,Orya,tea,ai_draft,test
+s020_or,ମୁଣ୍ଡ ଫାଟିଯିବା ପରି ବିନ୍ଧା,or,Orya,headache,ai_draft,test
+s022_or,ଅଣ୍ଡା ଭୁର୍ଜି,or,Orya,egg,ai_draft,test
+s023_or,ପରିବା ଆଣିବାକୁ ପଡ଼ିବ,or,Orya,vegetable,ai_draft,test
+s025_or,ଔଷଧ କେବେ ଖାଇବାକୁ ହେବ,or,Orya,medicine|tablet,ai_draft,test
+s026_or,ଆଳୁ,or,Orya,potato,ai_draft,test
+s028_or,ଶୌଚାଳୟ କେଉଁଠି,or,Orya,toilet,ai_draft,test
+s029_or,ପାଖ ସରକାରୀ ଡାକ୍ତରଖାନା କେଉଁ ଆଡ଼େ,or,Orya,hospital,ai_draft,test
+s030_or,ଲୁଣ କମ୍ ଅଛି,or,Orya,salt,ai_draft,test
+s032_or,ଯନ୍ତ୍ରଣା ବଟିକା ଦରକାର,or,Orya,medicine|tablet,ai_draft,test
+s033_or,ମା କେଉଁଠି,or,Orya,mother,ai_draft,test
+s035_or,ବୋଉ କେଉଁଠି ଅଛି,or,Orya,mother,ai_draft,test
+s036_or,ସେ ମା ହେବାକୁ ଯାଉଛି,or,Orya,pregnant,ai_draft,test
+s038_or,ମମି କେଉଁଠି,or,Orya,mother,ai_draft,test
+s039_or,ମୋ ଭାଇ,or,Orya,brother,ai_draft,test
+s040_or,ଦେହ ଖରାପ ଲାଗୁଛି,or,Orya,sick|vomit,ai_draft,test
+s042_or,ବାପା ଘରେ ଅଛନ୍ତି,or,Orya,father,ai_draft,test
+s043_or,ମୋ ଭଉଣୀ,or,Orya,sister,ai_draft,test
+s045_or,ଭଉଣୀର ବାହାଘର,or,Orya,sister|marriage,ai_draft,test
+s046_or,ଭାଇନା,or,Orya,brother,ai_draft,test
+s048_or,ବାପା,or,Orya,father,ai_draft,test
+s049_or,ଜେଜେମା ଆସିଗଲେ,or,Orya,grandmother,ai_draft,test
+s050_or,ଅପା,or,Orya,sister,ai_draft,test
+s052_or,ମୋ ଭାଇଟି,or,Orya,brother,ai_draft,test
+s053_or,ଛୋଟଟି ବହୁତ ସମୟ ହେଲା କାନ୍ଦୁଛି,or,Orya,baby|child|cry,ai_draft,test
+s055_or,ମୋ ସାଙ୍ଗ,or,Orya,friend,ai_draft,test
+s056_or,ଜେଜେମା,or,Orya,grandmother,ai_draft,test
+s058_or,ମୁଣ୍ଡ ଭାରି ଭାରି ଲାଗୁଛି,or,Orya,headache,ai_draft,test
+s059_or,ମୁଣ୍ଡ ବିନ୍ଧୁଛି,or,Orya,headache|pain,ai_draft,test
+s060_or,ସ୍ୱାମୀ,or,Orya,husband,ai_draft,test
+s062_or,ଜ୍ୱର ହୋଇଛି,or,Orya,fever,ai_draft,test
+s063_or,ମୋତେ ଜ୍ୱର ଆସିଛି,or,Orya,fever,ai_draft,test
+s065_or,ରୁଟି ଆଉ ତରକାରୀ,or,Orya,roti|vegetable,ai_draft,test
+s066_or,କାଶ ବନ୍ଦ ହେଉନି,or,Orya,cough,ai_draft,test
+s068_or,ଜଳଖିଆ ସମୟ,or,Orya,breakfast,ai_draft,test
+s069_or,ଆମ୍ବଟି ବହୁତ ମିଠା,or,Orya,mango|sweet,ai_draft,test
+s070_or,ବାନ୍ତି ହେଉଛି,or,Orya,vomit,ai_draft,test
+s072_or,ପରିବା,or,Orya,vegetable,ai_draft,test
+s073_or,ବର୍ଷା ହେଉଛି,or,Orya,rain,ai_draft,test
+s075_or,ଔଷଧ ଖାଅ,or,Orya,medicine,ai_draft,test
+s076_or,ମୂଷଳଧାରରେ ବର୍ଷା ହେଉଛି,or,Orya,rain,ai_draft,test
+s078_or,ଆଘାତ ଲାଗିଲା,or,Orya,injury|pain,ai_draft,test
+s079_or,କେହି ଡାକ୍ତରବାବୁଙ୍କୁ ଫୋନ କର,or,Orya,doctor|call,ai_draft,test
+s080_or,ବାହାରେ ଭୀଷଣ ଶୀତ,or,Orya,cold,ai_draft,test
+s082_or,ଔଷଧ ଦିଅ,or,Orya,medicine,ai_draft,test
+s083_or,ବର୍ଷା ପଡ଼ୁଛି,or,Orya,rain,ai_draft,test
+s085_or,କାଲି ଦେଖା ହେବା,or,Orya,tomorrow|meet,ai_draft,test
+s086_or,ଶୀଘ୍ର ଆମ୍ବୁଲାନ୍ସ ଡାକ,or,Orya,ambulance,ai_draft,test
+s088_or,ତେବେ କାଲି ଦେଖା ହେବ,or,Orya,tomorrow|meet,ai_draft,test
+s089_or,ଏବେ ହିଁ ଏଠାକୁ ଆସ,or,Orya,now|come,ai_draft,test
+s090_or,ସାହାଯ୍ୟ କର,or,Orya,help,ai_draft,test
+s092_or,ଏବେ ହିଁ,or,Orya,now,ai_draft,test
+s093_or,ପରେ କଥା ହେବା,or,Orya,later,ai_draft,test
+s095_or,କାଲି ସକାଳେ ପୁଣି ଦେଖା କରିବା,or,Orya,tomorrow|meet,ai_draft,test
+s096_or,ସନ୍ଧ୍ୟାରେ,or,Orya,evening,ai_draft,test
+s098_or,"ମାଟି ଥରୁଛି, ଭୂମିକମ୍ପ ହେଉଛି",or,Orya,earthquake,ai_draft,test
+s099_or,ଆଜି,or,Orya,today,ai_draft,test
+s100_or,କେତେ ବାଜିଲା?,or,Orya,time,ai_draft,test
+s102_or,ବନ୍ୟା ଆସିଛି,or,Orya,flood,ai_draft,test
+s103_or,ସଞ୍ଜବେଳେ,or,Orya,evening,ai_draft,test
+s105_or,ଏହାର ଦାମ କେତେ,or,Orya,how_much|price,ai_draft,test
+s106_or,ଗତକାଲି,or,Orya,yesterday|tomorrow,ai_draft,test
+s108_or,ବହୁତ ଅଧିକ ଦାମ,or,Orya,expensive,ai_draft,test
+s109_or,ବହୁତ ମହଙ୍ଗା,or,Orya,expensive,ai_draft,test
+s110_or,ଆଜିର ଦିନ,or,Orya,today|day,ai_draft,test
+s112_or,ନଗଦ ଟଙ୍କା,or,Orya,money,ai_draft,test
+s113_or,"ପକେଟ ପୁରା ଖାଲି, ଗୋଟିଏ ଟଙ୍କା ବି ନାହିଁ",or,Orya,money,ai_draft,test
+s115_or,ବହୁତ ଦାମୀ,or,Orya,expensive,ai_draft,test
+s116_or,ବିଲ ଦେଇଦିଅ,or,Orya,bill|pay,ai_draft,test
+s118_or,କେତେ ଦାମ,or,Orya,how_much|price,ai_draft,test
+s119_or,ବଜାରକୁ ଯିବାକୁ ପଡ଼ିବ,or,Orya,market,ai_draft,test
+s120_or,କିରାଣା ଦୋକାନ,or,Orya,shop|market,ai_draft,test
+s122_or,ବହୁତ ମହଙ୍ଗା ଭାଇ,or,Orya,expensive,ai_draft,test
+s123_or,ବସ କେବେ ଆସିବ,or,Orya,bus|when,ai_draft,test
+s125_or,ଟ୍ରେନ ଦୁଇ ଘଣ୍ଟା ବିଳମ୍ବରେ ଚାଲିଛି,or,Orya,train|late,ai_draft,test
+s126_or,ଟିକେ ଶସ୍ତାରେ ଦିଅ,or,Orya,cheap,ai_draft,test
+s128_or,ରେଳ ଷ୍ଟେସନ,or,Orya,station|train,ai_draft,test
+s129_or,ଟିକେଟ କେଉଁଠି ମିଳିବ,or,Orya,ticket,ai_draft,test
+s130_or,ବିଲ ଦିଅନ୍ତୁ,or,Orya,bill,ai_draft,test
+s132_or,ଟ୍ୟାକ୍ସି,or,Orya,taxi,ai_draft,test
+s133_or,ବଞ୍ଚାଅ!,or,Orya,help,ai_draft,test
+s135_or,କେହି ପୋଲିସ ଡାକ,or,Orya,police,ai_draft,test
+s136_or,ସିଗନାଲରେ ବାମକୁ ବୁଲ,or,Orya,left,ai_draft,test
+s138_or,ବସ ଷ୍ଟପ କେଉଁଠି,or,Orya,bus,ai_draft,test
+s139_or,ନିଆଁ ଲାଗିଛି,or,Orya,fire,ai_draft,test
+s140_or,କେହି 100 ରେ ଫୋନ କର,or,Orya,police|call,ai_draft,test
+s142_or,ଅଟୋ ଡାକ,or,Orya,auto_rickshaw,ai_draft,test
+s143_or,ମୋତେ ବହୁତ ଡର ଲାଗୁଛି,or,Orya,afraid,ai_draft,test
+s145_or,ଚୋର ପଳାଇଗଲା,or,Orya,thief,ai_draft,test
+s146_or,ଟିକେଟ,or,Orya,ticket,ai_draft,test
+s148_or,ମୁଁ ଡରୁଛି,or,Orya,afraid,ai_draft,test
+s149_or,ମୋତେ ଭୟ ଲାଗୁଛି,or,Orya,afraid,ai_draft,test
+s150_or,ସିଧା ଯାଅ,or,Orya,straight,ai_draft,test
+s152_or,ମୁଁ ବହୁତ କ୍ଳାନ୍ତ,or,Orya,tired,ai_draft,test
+s153_or,ମୁଁ ବହୁତ ଖୁସି,or,Orya,happy,ai_draft,test
+s155_or,ଧନ୍ୟବାଦ,or,Orya,thank_you,ai_draft,test
+s156_or,ବହୁତ ବହୁତ ଧନ୍ୟବାଦ!!,or,Orya,thank_you,ai_draft,test
+s158_or,ବର୍ଷା,or,Orya,rain,ai_draft,test
+s159_or,କ୍ଷମା କରନ୍ତୁ,or,Orya,sorry,ai_draft,test
+s160_or,ମୋର ଭୁଲ,or,Orya,sorry,ai_draft,test
+s162_or,"ବହୁତ ଥଣ୍ଡା ପବନ ବହୁଛି, ଥରୁଛି",or,Orya,cold,ai_draft,test
+s163_or,ହଁ,or,Orya,yes,ai_draft,test
+s165_or,ମାଫ କରନ୍ତୁ,or,Orya,sorry,ai_draft,test
+s166_or,ରାଗ କର ନାହିଁ,or,Orya,angry,ai_draft,test
+s168_or,ନା,or,Orya,no,ai_draft,test
+s169_or,ପୁଣି କୁହ,or,Orya,again,ai_draft,test
+s170_or,ବହୁତ ଖୁସି,or,Orya,happy,ai_draft,test
+s172_or,ଆସୁଛି,or,Orya,goodbye,ai_draft,test
+s173_or,ଟିକେ ଧୀରେ କୁହନ୍ତୁ,or,Orya,slow,ai_draft,test
+s175_or,କାହିଁକି?,or,Orya,why,ai_draft,test
+s176_or,ହେ,or,Orya,hello,ai_draft,test
+s178_or,ଧନ୍ୟବାଦ ଜଣାଉଛି,or,Orya,thank_you,ai_draft,test
+s179_or,ସ୍କୁଲ ଯିବାକୁ ପଡ଼ିବ,or,Orya,school,ai_draft,test
+s180_or,ଶିକ୍ଷକ,or,Orya,teacher,ai_draft,test
+s182_or,ହଁ ହଁ,or,Orya,yes,ai_draft,test
+s183_or,ବହି ପଢ଼,or,Orya,book|read,ai_draft,test
+s185_or,କରେଣ୍ଟ ଚାଲିଗଲା,or,Orya,electricity|light,ai_draft,test
+s186_or,ନାହିଁ,or,Orya,no,ai_draft,test
+s188_or,ଆଲୁଅ ଲିଭିଗଲା,or,Orya,electricity|light,ai_draft,test
+s189_or,ଟିକେ ପଙ୍ଖା ଚଳାଇ ଦିଅ,or,Orya,fan,ai_draft,test
+s190_or,କିଏ,or,Orya,who,ai_draft,test
+s192_or,ଟିଭି ଦେଖ,or,Orya,television,ai_draft,test
+s193_or,ପରୀକ୍ଷା କେବେ,or,Orya,exam,ai_draft,test
+s195_or,ଗାଧୋଇ ପଡ଼,or,Orya,bath,ai_draft,test
+s196_or,ସାବୁନରେ ହାତ ଧୋଇ ଆସ,or,Orya,wash|hand,ai_draft,test
+s198_or,କବାଟ ବନ୍ଦ କର,or,Orya,door|close,ai_draft,test
+s199_or,ଶୋଇବା ସମୟ,or,Orya,sleep|night,ai_draft,test
+s200_or,ରବିବାର ଛୁଟି,or,Orya,sunday|holiday,ai_draft,test
+s202_or,ଫୋନ କେଉଁଠି ରଖିଲି,or,Orya,mobile_phone,ai_draft,test
+s203_or,ଗାଧୋଇବାକୁ ପଡ଼ିବ,or,Orya,bath,ai_draft,test
+s205_or,ଏବେ ଶୋଇପଡ଼,or,Orya,sleep,ai_draft,test
+s_moved_01_or,ପ୍ରଜାପତି,or,Orya,butterfly,ai_draft,test
+s_moved_03_or,ପ୍ରଜାପତି,or,Orya,butterfly,ai_draft,test
+s_moved_04_or,ବିରାଡ଼ି,or,Orya,cat,ai_draft,test
+s_moved_06_or,ବିଲେଇ,or,Orya,cat,ai_draft,test
+s_moved_07_or,କୁକୁର,or,Orya,dog,ai_draft,test
+s_moved_08_or,ସିଂହ,or,Orya,lion,ai_draft,test
+s_moved_10_or,କ୍ରିକେଟ ବ୍ୟାଟ,or,Orya,cricket_bat,ai_draft,test
+s002_pa,ਮੈਨੂੰ ਪਿਆਸ ਲੱਗੀ ਹੈ,pa,Guru,thirsty|water,ai_draft,test
+s003_pa,"ਗਲਾ ਸੁੱਕ ਗਿਆ, ਕੁਝ ਪੀਣ ਨੂੰ ਦਿਓ",pa,Guru,thirsty|water,ai_draft,test
+s005_pa,ਮੈਨੂੰ ਬਹੁਤ ਭੁੱਖ ਲੱਗੀ ਹੈ,pa,Guru,hungry,ai_draft,test
+s006_pa,ਭੁੱਖ ਲੱਗੀ ਆ ਯਾਰ,pa,Guru,hungry,ai_draft,test
+s008_pa,ਭੁੱਖ ਨਾਲ ਮਰ ਰਿਹਾ ਹਾਂ,pa,Guru,hungry,ai_draft,test
+s009_pa,ਡਾਕਟਰ ਨੂੰ ਬੁਲਾਓ,pa,Guru,doctor,ai_draft,test
+s010_pa,ਰੋਟੀ ਖਾਧੀ?,pa,Guru,food|eat,ai_draft,test
+s012_pa,ਕੀ ਤੁਸੀਂ ਡਾਕਟਰ ਨੂੰ ਬੁਲਾ ਸਕਦੇ ਹੋ,pa,Guru,doctor|call,ai_draft,test
+s013_pa,ਢਿੱਡ ਵਿੱਚ ਬਹੁਤ ਦਰਦ ਹੋ ਰਿਹਾ ਹੈ,pa,Guru,stomach|pain,ai_draft,test
+s015_pa,ਪਾਣੀ ਦਿਓ,pa,Guru,water,ai_draft,test
+s016_pa,ਮੇਰਾ ਢਿੱਡ ਦੁਖਦਾ ਹੈ,pa,Guru,stomach|pain,ai_draft,test
+s018_pa,ਚਾਹ ਬਣਾਓ,pa,Guru,tea,ai_draft,test
+s019_pa,ਤੁਹਾਡੇ ਲਈ ਥੋੜ੍ਹੀ ਕੜਕ ਚਾਹ ਬਣਾਵਾਂ?,pa,Guru,tea,ai_draft,test
+s020_pa,ਸਿਰ ਪਾਟਣ ਵਾਲਾ ਦਰਦ,pa,Guru,headache,ai_draft,test
+s022_pa,ਆਂਡੇ ਦੀ ਭੁਰਜੀ,pa,Guru,egg,ai_draft,test
+s023_pa,ਸਬਜ਼ੀ ਲਿਆਉਣੀ ਹੈ,pa,Guru,vegetable,ai_draft,test
+s025_pa,ਦਵਾਈ ਕਦੋਂ ਲੈਣੀ ਹੈ,pa,Guru,medicine|tablet,ai_draft,test
+s026_pa,ਆਲੂ,pa,Guru,potato,ai_draft,test
+s028_pa,ਪਖਾਨਾ ਕਿੱਥੇ ਹੈ,pa,Guru,toilet,ai_draft,test
+s029_pa,ਸਭ ਤੋਂ ਨੇੜੇ ਸਰਕਾਰੀ ਹਸਪਤਾਲ ਕਿਸ ਪਾਸੇ ਹੈ,pa,Guru,hospital,ai_draft,test
+s030_pa,ਲੂਣ ਘੱਟ ਹੈ,pa,Guru,salt,ai_draft,test
+s032_pa,ਦਰਦ ਦੀ ਗੋਲੀ ਚਾਹੀਦੀ ਹੈ,pa,Guru,medicine|tablet,ai_draft,test
+s033_pa,ਮਾਂ ਕਿੱਥੇ ਹੈ,pa,Guru,mother,ai_draft,test
+s035_pa,ਬੇਬੇ ਕਿੱਥੇ ਹੈ,pa,Guru,mother,ai_draft,test
+s036_pa,ਉਹ ਮਾਂ ਬਣਨ ਵਾਲੀ ਹੈ,pa,Guru,pregnant,ai_draft,test
+s038_pa,ਮੰਮੀ ਕਿੱਥੇ ਹੈ,pa,Guru,mother,ai_draft,test
+s039_pa,ਮੇਰਾ ਭਰਾ,pa,Guru,brother,ai_draft,test
+s040_pa,ਤਬੀਅਤ ਠੀਕ ਨਹੀਂ,pa,Guru,sick|vomit,ai_draft,test
+s042_pa,ਪਾਪਾ ਘਰ ਹਨ,pa,Guru,father,ai_draft,test
+s043_pa,ਮੇਰੀ ਭੈਣ,pa,Guru,sister,ai_draft,test
+s045_pa,ਭੈਣ ਦਾ ਵਿਆਹ ਹੈ,pa,Guru,sister|marriage,ai_draft,test
+s046_pa,ਵੀਰ ਜੀ,pa,Guru,brother,ai_draft,test
+s048_pa,ਪਾਪਾ,pa,Guru,father,ai_draft,test
+s049_pa,ਦਾਦੀ ਜੀ ਆ ਗਏ,pa,Guru,grandmother,ai_draft,test
+s050_pa,ਵੱਡੀ ਭੈਣ,pa,Guru,sister,ai_draft,test
+s052_pa,ਮੇਰਾ ਵੀਰ,pa,Guru,brother,ai_draft,test
+s053_pa,ਛੋਟਾ ਕਦੋਂ ਦਾ ਰੋਈ ਜਾ ਰਿਹਾ ਹੈ,pa,Guru,baby|child|cry,ai_draft,test
+s055_pa,ਮੇਰਾ ਦੋਸਤ,pa,Guru,friend,ai_draft,test
+s056_pa,ਦਾਦੀ,pa,Guru,grandmother,ai_draft,test
+s058_pa,ਸਿਰ ਭਾਰਾ ਭਾਰਾ ਲੱਗਦਾ ਹੈ,pa,Guru,headache,ai_draft,test
+s059_pa,ਸਿਰ ਦੁਖਦਾ ਹੈ,pa,Guru,headache|pain,ai_draft,test
+s060_pa,ਪਤੀ,pa,Guru,husband,ai_draft,test
+s062_pa,ਬੁਖ਼ਾਰ ਹੈ,pa,Guru,fever,ai_draft,test
+s063_pa,ਮੈਨੂੰ ਤਾਪ ਚੜ੍ਹਿਆ ਹੈ,pa,Guru,fever,ai_draft,test
+s065_pa,ਰੋਟੀ ਤੇ ਸਬਜ਼ੀ,pa,Guru,roti|vegetable,ai_draft,test
+s066_pa,ਖੰਘ ਰੁਕ ਨਹੀਂ ਰਹੀ,pa,Guru,cough,ai_draft,test
+s068_pa,ਨਾਸ਼ਤੇ ਦਾ ਵੇਲਾ,pa,Guru,breakfast,ai_draft,test
+s069_pa,ਅੰਬ ਬਹੁਤ ਮਿੱਠਾ ਹੈ,pa,Guru,mango|sweet,ai_draft,test
+s070_pa,ਉਲਟੀ ਆ ਰਹੀ ਹੈ,pa,Guru,vomit,ai_draft,test
+s072_pa,ਸਬਜ਼ੀਆਂ,pa,Guru,vegetable,ai_draft,test
+s073_pa,ਮੀਂਹ ਪੈ ਰਿਹਾ ਹੈ,pa,Guru,rain,ai_draft,test
+s075_pa,ਦਵਾਈ ਲੈ,pa,Guru,medicine,ai_draft,test
+s076_pa,ਮੋਹਲੇਧਾਰ ਮੀਂਹ ਪੈ ਰਿਹਾ,pa,Guru,rain,ai_draft,test
+s078_pa,ਸੱਟ ਲੱਗ ਗਈ,pa,Guru,injury|pain,ai_draft,test
+s079_pa,ਕੋਈ ਡਾਕਟਰ ਸਾਹਿਬ ਨੂੰ ਫ਼ੋਨ ਕਰੋ,pa,Guru,doctor|call,ai_draft,test
+s080_pa,ਬਾਹਰ ਕੜਾਕੇ ਦੀ ਠੰਢ ਹੈ,pa,Guru,cold,ai_draft,test
+s082_pa,ਦਵਾਈ ਦਿਓ,pa,Guru,medicine,ai_draft,test
+s083_pa,ਮੀਂਹ ਵਰ੍ਹ ਰਿਹਾ ਹੈ,pa,Guru,rain,ai_draft,test
+s085_pa,ਕੱਲ੍ਹ ਮਿਲਦੇ ਹਾਂ,pa,Guru,tomorrow|meet,ai_draft,test
+s086_pa,ਛੇਤੀ ਐਂਬੂਲੈਂਸ ਬੁਲਾਓ,pa,Guru,ambulance,ai_draft,test
+s088_pa,ਫਿਰ ਕੱਲ੍ਹ ਮਿਲਾਂਗੇ,pa,Guru,tomorrow|meet,ai_draft,test
+s089_pa,ਹੁਣੇ ਇੱਥੇ ਆ ਜਾਓ,pa,Guru,now|come,ai_draft,test
+s090_pa,ਮਦਦ ਕਰੋ,pa,Guru,help,ai_draft,test
+s092_pa,ਹੁਣੇ ਹੀ,pa,Guru,now,ai_draft,test
+s093_pa,ਬਾਅਦ ਵਿੱਚ ਗੱਲ ਕਰਾਂਗੇ,pa,Guru,later,ai_draft,test
+s095_pa,ਕੱਲ੍ਹ ਸਵੇਰੇ ਫਿਰ ਮਿਲੀਏ,pa,Guru,tomorrow|meet,ai_draft,test
+s096_pa,ਸ਼ਾਮ ਨੂੰ,pa,Guru,evening,ai_draft,test
+s098_pa,"ਧਰਤੀ ਹਿੱਲ ਰਹੀ ਹੈ, ਭੁਚਾਲ ਆਇਆ",pa,Guru,earthquake,ai_draft,test
+s099_pa,ਅੱਜ,pa,Guru,today,ai_draft,test
+s100_pa,ਕੀ ਟਾਈਮ ਹੋਇਆ?,pa,Guru,time,ai_draft,test
+s102_pa,ਹੜ੍ਹ ਆ ਗਿਆ,pa,Guru,flood,ai_draft,test
+s103_pa,ਸ਼ਾਮ ਵੇਲੇ,pa,Guru,evening,ai_draft,test
+s105_pa,ਇਹ ਕਿੰਨੇ ਦਾ ਹੈ,pa,Guru,how_much|price,ai_draft,test
+s106_pa,ਕੱਲ੍ਹ,pa,Guru,yesterday|tomorrow,ai_draft,test
+s108_pa,ਬਹੁਤ ਜ਼ਿਆਦਾ ਮਹਿੰਗਾ,pa,Guru,expensive,ai_draft,test
+s109_pa,ਬਹੁਤ ਮਹਿੰਗਾ ਹੈ,pa,Guru,expensive,ai_draft,test
+s110_pa,ਅੱਜ ਦਾ ਦਿਨ,pa,Guru,today|day,ai_draft,test
+s112_pa,ਨਕਦ,pa,Guru,money,ai_draft,test
+s113_pa,"ਜੇਬ ਬਿਲਕੁਲ ਖ਼ਾਲੀ ਹੈ, ਇੱਕ ਰੁਪਈਆ ਵੀ ਨਹੀਂ",pa,Guru,money,ai_draft,test
+s115_pa,ਬੜਾ ਮਹਿੰਗਾ,pa,Guru,expensive,ai_draft,test
+s116_pa,ਬਿੱਲ ਭਰ ਦਿਓ,pa,Guru,bill|pay,ai_draft,test
+s118_pa,ਕਿੰਨੇ ਦਾ ਹੈ,pa,Guru,how_much|price,ai_draft,test
+s119_pa,ਬਜ਼ਾਰ ਜਾਣਾ ਹੈ,pa,Guru,market,ai_draft,test
+s120_pa,ਕਰਿਆਨੇ ਦੀ ਦੁਕਾਨ,pa,Guru,shop|market,ai_draft,test
+s122_pa,ਬਹੁਤ ਮਹਿੰਗਾ ਹੈ ਵੀਰੇ,pa,Guru,expensive,ai_draft,test
+s123_pa,ਬੱਸ ਕਦੋਂ ਆਵੇਗੀ,pa,Guru,bus|when,ai_draft,test
+s125_pa,ਗੱਡੀ ਦੋ ਘੰਟੇ ਲੇਟ ਚੱਲ ਰਹੀ ਹੈ,pa,Guru,train|late,ai_draft,test
+s126_pa,ਥੋੜ੍ਹਾ ਸਸਤਾ ਦਿਓ,pa,Guru,cheap,ai_draft,test
+s128_pa,ਰੇਲਵੇ ਸਟੇਸ਼ਨ,pa,Guru,station|train,ai_draft,test
+s129_pa,ਟਿਕਟ ਕਿੱਥੋਂ ਮਿਲੇਗੀ,pa,Guru,ticket,ai_draft,test
+s130_pa,ਬਿੱਲ ਦੇ ਦਿਓ,pa,Guru,bill,ai_draft,test
+s132_pa,ਟੈਕਸੀ,pa,Guru,taxi,ai_draft,test
+s133_pa,ਬਚਾਓ!,pa,Guru,help,ai_draft,test
+s135_pa,ਕੋਈ ਪੁਲਿਸ ਬੁਲਾਓ,pa,Guru,police,ai_draft,test
+s136_pa,ਸਿਗਨਲ ਤੋਂ ਖੱਬੇ ਮੁੜੋ,pa,Guru,left,ai_draft,test
+s138_pa,ਬੱਸ ਅੱਡਾ ਕਿੱਥੇ ਹੈ,pa,Guru,bus,ai_draft,test
+s139_pa,ਅੱਗ ਲੱਗ ਗਈ,pa,Guru,fire,ai_draft,test
+s140_pa,ਕੋਈ 100 ਨੰਬਰ ਤੇ ਫ਼ੋਨ ਕਰੋ,pa,Guru,police|call,ai_draft,test
+s142_pa,ਆਟੋ ਬੁਲਾਓ,pa,Guru,auto_rickshaw,ai_draft,test
+s143_pa,ਮੈਨੂੰ ਬਹੁਤ ਘਬਰਾਹਟ ਹੋ ਰਹੀ ਹੈ,pa,Guru,afraid,ai_draft,test
+s145_pa,ਚੋਰ ਭੱਜ ਗਿਆ,pa,Guru,thief,ai_draft,test
+s146_pa,ਟਿਕਟ,pa,Guru,ticket,ai_draft,test
+s148_pa,ਮੈਂ ਡਰਿਆ ਹੋਇਆ ਹਾਂ,pa,Guru,afraid,ai_draft,test
+s149_pa,ਮੈਨੂੰ ਡਰ ਲੱਗ ਰਿਹਾ ਹੈ,pa,Guru,afraid,ai_draft,test
+s150_pa,ਸਿੱਧੇ ਜਾਓ,pa,Guru,straight,ai_draft,test
+s152_pa,ਮੈਂ ਬਹੁਤ ਥੱਕ ਗਿਆ ਹਾਂ,pa,Guru,tired,ai_draft,test
+s153_pa,ਮੈਂ ਬਹੁਤ ਖ਼ੁਸ਼ ਹਾਂ,pa,Guru,happy,ai_draft,test
+s155_pa,ਧੰਨਵਾਦ,pa,Guru,thank_you,ai_draft,test
+s156_pa,ਬਹੁਤ ਬਹੁਤ ਸ਼ੁਕਰੀਆ!!,pa,Guru,thank_you,ai_draft,test
+s158_pa,ਮੀਂਹ,pa,Guru,rain,ai_draft,test
+s159_pa,ਮਾਫ਼ ਕਰਨਾ,pa,Guru,sorry,ai_draft,test
+s160_pa,ਮੇਰੀ ਗ਼ਲਤੀ,pa,Guru,sorry,ai_draft,test
+s162_pa,"ਬਹੁਤ ਠੰਢੀ ਹਵਾ ਚੱਲ ਰਹੀ ਹੈ, ਕੰਬ ਰਿਹਾ ਹਾਂ",pa,Guru,cold,ai_draft,test
+s163_pa,ਹਾਂ,pa,Guru,yes,ai_draft,test
+s165_pa,ਮੁਆਫ਼ ਕਰਿਓ,pa,Guru,sorry,ai_draft,test
+s166_pa,ਗੁੱਸਾ ਨਾ ਕਰੋ,pa,Guru,angry,ai_draft,test
+s168_pa,ਨਹੀਂ ਜੀ,pa,Guru,no,ai_draft,test
+s169_pa,ਫਿਰ ਤੋਂ ਬੋਲੋ,pa,Guru,again,ai_draft,test
+s170_pa,ਬਹੁਤ ਖ਼ੁਸ਼ ਹਾਂ,pa,Guru,happy,ai_draft,test
+s172_pa,ਅਲਵਿਦਾ,pa,Guru,goodbye,ai_draft,test
+s173_pa,ਜ਼ਰਾ ਹੌਲੀ ਬੋਲੋ,pa,Guru,slow,ai_draft,test
+s175_pa,ਕਿਉਂ?,pa,Guru,why,ai_draft,test
+s176_pa,ਓਏ ਹੈਲੋ,pa,Guru,hello,ai_draft,test
+s178_pa,ਸ਼ੁਕਰੀਆ,pa,Guru,thank_you,ai_draft,test
+s179_pa,ਸਕੂਲ ਜਾਣਾ ਹੈ,pa,Guru,school,ai_draft,test
+s180_pa,ਅਧਿਆਪਕ,pa,Guru,teacher,ai_draft,test
+s182_pa,ਹਾਂ ਜੀ,pa,Guru,yes,ai_draft,test
+s183_pa,ਕਿਤਾਬ ਪੜ੍ਹ,pa,Guru,book|read,ai_draft,test
+s185_pa,ਬੱਤੀ ਚਲੀ ਗਈ,pa,Guru,electricity|light,ai_draft,test
+s186_pa,ਨਾ,pa,Guru,no,ai_draft,test
+s188_pa,ਲਾਈਟ ਬੰਦ ਹੋ ਗਈ,pa,Guru,electricity|light,ai_draft,test
+s189_pa,ਜ਼ਰਾ ਪੱਖਾ ਚਲਾ ਦਿਓ,pa,Guru,fan,ai_draft,test
+s190_pa,ਕੌਣ ਹੈ,pa,Guru,who,ai_draft,test
+s192_pa,ਟੀਵੀ ਦੇਖ,pa,Guru,television,ai_draft,test
+s193_pa,ਪੇਪਰ ਕਦੋਂ ਹਨ,pa,Guru,exam,ai_draft,test
+s195_pa,ਨਹਾ ਲੈ,pa,Guru,bath,ai_draft,test
+s196_pa,ਸਾਬਣ ਨਾਲ ਹੱਥ ਧੋ ਕੇ ਆ,pa,Guru,wash|hand,ai_draft,test
+s198_pa,ਦਰਵਾਜ਼ਾ ਬੰਦ ਕਰੋ,pa,Guru,door|close,ai_draft,test
+s199_pa,ਸੌਣ ਦਾ ਵੇਲਾ,pa,Guru,sleep|night,ai_draft,test
+s200_pa,ਐਤਵਾਰ ਨੂੰ ਛੁੱਟੀ ਹੈ,pa,Guru,sunday|holiday,ai_draft,test
+s202_pa,ਫ਼ੋਨ ਕਿੱਥੇ ਰੱਖਿਆ,pa,Guru,mobile_phone,ai_draft,test
+s203_pa,ਨਹਾਉਣਾ ਹੈ,pa,Guru,bath,ai_draft,test
+s205_pa,ਹੁਣ ਸੌਂ ਜਾ,pa,Guru,sleep,ai_draft,test
+s_moved_01_pa,ਤਿਤਲੀ,pa,Guru,butterfly,ai_draft,test
+s_moved_03_pa,ਤਿਤਲੀ,pa,Guru,butterfly,ai_draft,test
+s_moved_04_pa,ਬਿੱਲੀ,pa,Guru,cat,ai_draft,test
+s_moved_06_pa,ਬਿੱਲੀ,pa,Guru,cat,ai_draft,test
+s_moved_07_pa,ਕੁੱਤਾ,pa,Guru,dog,ai_draft,test
+s_moved_08_pa,ਸ਼ੇਰ,pa,Guru,lion,ai_draft,test
+s_moved_10_pa,ਕ੍ਰਿਕਟ ਬੈਟ,pa,Guru,cricket_bat,ai_draft,test
+s002_sa,अहं पिपासितः अस्मि,sa,Deva,thirsty|water,ai_draft,test
+s003_sa,"कण्ठः शुष्कः, किमपि पेयं देहि",sa,Deva,thirsty|water,ai_draft,test
+s005_sa,अहं बहु बुभुक्षितः अस्मि,sa,Deva,hungry,ai_draft,test
+s006_sa,क्षुधा बाधते मित्र,sa,Deva,hungry,ai_draft,test
+s008_sa,क्षुधया म्रिये,sa,Deva,hungry,ai_draft,test
+s009_sa,वैद्यम् आह्वयतु,sa,Deva,doctor,ai_draft,test
+s010_sa,भोजनं कृतं किम्?,sa,Deva,food|eat,ai_draft,test
+s012_sa,किं भवान् वैद्यम् आह्वातुं शक्नोति,sa,Deva,doctor|call,ai_draft,test
+s013_sa,उदरे अतीव वेदना अस्ति,sa,Deva,stomach|pain,ai_draft,test
+s015_sa,जलं देहि,sa,Deva,water,ai_draft,test
+s016_sa,मम उदरं पीडयति,sa,Deva,stomach|pain,ai_draft,test
+s018_sa,चायं कुरु,sa,Deva,tea,ai_draft,test
+s019_sa,भवतः कृते किञ्चित् तीक्ष्णं चायं करोमि वा?,sa,Deva,tea,ai_draft,test
+s020_sa,शिरः वेदनया स्फुटति इव,sa,Deva,headache,ai_draft,test
+s022_sa,अण्डभर्जितम्,sa,Deva,egg,ai_draft,test
+s023_sa,शाकानि आनेतव्यानि,sa,Deva,vegetable,ai_draft,test
+s025_sa,औषधं कदा सेवनीयम्,sa,Deva,medicine|tablet,ai_draft,test
+s026_sa,आलुकम्,sa,Deva,potato,ai_draft,test
+s028_sa,शौचालयः कुत्र अस्ति,sa,Deva,toilet,ai_draft,test
+s029_sa,समीपस्थं राजकीयं चिकित्सालयं कस्यां दिशि,sa,Deva,hospital,ai_draft,test
+s030_sa,लवणं न्यूनम् अस्ति,sa,Deva,salt,ai_draft,test
+s032_sa,वेदनाशामकं औषधम् आवश्यकम्,sa,Deva,medicine|tablet,ai_draft,test
+s033_sa,माता कुत्र अस्ति,sa,Deva,mother,ai_draft,test
+s035_sa,अम्बा कुत्र अस्ति,sa,Deva,mother,ai_draft,test
+s036_sa,सा गर्भवती अस्ति,sa,Deva,pregnant,ai_draft,test
+s038_sa,जननी कुत्र,sa,Deva,mother,ai_draft,test
+s039_sa,मम भ्राता,sa,Deva,brother,ai_draft,test
+s040_sa,अस्वस्थः अनुभवामि,sa,Deva,sick|vomit,ai_draft,test
+s042_sa,पिता गृहे अस्ति,sa,Deva,father,ai_draft,test
+s043_sa,मम भगिनी,sa,Deva,sister,ai_draft,test
+s045_sa,भगिन्याः विवाहः अस्ति,sa,Deva,sister|marriage,ai_draft,test
+s046_sa,ज्येष्ठभ्राता,sa,Deva,brother,ai_draft,test
+s048_sa,पिता,sa,Deva,father,ai_draft,test
+s049_sa,पितामही आगता,sa,Deva,grandmother,ai_draft,test
+s050_sa,ज्येष्ठभगिनी,sa,Deva,sister,ai_draft,test
+s052_sa,मम अग्रजः,sa,Deva,brother,ai_draft,test
+s053_sa,लघुबालकः चिरात् रोदिति,sa,Deva,baby|child|cry,ai_draft,test
+s055_sa,मम मित्रम्,sa,Deva,friend,ai_draft,test
+s056_sa,पितामही,sa,Deva,grandmother,ai_draft,test
+s058_sa,शिरः गुरु इव प्रतीयते,sa,Deva,headache,ai_draft,test
+s059_sa,शिरोवेदना अस्ति,sa,Deva,headache|pain,ai_draft,test
+s060_sa,पतिः,sa,Deva,husband,ai_draft,test
+s062_sa,ज्वरः अस्ति,sa,Deva,fever,ai_draft,test
+s063_sa,मम ज्वरः आगतः,sa,Deva,fever,ai_draft,test
+s065_sa,रोटिका शाकं च,sa,Deva,roti|vegetable,ai_draft,test
+s066_sa,कासः न विरमति,sa,Deva,cough,ai_draft,test
+s068_sa,प्रातराशस्य समयः,sa,Deva,breakfast,ai_draft,test
+s069_sa,आम्रफलम् अतीव मधुरम्,sa,Deva,mango|sweet,ai_draft,test
+s070_sa,वमनं भवति,sa,Deva,vomit,ai_draft,test
+s072_sa,शाकानि,sa,Deva,vegetable,ai_draft,test
+s073_sa,वृष्टिः भवति,sa,Deva,rain,ai_draft,test
+s075_sa,औषधं सेवस्व,sa,Deva,medicine,ai_draft,test
+s076_sa,मुसलधारया वर्षति,sa,Deva,rain,ai_draft,test
+s078_sa,आघातः अभवत्,sa,Deva,injury|pain,ai_draft,test
+s079_sa,कोऽपि वैद्याय दूरवाणीं करोतु,sa,Deva,doctor|call,ai_draft,test
+s080_sa,बहिः तीव्रं शैत्यम्,sa,Deva,cold,ai_draft,test
+s082_sa,औषधं देहि,sa,Deva,medicine,ai_draft,test
+s083_sa,वर्षा पतति,sa,Deva,rain,ai_draft,test
+s085_sa,श्वः मिलामः,sa,Deva,tomorrow|meet,ai_draft,test
+s086_sa,शीघ्रं रुग्णवाहिकाम् आह्वय,sa,Deva,ambulance,ai_draft,test
+s088_sa,तर्हि श्वः मिलिष्यामः,sa,Deva,tomorrow|meet,ai_draft,test
+s089_sa,सद्यः अत्र आगच्छ,sa,Deva,now|come,ai_draft,test
+s090_sa,साहाय्यं कुरु,sa,Deva,help,ai_draft,test
+s092_sa,इदानीमेव,sa,Deva,now,ai_draft,test
+s093_sa,पश्चात् वदिष्यामः,sa,Deva,later,ai_draft,test
+s095_sa,श्वः प्रातः पुनः मिलामः,sa,Deva,tomorrow|meet,ai_draft,test
+s096_sa,सायङ्काले,sa,Deva,evening,ai_draft,test
+s098_sa,"भूमिः कम्पते, भूकम्पः",sa,Deva,earthquake,ai_draft,test
+s099_sa,अद्य,sa,Deva,today,ai_draft,test
+s100_sa,कः समयः?,sa,Deva,time,ai_draft,test
+s102_sa,जलप्लावः आगतः,sa,Deva,flood,ai_draft,test
+s103_sa,सायंसमये,sa,Deva,evening,ai_draft,test
+s105_sa,अस्य मूल्यं कियत्,sa,Deva,how_much|price,ai_draft,test
+s106_sa,ह्यः,sa,Deva,yesterday|tomorrow,ai_draft,test
+s108_sa,अतीव महार्घम्,sa,Deva,expensive,ai_draft,test
+s109_sa,बहु महार्घम्,sa,Deva,expensive,ai_draft,test
+s110_sa,अद्यतनः दिवसः,sa,Deva,today|day,ai_draft,test
+s112_sa,नगदधनम्,sa,Deva,money,ai_draft,test
+s113_sa,"स्यूतः सर्वथा रिक्तः, एकं रूप्यकम् अपि नास्ति",sa,Deva,money,ai_draft,test
+s115_sa,अतिमहार्घम्,sa,Deva,expensive,ai_draft,test
+s116_sa,देयकं ददातु,sa,Deva,bill|pay,ai_draft,test
+s118_sa,कियत् मूल्यम्,sa,Deva,how_much|price,ai_draft,test
+s119_sa,आपणं गन्तव्यम्,sa,Deva,market,ai_draft,test
+s120_sa,किराणा-आपणः,sa,Deva,shop|market,ai_draft,test
+s122_sa,बहु महार्घं भ्रातः,sa,Deva,expensive,ai_draft,test
+s123_sa,लोकयानं कदा आगमिष्यति,sa,Deva,bus|when,ai_draft,test
+s125_sa,रेलयानं होराद्वयं विलम्बेन चलति,sa,Deva,train|late,ai_draft,test
+s126_sa,किञ्चित् अल्पमूल्येन ददातु,sa,Deva,cheap,ai_draft,test
+s128_sa,रेलस्थानकम्,sa,Deva,station|train,ai_draft,test
+s129_sa,चीटिका कुत्र लभ्यते,sa,Deva,ticket,ai_draft,test
+s130_sa,देयकं ददातु,sa,Deva,bill,ai_draft,test
+s132_sa,भाटकयानम्,sa,Deva,taxi,ai_draft,test
+s133_sa,रक्षत!,sa,Deva,help,ai_draft,test
+s135_sa,कोऽपि आरक्षकान् आह्वयतु,sa,Deva,police,ai_draft,test
+s136_sa,सङ्केते वामतः परिवर्तस्व,sa,Deva,left,ai_draft,test
+s138_sa,लोकयानस्थानं कुत्र,sa,Deva,bus,ai_draft,test
+s139_sa,अग्निः लग्नः,sa,Deva,fire,ai_draft,test
+s140_sa,कोऽपि शतसङ्ख्यायां दूरवाणीं करोतु,sa,Deva,police|call,ai_draft,test
+s142_sa,त्रिचक्रिकाम् आह्वय,sa,Deva,auto_rickshaw,ai_draft,test
+s143_sa,अहं बहु भीतः अस्मि,sa,Deva,afraid,ai_draft,test
+s145_sa,चोरः पलायितः,sa,Deva,thief,ai_draft,test
+s146_sa,चीटिका,sa,Deva,ticket,ai_draft,test
+s148_sa,अहं भीतः अस्मि,sa,Deva,afraid,ai_draft,test
+s149_sa,मम भयं भवति,sa,Deva,afraid,ai_draft,test
+s150_sa,ऋजुमार्गेण गच्छ,sa,Deva,straight,ai_draft,test
+s152_sa,अहं बहु श्रान्तः अस्मि,sa,Deva,tired,ai_draft,test
+s153_sa,अहं बहु प्रसन्नः अस्मि,sa,Deva,happy,ai_draft,test
+s155_sa,धन्यवादः,sa,Deva,thank_you,ai_draft,test
+s156_sa,बहु बहु धन्यवादाः!!,sa,Deva,thank_you,ai_draft,test
+s158_sa,वर्षा,sa,Deva,rain,ai_draft,test
+s159_sa,क्षम्यताम्,sa,Deva,sorry,ai_draft,test
+s160_sa,मम दोषः,sa,Deva,sorry,ai_draft,test
+s162_sa,"अतीव शीतलः वायुः वहति, कम्पे",sa,Deva,cold,ai_draft,test
+s163_sa,आम्,sa,Deva,yes,ai_draft,test
+s165_sa,क्षमां याचे,sa,Deva,sorry,ai_draft,test
+s166_sa,मा कुप्य,sa,Deva,angry,ai_draft,test
+s168_sa,न,sa,Deva,no,ai_draft,test
+s169_sa,पुनः वद,sa,Deva,again,ai_draft,test
+s170_sa,अतीव प्रसन्नः,sa,Deva,happy,ai_draft,test
+s172_sa,पुनर्मिलामः,sa,Deva,goodbye,ai_draft,test
+s173_sa,किञ्चित् मन्दं वदतु,sa,Deva,slow,ai_draft,test
+s175_sa,किमर्थम्?,sa,Deva,why,ai_draft,test
+s176_sa,भोः,sa,Deva,hello,ai_draft,test
+s178_sa,कृतज्ञोऽस्मि,sa,Deva,thank_you,ai_draft,test
+s179_sa,विद्यालयं गन्तव्यम्,sa,Deva,school,ai_draft,test
+s180_sa,शिक्षकः,sa,Deva,teacher,ai_draft,test
+s182_sa,आम् आम्,sa,Deva,yes,ai_draft,test
+s183_sa,पुस्तकं पठ,sa,Deva,book|read,ai_draft,test
+s185_sa,विद्युत् गता,sa,Deva,electricity|light,ai_draft,test
+s186_sa,नहि,sa,Deva,no,ai_draft,test
+s188_sa,दीपाः निर्वापिताः,sa,Deva,electricity|light,ai_draft,test
+s189_sa,किञ्चित् व्यजनं चालय,sa,Deva,fan,ai_draft,test
+s190_sa,कः,sa,Deva,who,ai_draft,test
+s192_sa,दूरदर्शनं पश्य,sa,Deva,television,ai_draft,test
+s193_sa,परीक्षा कदा,sa,Deva,exam,ai_draft,test
+s195_sa,स्नानं कुरु,sa,Deva,bath,ai_draft,test
+s196_sa,फेनकेन हस्तौ प्रक्षाल्य आगच्छ,sa,Deva,wash|hand,ai_draft,test
+s198_sa,द्वारं पिधेहि,sa,Deva,door|close,ai_draft,test
+s199_sa,शयनस्य समयः,sa,Deva,sleep|night,ai_draft,test
+s200_sa,रविवासरे अवकाशः,sa,Deva,sunday|holiday,ai_draft,test
+s202_sa,दूरवाणी कुत्र स्थापिता,sa,Deva,mobile_phone,ai_draft,test
+s203_sa,स्नातव्यम्,sa,Deva,bath,ai_draft,test
+s205_sa,इदानीं स्वपिहि,sa,Deva,sleep,ai_draft,test
+s_moved_01_sa,चित्रपतङ्गः,sa,Deva,butterfly,ai_draft,test
+s_moved_03_sa,पतङ्गः,sa,Deva,butterfly,ai_draft,test
+s_moved_04_sa,मार्जारः,sa,Deva,cat,ai_draft,test
+s_moved_06_sa,बिडालः,sa,Deva,cat,ai_draft,test
+s_moved_07_sa,कुक्कुरः,sa,Deva,dog,ai_draft,test
+s_moved_08_sa,सिंहः,sa,Deva,lion,ai_draft,test
+s_moved_10_sa,क्रिकेट-दण्डः,sa,Deva,cricket_bat,ai_draft,test
+s002_sat,ᱤᱧ ᱛᱮᱛᱟᱝ ᱠᱟᱱᱟ,sat,Olck,thirsty|water,ai_draft,test
+s003_sat,"ᱦᱚᱛᱚᱜ ᱨᱚᱦᱚᱨ ᱮᱱᱟ, ᱡᱟᱦᱟᱱ ᱱᱩ ᱞᱟᱜᱤᱫ ᱮᱢ ᱢᱮ",sat,Olck,thirsty|water,ai_draft,test
+s005_sat,ᱤᱧ ᱟᱫ ᱨᱮᱝᱜᱮ ᱠᱟᱱᱟ,sat,Olck,hungry,ai_draft,test
+s006_sat,ᱨᱮᱝᱜᱮ ᱠᱟᱱᱟ ᱜᱟᱛᱮ,sat,Olck,hungry,ai_draft,test
+s008_sat,ᱨᱮᱝᱜᱮ ᱛᱮ ᱤᱧ ᱜᱚᱡ ᱠᱟᱱᱟ,sat,Olck,hungry,ai_draft,test
+s009_sat,ᱰᱟᱠᱴᱚᱨ ᱦᱚᱦᱚ ᱟᱜᱩᱭ ᱢᱮ,sat,Olck,doctor,ai_draft,test
+s010_sat,ᱫᱟᱠᱟ ᱡᱚᱢ ᱟᱠᱟᱫᱢᱮ?,sat,Olck,food|eat,ai_draft,test
+s012_sat,ᱢᱤᱫ ᱴᱮᱱ ᱰᱟᱠᱴᱚᱨ ᱟᱢ ᱦᱚᱦᱚ ᱫᱟᱨᱮᱟᱠᱟ?,sat,Olck,doctor|call,ai_draft,test
+s013_sat,ᱞᱟᱡ ᱨᱮ ᱟᱫ ᱦᱟᱥᱩ ᱠᱟᱱᱟ,sat,Olck,stomach|pain,ai_draft,test
+s015_sat,ᱫᱟᱜ ᱮᱢ ᱢᱮ,sat,Olck,water,ai_draft,test
+s016_sat,ᱤᱧᱟᱜ ᱞᱟᱡ ᱦᱟᱥᱩ ᱠᱟᱱᱟ,sat,Olck,stomach|pain,ai_draft,test
+s018_sat,ᱪᱟ ᱵᱮᱱᱟᱚ ᱢᱮ,sat,Olck,tea,ai_draft,test
+s019_sat,ᱟᱢ ᱞᱟᱜᱤᱫ ᱪᱮᱫᱮᱱ ᱠᱟᱲᱟ ᱪᱟ ᱵᱮᱱᱟᱚᱟ?,sat,Olck,tea,ai_draft,test
+s020_sat,ᱵᱚᱦᱚᱜ ᱦᱟᱥᱩ ᱛᱮ ᱯᱷᱟᱴᱟᱚ ᱠᱟᱱᱟ,sat,Olck,headache,ai_draft,test
+s022_sat,ᱵᱤᱞᱤ ᱵᱷᱩᱨᱡᱤ,sat,Olck,egg,ai_draft,test
+s023_sat,ᱩᱴᱩ ᱥᱟᱜ ᱠᱤᱨᱤᱧ ᱦᱚᱭᱚᱠᱟ,sat,Olck,vegetable,ai_draft,test
+s025_sat,ᱨᱟᱱ ᱛᱤᱥ ᱡᱚᱢ ᱦᱚᱭᱚᱠᱟ,sat,Olck,medicine|tablet,ai_draft,test
+s026_sat,ᱟᱞᱩ,sat,Olck,potato,ai_draft,test
+s028_sat,ᱯᱟᱭᱠᱷᱟᱱᱟ ᱚᱠᱟᱨᱮ ᱢᱮᱱᱟᱜᱟ,sat,Olck,toilet,ai_draft,test
+s029_sat,ᱥᱳᱨ ᱨᱮ ᱥᱚᱨᱠᱟᱨᱤ ᱦᱟᱥᱯᱟᱛᱟᱞ ᱚᱠᱟᱨᱮ ᱢᱮᱱᱟᱜᱟ,sat,Olck,hospital,ai_draft,test
+s030_sat,ᱵᱩᱞᱩᱧ ᱠᱚᱢ ᱟᱠᱟᱱᱟ,sat,Olck,salt,ai_draft,test
+s032_sat,ᱦᱟᱥᱩ ᱨᱟᱱ ᱞᱟᱜᱟᱚᱠᱟ,sat,Olck,medicine|tablet,ai_draft,test
+s033_sat,ᱟᱭᱚ ᱚᱠᱟᱨᱮ,sat,Olck,mother,ai_draft,test
+s035_sat,ᱟᱭᱚ ᱚᱠᱟᱨᱮ ᱢᱮᱱᱟᱮᱭᱟ,sat,Olck,mother,ai_draft,test
+s036_sat,ᱩᱱᱤ ᱜᱤᱫᱨᱟ ᱦᱚᱭᱚᱜ ᱠᱟᱱᱟ,sat,Olck,pregnant,ai_draft,test
+s038_sat,ᱢᱟᱢᱤ ᱚᱠᱟᱨᱮ,sat,Olck,mother,ai_draft,test
+s039_sat,ᱤᱧ ᱵᱚᱭᱦᱟ,sat,Olck,brother,ai_draft,test
+s040_sat,ᱤᱧ ᱵᱟᱝ ᱵᱮᱥ ᱠᱟᱱᱟ,sat,Olck,sick|vomit,ai_draft,test
+s042_sat,ᱵᱟᱵᱟ ᱚᱨᱟᱜ ᱨᱮ ᱢᱮᱱᱟᱮᱭᱟ,sat,Olck,father,ai_draft,test
+s043_sat,ᱤᱧ ᱢᱤᱥᱮᱨᱟ,sat,Olck,sister,ai_draft,test
+s045_sat,ᱫᱟᱤ ᱟᱜ ᱵᱟᱯᱞᱟ,sat,Olck,sister|marriage,ai_draft,test
+s046_sat,ᱫᱟᱫᱟ,sat,Olck,brother,ai_draft,test
+s048_sat,ᱵᱟᱵᱟ,sat,Olck,father,ai_draft,test
+s049_sat,ᱵᱩᱫᱷᱤ ᱦᱮᱡ ᱮᱱᱟ,sat,Olck,grandmother,ai_draft,test
+s050_sat,ᱫᱟᱤ,sat,Olck,sister,ai_draft,test
+s052_sat,ᱤᱧ ᱫᱟᱫᱟ,sat,Olck,brother,ai_draft,test
+s053_sat,ᱜᱤᱫᱨᱟ ᱟᱫ ᱡᱚᱠᱷᱮᱡ ᱠᱷᱚᱱ ᱨᱟᱜ ᱠᱟᱱᱟ,sat,Olck,baby|child|cry,ai_draft,test
+s055_sat,ᱤᱧ ᱜᱟᱛᱮ,sat,Olck,friend,ai_draft,test
+s056_sat,ᱵᱩᱫᱷᱤ,sat,Olck,grandmother,ai_draft,test
+s058_sat,ᱵᱚᱦᱚᱜ ᱵᱷᱟᱨᱤ ᱞᱟᱜᱤᱫ ᱠᱟᱱᱟ,sat,Olck,headache,ai_draft,test
+s059_sat,ᱵᱚᱦᱚᱜ ᱦᱟᱥᱩ ᱠᱟᱱᱟ,sat,Olck,headache|pain,ai_draft,test
+s060_sat,ᱦᱮᱨᱮᱞ,sat,Olck,husband,ai_draft,test
+s062_sat,ᱡᱳᱨ ᱢᱮᱱᱟᱜᱟ,sat,Olck,fever,ai_draft,test
+s063_sat,ᱤᱧ ᱡᱳᱨ ᱠᱟᱱᱟ,sat,Olck,fever,ai_draft,test
+s065_sat,ᱨᱩᱴᱤ ᱟᱨ ᱩᱴᱩ,sat,Olck,roti|vegetable,ai_draft,test
+s066_sat,ᱠᱷᱩᱠ ᱵᱟᱝ ᱛᱷᱤᱨ ᱠᱟᱱᱟ,sat,Olck,cough,ai_draft,test
+s068_sat,ᱥᱮᱛᱟᱜ ᱡᱚᱢ ᱡᱚᱠᱷᱮᱡ,sat,Olck,breakfast,ai_draft,test
+s069_sat,ᱩᱞᱤ ᱟᱫ ᱦᱮᱲᱮᱢ,sat,Olck,mango|sweet,ai_draft,test
+s070_sat,ᱤᱧ ᱩᱞᱴᱤ ᱠᱟᱱᱟ,sat,Olck,vomit,ai_draft,test
+s072_sat,ᱩᱴᱩ ᱥᱟᱜ,sat,Olck,vegetable,ai_draft,test
+s073_sat,ᱫᱟᱜ ᱜᱤᱨ ᱠᱟᱱᱟ,sat,Olck,rain,ai_draft,test
+s075_sat,ᱨᱟᱱ ᱡᱚᱢ ᱢᱮ,sat,Olck,medicine,ai_draft,test
+s076_sat,ᱟᱫ ᱫᱟᱜ ᱜᱤᱨ ᱠᱟᱱᱟ,sat,Olck,rain,ai_draft,test
+s078_sat,ᱤᱧ ᱜᱷᱟᱚ ᱮᱱᱟ,sat,Olck,injury|pain,ai_draft,test
+s079_sat,ᱚᱠᱚᱭ ᱦᱚᱸ ᱰᱟᱠᱴᱚᱨ ᱠᱮ ᱯᱷᱚᱱ ᱢᱮ,sat,Olck,doctor|call,ai_draft,test
+s080_sat,ᱵᱟᱦᱨᱮ ᱟᱫ ᱨᱟᱵᱟᱝ,sat,Olck,cold,ai_draft,test
+s082_sat,ᱨᱟᱱ ᱮᱢ ᱢᱮ,sat,Olck,medicine,ai_draft,test
+s083_sat,ᱫᱟᱜ ᱦᱤᱡᱩᱜ ᱠᱟᱱᱟ,sat,Olck,rain,ai_draft,test
+s085_sat,ᱜᱟᱯᱟ ᱧᱟᱯᱟᱢᱚᱜ,sat,Olck,tomorrow|meet,ai_draft,test
+s086_sat,ᱡᱟᱞᱫᱤ ᱮᱢᱵᱩᱞᱮᱱᱥ ᱦᱚᱦᱚ ᱢᱮ,sat,Olck,ambulance,ai_draft,test
+s088_sat,ᱮᱱᱠᱷᱟᱱ ᱜᱟᱯᱟ ᱧᱟᱯᱟᱢᱚᱜᱟ,sat,Olck,tomorrow|meet,ai_draft,test
+s089_sat,ᱱᱤᱛᱚᱜ ᱜᱮ ᱱᱚᱟ ᱥᱮᱱ ᱦᱮᱡ ᱢᱮ,sat,Olck,now|come,ai_draft,test
+s090_sat,ᱜᱚᱲ ᱮᱢ ᱢᱮ,sat,Olck,help,ai_draft,test
+s092_sat,ᱱᱤᱛᱚᱜ ᱜᱮ,sat,Olck,now,ai_draft,test
+s093_sat,ᱛᱟᱭᱚᱢ ᱨᱚᱲ,sat,Olck,later,ai_draft,test
+s095_sat,ᱜᱟᱯᱟ ᱥᱮᱛᱟᱜ ᱟᱨᱦᱚᱝ ᱧᱟᱯᱟᱢᱚᱜ,sat,Olck,tomorrow|meet,ai_draft,test
+s096_sat,ᱟᱭᱩᱵ ᱨᱮ,sat,Olck,evening,ai_draft,test
+s098_sat,"ᱫᱷᱳᱨᱛᱤ ᱞᱤᱝᱤᱫ ᱠᱟᱱᱟ, ᱵᱷᱩᱤᱠᱷᱟᱢᱯ",sat,Olck,earthquake,ai_draft,test
+s099_sat,ᱛᱮᱦᱮᱱ',sat,Olck,today,ai_draft,test
+s100_sat,ᱪᱮᱫ ᱵᱟᱡᱮ ᱟᱠᱟᱱᱟ?,sat,Olck,time,ai_draft,test
+s102_sat,ᱵᱟᱲᱦᱤ ᱦᱮᱡ ᱮᱱᱟ,sat,Olck,flood,ai_draft,test
+s103_sat,ᱟᱭᱩᱵ ᱡᱚᱠᱷᱮᱡ,sat,Olck,evening,ai_draft,test
+s105_sat,ᱱᱚᱟ ᱫᱚ ᱛᱤᱱᱟᱜ ᱨᱮᱱ,sat,Olck,how_much|price,ai_draft,test
+s106_sat,ᱦᱚᱞᱟ,sat,Olck,yesterday|tomorrow,ai_draft,test
+s108_sat,ᱟᱫ ᱢᱚᱦᱚᱸᱜ,sat,Olck,expensive,ai_draft,test
+s109_sat,ᱟᱫ ᱜᱮ ᱢᱚᱦᱚᱸᱜ,sat,Olck,expensive,ai_draft,test
+s110_sat,ᱛᱮᱦᱮᱱ' ᱦᱤᱞᱚᱜ,sat,Olck,today|day,ai_draft,test
+s112_sat,ᱱᱟᱜᱟᱫ ᱴᱟᱠᱟ,sat,Olck,money,ai_draft,test
+s113_sat,"ᱡᱮᱵ ᱠᱷᱟᱞᱤ, ᱢᱤᱫ ᱴᱟᱠᱟ ᱦᱚᱸ ᱵᱟᱱᱩᱜᱟ",sat,Olck,money,ai_draft,test
+s115_sat,ᱢᱚᱦᱚᱸᱜ,sat,Olck,expensive,ai_draft,test
+s116_sat,ᱵᱤᱞ ᱮᱢ ᱢᱮ,sat,Olck,bill|pay,ai_draft,test
+s118_sat,ᱛᱤᱱᱟᱜ ᱨᱮᱱ,sat,Olck,how_much|price,ai_draft,test
+s119_sat,ᱦᱟᱴ ᱪᱟᱞᱟᱜ ᱦᱚᱭᱚᱠᱟ,sat,Olck,market,ai_draft,test
+s120_sat,ᱫᱚᱠᱟᱱ,sat,Olck,shop|market,ai_draft,test
+s122_sat,ᱟᱫ ᱢᱚᱦᱚᱸᱜ ᱫᱟᱫᱟ,sat,Olck,expensive,ai_draft,test
+s123_sat,ᱵᱟᱥ ᱛᱤᱥ ᱦᱤᱡᱩᱜᱟ,sat,Olck,bus|when,ai_draft,test
+s125_sat,ᱨᱮᱞ ᱵᱟᱨ ᱜᱷᱚᱱᱴᱟ ᱫᱮᱨᱤ ᱠᱟᱱᱟ,sat,Olck,train|late,ai_draft,test
+s126_sat,ᱪᱮᱫᱮᱱ ᱥᱚᱥᱛᱟ ᱛᱮ ᱮᱢ ᱢᱮ,sat,Olck,cheap,ai_draft,test
+s128_sat,ᱨᱮᱞ ᱤᱥᱴᱮᱥᱟᱱ,sat,Olck,station|train,ai_draft,test
+s129_sat,ᱴᱤᱠᱮᱴ ᱚᱠᱟᱨᱮ ᱧᱟᱢᱚᱜᱟ,sat,Olck,ticket,ai_draft,test
+s130_sat,ᱵᱤᱞ ᱮᱢ ᱢᱮ,sat,Olck,bill,ai_draft,test
+s132_sat,ᱴᱟᱠᱥᱤ,sat,Olck,taxi,ai_draft,test
+s133_sat,ᱵᱟᱱᱪᱟᱚ ᱢᱮ!,sat,Olck,help,ai_draft,test
+s135_sat,ᱚᱠᱚᱭ ᱦᱚᱸ ᱯᱩᱞᱤᱥ ᱦᱚᱦᱚ ᱢᱮ,sat,Olck,police,ai_draft,test
+s136_sat,ᱥᱤᱜᱱᱟᱞ ᱨᱮ ᱞᱮᱝᱜᱟ ᱥᱮᱱ ᱜᱷᱩᱲᱤᱭ ᱢᱮ,sat,Olck,left,ai_draft,test
+s138_sat,ᱵᱟᱥ ᱤᱥᱴᱚᱯ ᱚᱠᱟᱨᱮ,sat,Olck,bus,ai_draft,test
+s139_sat,ᱥᱮᱝᱮᱞ ᱡᱩᱞ ᱮᱱᱟ,sat,Olck,fire,ai_draft,test
+s140_sat,ᱚᱠᱚᱭ ᱦᱚᱸ 100 ᱨᱮ ᱯᱷᱚᱱ ᱢᱮ,sat,Olck,police|call,ai_draft,test
+s142_sat,ᱟᱴᱚ ᱦᱚᱦᱚ ᱢᱮ,sat,Olck,auto_rickshaw,ai_draft,test
+s143_sat,ᱤᱧ ᱟᱫ ᱵᱚᱛᱚᱨ ᱠᱟᱱᱟ,sat,Olck,afraid,ai_draft,test
+s145_sat,ᱠᱚᱢᱵᱲᱚ ᱧᱤᱨ ᱮᱱᱟ,sat,Olck,thief,ai_draft,test
+s146_sat,ᱴᱤᱠᱮᱴ,sat,Olck,ticket,ai_draft,test
+s148_sat,ᱤᱧ ᱵᱚᱛᱚᱨ ᱟᱠᱟᱱᱟ,sat,Olck,afraid,ai_draft,test
+s149_sat,ᱤᱧ ᱵᱚᱛᱚᱨ ᱠᱟᱱᱟ,sat,Olck,afraid,ai_draft,test
+s150_sat,ᱥᱚᱡᱷᱮ ᱪᱟᱞᱟᱜ ᱢᱮ,sat,Olck,straight,ai_draft,test
+s152_sat,ᱤᱧ ᱟᱫ ᱞᱟᱝᱟ ᱟᱠᱟᱱᱟ,sat,Olck,tired,ai_draft,test
+s153_sat,ᱤᱧ ᱟᱫ ᱨᱟᱥᱠᱟ ᱠᱟᱱᱟ,sat,Olck,happy,ai_draft,test
+s155_sat,ᱥᱟᱨᱦᱟᱚ,sat,Olck,thank_you,ai_draft,test
+s156_sat,ᱟᱫ ᱥᱟᱨᱦᱟᱚ!!,sat,Olck,thank_you,ai_draft,test
+s158_sat,ᱫᱟᱜ,sat,Olck,rain,ai_draft,test
+s159_sat,ᱢᱟᱯᱷ ᱢᱮ,sat,Olck,sorry,ai_draft,test
+s160_sat,ᱤᱧ ᱵᱷᱩᱞ,sat,Olck,sorry,ai_draft,test
+s162_sat,"ᱟᱫ ᱨᱟᱵᱟᱝ ᱦᱚᱭ ᱠᱟᱱᱟ, ᱤᱧ ᱨᱩᱲᱩᱭ ᱠᱟᱱᱟ",sat,Olck,cold,ai_draft,test
+s163_sat,ᱦᱮᱸ,sat,Olck,yes,ai_draft,test
+s165_sat,ᱠᱷᱮᱢᱟ ᱢᱮ,sat,Olck,sorry,ai_draft,test
+s166_sat,ᱟᱞᱚᱢ ᱠᱷᱤᱥ ᱟ,sat,Olck,angry,ai_draft,test
+s168_sat,ᱵᱟᱝ,sat,Olck,no,ai_draft,test
+s169_sat,ᱟᱨᱦᱚᱝ ᱢᱮᱱ ᱢᱮ,sat,Olck,again,ai_draft,test
+s170_sat,ᱟᱫ ᱨᱟᱥᱠᱟ,sat,Olck,happy,ai_draft,test
+s172_sat,ᱪᱟᱞᱟᱜ ᱠᱟᱱᱟᱝ,sat,Olck,goodbye,ai_draft,test
+s173_sat,ᱪᱮᱫᱮᱱ ᱞᱟᱦᱟᱨᱮ ᱨᱚᱲ ᱢᱮ,sat,Olck,slow,ai_draft,test
+s175_sat,ᱪᱮᱫᱟᱜ?,sat,Olck,why,ai_draft,test
+s176_sat,ᱦᱮ,sat,Olck,hello,ai_draft,test
+s178_sat,ᱥᱟᱨᱦᱟᱚ,sat,Olck,thank_you,ai_draft,test
+s179_sat,ᱤᱥᱠᱩᱞ ᱪᱟᱞᱟᱜ ᱦᱚᱭᱚᱠᱟ,sat,Olck,school,ai_draft,test
+s180_sat,ᱢᱟᱥᱴᱟᱨ,sat,Olck,teacher,ai_draft,test
+s182_sat,ᱦᱮᱸ ᱦᱮᱸ,sat,Olck,yes,ai_draft,test
+s183_sat,ᱯᱩᱛᱷᱤ ᱯᱟᱲᱦᱟᱚ ᱢᱮ,sat,Olck,book|read,ai_draft,test
+s185_sat,ᱵᱤᱡᱞᱤ ᱪᱟᱞᱟᱜ ᱮᱱᱟ,sat,Olck,electricity|light,ai_draft,test
+s186_sat,ᱵᱟᱝ ᱵᱟᱝ,sat,Olck,no,ai_draft,test
+s188_sat,ᱢᱟᱨᱥᱟᱞ ᱢᱚᱫ ᱮᱱᱟ,sat,Olck,electricity|light,ai_draft,test
+s189_sat,ᱯᱟᱱᱠᱷᱟ ᱪᱟᱞᱟᱚ ᱢᱮ,sat,Olck,fan,ai_draft,test
+s190_sat,ᱚᱠᱚᱭ,sat,Olck,who,ai_draft,test
+s192_sat,ᱴᱤᱵᱷᱤ ᱧᱮᱞ ᱢᱮ,sat,Olck,television,ai_draft,test
+s193_sat,ᱯᱚᱨᱤᱠᱷᱟ ᱛᱤᱥ,sat,Olck,exam,ai_draft,test
+s195_sat,ᱩᱢ ᱢᱮ,sat,Olck,bath,ai_draft,test
+s196_sat,ᱥᱟᱵᱟᱱ ᱛᱮ ᱛᱤ ᱟᱵᱩᱝ ᱠᱟᱛᱮ ᱦᱮᱡ ᱢᱮ,sat,Olck,wash|hand,ai_draft,test
+s198_sat,ᱫᱩᱟᱨ ᱠᱷᱟᱲᱤ ᱢᱮ,sat,Olck,door|close,ai_draft,test
+s199_sat,ᱜᱤᱛᱤᱡ ᱡᱚᱠᱷᱮᱡ,sat,Olck,sleep|night,ai_draft,test
+s200_sat,ᱥᱤᱱᱡᱚ ᱦᱤᱞᱚᱜ ᱪᱷᱩᱴᱤ,sat,Olck,sunday|holiday,ai_draft,test
+s202_sat,ᱯᱷᱚᱱ ᱚᱠᱟᱨᱮ ᱫᱚᱦᱚᱟᱠᱟᱫᱤᱧ,sat,Olck,mobile_phone,ai_draft,test
+s203_sat,ᱩᱢ ᱦᱚᱭᱚᱠᱟ,sat,Olck,bath,ai_draft,test
+s205_sat,ᱱᱤᱛᱚᱜ ᱜᱤᱛᱤᱡ ᱢᱮ,sat,Olck,sleep,ai_draft,test
+s_moved_01_sat,ᱛᱤᱛᱞᱤ,sat,Olck,butterfly,ai_draft,test
+s_moved_03_sat,ᱛᱤᱛᱞᱤ,sat,Olck,butterfly,ai_draft,test
+s_moved_04_sat,ᱯᱩᱥᱤ,sat,Olck,cat,ai_draft,test
+s_moved_06_sat,ᱯᱩᱥᱤ,sat,Olck,cat,ai_draft,test
+s_moved_07_sat,ᱥᱮᱛᱟ,sat,Olck,dog,ai_draft,test
+s_moved_08_sat,ᱥᱤᱱᱦ,sat,Olck,lion,ai_draft,test
+s_moved_10_sat,ᱠᱨᱤᱠᱮᱛ ᱵᱮᱴ,sat,Olck,cricket_bat,ai_draft,test
+s002_sd,مونکي اُڃ لڳي آهي,sd,Arab,thirsty|water,ai_draft,test
+s003_sd,ڳلو سُڪي ويو آهي، ڪجهه پيئڻ لاءِ ڏيو,sd,Arab,thirsty|water,ai_draft,test
+s005_sd,مونکي ڏاڍي بُک لڳي آهي,sd,Arab,hungry,ai_draft,test
+s006_sd,بُک لڳي آهي يار,sd,Arab,hungry,ai_draft,test
+s008_sd,بُک کان مري رهيو آهيان,sd,Arab,hungry,ai_draft,test
+s009_sd,ڊاڪٽر کي سڏيو,sd,Arab,doctor,ai_draft,test
+s010_sd,ماني کاڌي؟,sd,Arab,food|eat,ai_draft,test
+s012_sd,ڇا توهان ڊاڪٽر کي سڏي سگهو ٿا,sd,Arab,doctor|call,ai_draft,test
+s013_sd,پيٽ ۾ ڏاڍو سور آهي,sd,Arab,stomach|pain,ai_draft,test
+s015_sd,پاڻي ڏيو,sd,Arab,water,ai_draft,test
+s016_sd,منهنجو پيٽ ڏکي رهيو آهي,sd,Arab,stomach|pain,ai_draft,test
+s018_sd,چانهه ٺاهيو,sd,Arab,tea,ai_draft,test
+s019_sd,توهان لاءِ ٿوري ڪڙڪ چانهه ٺاهيان؟,sd,Arab,tea,ai_draft,test
+s020_sd,مٿو سور کان ڦاٽي رهيو آهي,sd,Arab,headache,ai_draft,test
+s022_sd,آنن جي ڀرجي,sd,Arab,egg,ai_draft,test
+s023_sd,ڀاڄي آڻڻي آهي,sd,Arab,vegetable,ai_draft,test
+s025_sd,دوا ڪڏهن وٺڻي آهي,sd,Arab,medicine|tablet,ai_draft,test
+s026_sd,پٽاٽا,sd,Arab,potato,ai_draft,test
+s028_sd,ٽوائليٽ ڪٿي آهي,sd,Arab,toilet,ai_draft,test
+s029_sd,ويجهي ۾ ويجهي سرڪاري اسپتال ڪهڙي پاسي آهي,sd,Arab,hospital,ai_draft,test
+s030_sd,لوڻ گهٽ آهي,sd,Arab,salt,ai_draft,test
+s032_sd,سور جي گولي گهرجي,sd,Arab,medicine|tablet,ai_draft,test
+s033_sd,ماءُ ڪٿي آهي,sd,Arab,mother,ai_draft,test
+s035_sd,امڙ ڪٿي آهي,sd,Arab,mother,ai_draft,test
+s036_sd,هوءَ ماءُ ٿيڻ واري آهي,sd,Arab,pregnant,ai_draft,test
+s038_sd,مما ڪٿي آهي,sd,Arab,mother,ai_draft,test
+s039_sd,منهنجو ڀاءُ,sd,Arab,brother,ai_draft,test
+s040_sd,طبيعت خراب لڳي رهي آهي,sd,Arab,sick|vomit,ai_draft,test
+s042_sd,بابا گهر ۾ آهي,sd,Arab,father,ai_draft,test
+s043_sd,منهنجي ڀيڻ,sd,Arab,sister,ai_draft,test
+s045_sd,ڀيڻ جي شادي آهي,sd,Arab,sister|marriage,ai_draft,test
+s046_sd,وڏو ڀاءُ,sd,Arab,brother,ai_draft,test
+s048_sd,بابا,sd,Arab,father,ai_draft,test
+s049_sd,ڏاڏي اچي وئي,sd,Arab,grandmother,ai_draft,test
+s050_sd,وڏي ڀيڻ,sd,Arab,sister,ai_draft,test
+s052_sd,منهنجو ڀائو,sd,Arab,brother,ai_draft,test
+s053_sd,ننڍڙو گهڻي دير کان روئي رهيو آهي,sd,Arab,baby|child|cry,ai_draft,test
+s055_sd,منهنجو دوست,sd,Arab,friend,ai_draft,test
+s056_sd,ڏاڏي,sd,Arab,grandmother,ai_draft,test
+s058_sd,مٿو ڳرو ڳرو لڳي رهيو آهي,sd,Arab,headache,ai_draft,test
+s059_sd,مٿي ۾ سور آهي,sd,Arab,headache|pain,ai_draft,test
+s060_sd,مڙس,sd,Arab,husband,ai_draft,test
+s062_sd,بخار آهي,sd,Arab,fever,ai_draft,test
+s063_sd,مونکي بخار آيو آهي,sd,Arab,fever,ai_draft,test
+s065_sd,ماني ۽ ڀاڄي,sd,Arab,roti|vegetable,ai_draft,test
+s066_sd,کنگهه بند ئي نٿي ٿئي,sd,Arab,cough,ai_draft,test
+s068_sd,نيرن جو وقت,sd,Arab,breakfast,ai_draft,test
+s069_sd,انب ڏاڍو مٺو آهي,sd,Arab,mango|sweet,ai_draft,test
+s070_sd,الٽي اچي رهي آهي,sd,Arab,vomit,ai_draft,test
+s072_sd,ڀاڄيون,sd,Arab,vegetable,ai_draft,test
+s073_sd,مينهن پئجي رهيو آهي,sd,Arab,rain,ai_draft,test
+s075_sd,دوا وٺ,sd,Arab,medicine,ai_draft,test
+s076_sd,موسلادار مينهن پئجي رهيو آهي,sd,Arab,rain,ai_draft,test
+s078_sd,ڌڪ لڳو,sd,Arab,injury|pain,ai_draft,test
+s079_sd,ڪو ڊاڪٽر صاحب کي فون ڪري,sd,Arab,doctor|call,ai_draft,test
+s080_sd,ٻاهر ڏاڍي ٿڌ آهي,sd,Arab,cold,ai_draft,test
+s082_sd,دوا ڏيو,sd,Arab,medicine,ai_draft,test
+s083_sd,برسات پئي رهي آهي,sd,Arab,rain,ai_draft,test
+s085_sd,سڀاڻي ملنداسين,sd,Arab,tomorrow|meet,ai_draft,test
+s086_sd,جلدي ايمبولينس سڏيو,sd,Arab,ambulance,ai_draft,test
+s088_sd,ته پوءِ سڀاڻي ملون ٿا,sd,Arab,tomorrow|meet,ai_draft,test
+s089_sd,هاڻي ئي هتي اچو,sd,Arab,now|come,ai_draft,test
+s090_sd,مدد ڪريو,sd,Arab,help,ai_draft,test
+s092_sd,هينئر ئي,sd,Arab,now,ai_draft,test
+s093_sd,پوءِ ڳالهائينداسين,sd,Arab,later,ai_draft,test
+s095_sd,سڀاڻي صبح جو وري ملون,sd,Arab,tomorrow|meet,ai_draft,test
+s096_sd,شام جو,sd,Arab,evening,ai_draft,test
+s098_sd,زمين لڏي رهي آهي، زلزلو آيو,sd,Arab,earthquake,ai_draft,test
+s099_sd,اڄ,sd,Arab,today,ai_draft,test
+s100_sd,ڪيترا وڳا آهن؟,sd,Arab,time,ai_draft,test
+s102_sd,ٻوڏ اچي وئي,sd,Arab,flood,ai_draft,test
+s103_sd,شام جي وقت,sd,Arab,evening,ai_draft,test
+s105_sd,هي ڪيترن جو آهي,sd,Arab,how_much|price,ai_draft,test
+s106_sd,ڪالهه,sd,Arab,yesterday|tomorrow,ai_draft,test
+s108_sd,ڏاڍو مهانگو,sd,Arab,expensive,ai_draft,test
+s109_sd,تمام مهانگو آهي,sd,Arab,expensive,ai_draft,test
+s110_sd,اڄ جو ڏينهن,sd,Arab,today|day,ai_draft,test
+s112_sd,نقد پئسا,sd,Arab,money,ai_draft,test
+s113_sd,کيسو بلڪل خالي آهي، هڪ روپيو به ناهي,sd,Arab,money,ai_draft,test
+s115_sd,ڏاڍو مهانگو آهي,sd,Arab,expensive,ai_draft,test
+s116_sd,بل ڀري ڇڏيو,sd,Arab,bill|pay,ai_draft,test
+s118_sd,ڪيترن جو آهي,sd,Arab,how_much|price,ai_draft,test
+s119_sd,بازار وڃڻو آهي,sd,Arab,market,ai_draft,test
+s120_sd,ڪرياني جو دڪان,sd,Arab,shop|market,ai_draft,test
+s122_sd,ڏاڍو مهانگو آهي ادا,sd,Arab,expensive,ai_draft,test
+s123_sd,بس ڪڏهن ايندي,sd,Arab,bus|when,ai_draft,test
+s125_sd,ريل ٻه ڪلاڪ دير سان هلي رهي آهي,sd,Arab,train|late,ai_draft,test
+s126_sd,ٿورو سستو ڏيو,sd,Arab,cheap,ai_draft,test
+s128_sd,ريلوي اسٽيشن,sd,Arab,station|train,ai_draft,test
+s129_sd,ٽڪيٽ ڪٿان ملندي,sd,Arab,ticket,ai_draft,test
+s130_sd,بل ڏيو,sd,Arab,bill,ai_draft,test
+s132_sd,ٽيڪسي,sd,Arab,taxi,ai_draft,test
+s133_sd,بچايو!,sd,Arab,help,ai_draft,test
+s135_sd,ڪو پوليس کي سڏي,sd,Arab,police,ai_draft,test
+s136_sd,سگنل تي کاٻي پاسي مڙو,sd,Arab,left,ai_draft,test
+s138_sd,بس اسٽاپ ڪٿي آهي,sd,Arab,bus,ai_draft,test
+s139_sd,باهه لڳي وئي,sd,Arab,fire,ai_draft,test
+s140_sd,ڪو 100 نمبر تي فون ڪري,sd,Arab,police|call,ai_draft,test
+s142_sd,رڪشا سڏيو,sd,Arab,auto_rickshaw,ai_draft,test
+s143_sd,مونکي ڏاڍو ڊپ ٿي رهيو آهي,sd,Arab,afraid,ai_draft,test
+s145_sd,چور ڀڄي ويو,sd,Arab,thief,ai_draft,test
+s146_sd,ٽڪيٽ,sd,Arab,ticket,ai_draft,test
+s148_sd,مان ڊڄي ويو آهيان,sd,Arab,afraid,ai_draft,test
+s149_sd,مونکي ڊپ لڳي رهيو آهي,sd,Arab,afraid,ai_draft,test
+s150_sd,سڌو وڃو,sd,Arab,straight,ai_draft,test
+s152_sd,مان ڏاڍو ٿڪجي پيو آهيان,sd,Arab,tired,ai_draft,test
+s153_sd,مان ڏاڍو خوش آهيان,sd,Arab,happy,ai_draft,test
+s155_sd,مهرباني,sd,Arab,thank_you,ai_draft,test
+s156_sd,تمام گهڻي مهرباني!!,sd,Arab,thank_you,ai_draft,test
+s158_sd,مينهن,sd,Arab,rain,ai_draft,test
+s159_sd,معاف ڪجو,sd,Arab,sorry,ai_draft,test
+s160_sd,منهنجي غلطي,sd,Arab,sorry,ai_draft,test
+s162_sd,ڏاڍي ٿڌي هوا لڳي رهي آهي، ڏڪي رهيو آهيان,sd,Arab,cold,ai_draft,test
+s163_sd,ها,sd,Arab,yes,ai_draft,test
+s165_sd,معافي,sd,Arab,sorry,ai_draft,test
+s166_sd,ڪاوڙ نه ڪريو,sd,Arab,angry,ai_draft,test
+s168_sd,نه,sd,Arab,no,ai_draft,test
+s169_sd,وري چئو,sd,Arab,again,ai_draft,test
+s170_sd,ڏاڍو خوش آهيان,sd,Arab,happy,ai_draft,test
+s172_sd,خدا حافظ,sd,Arab,goodbye,ai_draft,test
+s173_sd,ٿورو آهستي ڳالهايو,sd,Arab,slow,ai_draft,test
+s175_sd,ڇو؟,sd,Arab,why,ai_draft,test
+s176_sd,ٻڌو,sd,Arab,hello,ai_draft,test
+s178_sd,شڪريو,sd,Arab,thank_you,ai_draft,test
+s179_sd,اسڪول وڃڻو آهي,sd,Arab,school,ai_draft,test
+s180_sd,استاد,sd,Arab,teacher,ai_draft,test
+s182_sd,جي ها,sd,Arab,yes,ai_draft,test
+s183_sd,ڪتاب پڙهو,sd,Arab,book|read,ai_draft,test
+s185_sd,بجلي هلي وئي,sd,Arab,electricity|light,ai_draft,test
+s186_sd,نه نه,sd,Arab,no,ai_draft,test
+s188_sd,بتيون وسامي ويون,sd,Arab,electricity|light,ai_draft,test
+s189_sd,ٿورو پنکو هلايو,sd,Arab,fan,ai_draft,test
+s190_sd,ڪير آهي,sd,Arab,who,ai_draft,test
+s192_sd,ٽي وي ڏسو,sd,Arab,television,ai_draft,test
+s193_sd,امتحان ڪڏهن آهي,sd,Arab,exam,ai_draft,test
+s195_sd,وهنجي وٺو,sd,Arab,bath,ai_draft,test
+s196_sd,صابڻ سان هٿ ڌوئي اچو,sd,Arab,wash|hand,ai_draft,test
+s198_sd,دروازو بند ڪريو,sd,Arab,door|close,ai_draft,test
+s199_sd,سمهڻ جو وقت,sd,Arab,sleep|night,ai_draft,test
+s200_sd,آچر تي موڪل آهي,sd,Arab,sunday|holiday,ai_draft,test
+s202_sd,فون ڪٿي رکيو,sd,Arab,mobile_phone,ai_draft,test
+s203_sd,وهنجڻو آهي,sd,Arab,bath,ai_draft,test
+s205_sd,هاڻي سمهي پئو,sd,Arab,sleep,ai_draft,test
+s_moved_01_sd,تتلي,sd,Arab,butterfly,ai_draft,test
+s_moved_03_sd,پوپٽ,sd,Arab,butterfly,ai_draft,test
+s_moved_04_sd,ٻلي,sd,Arab,cat,ai_draft,test
+s_moved_06_sd,ٻلي,sd,Arab,cat,ai_draft,test
+s_moved_07_sd,ڪتو,sd,Arab,dog,ai_draft,test
+s_moved_08_sd,شينهن,sd,Arab,lion,ai_draft,test
+s_moved_10_sd,ڪرڪيٽ بيٽ,sd,Arab,cricket_bat,ai_draft,test
+s002_ta,எனக்கு தாகமா இருக்கு,ta,Taml,thirsty|water,ai_draft,test
+s003_ta,"தொண்டை வறண்டு போச்சு, குடிக்க ஏதாவது கொடு",ta,Taml,thirsty|water,ai_draft,test
+s005_ta,எனக்கு ரொம்ப பசிக்குது,ta,Taml,hungry,ai_draft,test
+s006_ta,பசிக்குது டா,ta,Taml,hungry,ai_draft,test
+s008_ta,பசியில் சாகிறேன்,ta,Taml,hungry,ai_draft,test
+s009_ta,டாக்டரைக் கூப்பிடுங்க,ta,Taml,doctor,ai_draft,test
+s010_ta,சாப்பிட்டியா?,ta,Taml,food|eat,ai_draft,test
+s012_ta,ஒரு டாக்டரைக் கூப்பிட முடியுமா,ta,Taml,doctor|call,ai_draft,test
+s013_ta,வயிறு ரொம்ப வலிக்குது,ta,Taml,stomach|pain,ai_draft,test
+s015_ta,தண்ணி கொடு,ta,Taml,water,ai_draft,test
+s016_ta,என் வயிறு வலிக்குது,ta,Taml,stomach|pain,ai_draft,test
+s018_ta,டீ போடு,ta,Taml,tea,ai_draft,test
+s019_ta,உனக்கு கொஞ்சம் ஸ்ட்ராங்கா டீ போடட்டுமா?,ta,Taml,tea,ai_draft,test
+s020_ta,தலை வலி தாங்க முடியல,ta,Taml,headache,ai_draft,test
+s022_ta,முட்டை பொரியல்,ta,Taml,egg,ai_draft,test
+s023_ta,காய்கறி வாங்கணும்,ta,Taml,vegetable,ai_draft,test
+s025_ta,மாத்திரை எப்போ சாப்பிடணும்,ta,Taml,medicine|tablet,ai_draft,test
+s026_ta,உருளைக்கிழங்கு,ta,Taml,potato,ai_draft,test
+s028_ta,கழிப்பறை எங்கே,ta,Taml,toilet,ai_draft,test
+s029_ta,பக்கத்துல இருக்குற அரசு மருத்துவமனை எந்தப் பக்கம்,ta,Taml,hospital,ai_draft,test
+s030_ta,உப்பு கம்மியா இருக்கு,ta,Taml,salt,ai_draft,test
+s032_ta,வலி நிவாரணி மாத்திரை வேணும்,ta,Taml,medicine|tablet,ai_draft,test
+s033_ta,அம்மா எங்கே,ta,Taml,mother,ai_draft,test
+s035_ta,அம்மா எங்க இருக்காங்க,ta,Taml,mother,ai_draft,test
+s036_ta,அவ கர்ப்பமா இருக்கா,ta,Taml,pregnant,ai_draft,test
+s038_ta,மம்மி எங்கே,ta,Taml,mother,ai_draft,test
+s039_ta,என் தம்பி,ta,Taml,brother,ai_draft,test
+s040_ta,உடம்பு சரியில்ல,ta,Taml,sick|vomit,ai_draft,test
+s042_ta,அப்பா வீட்டுல இருக்கார்,ta,Taml,father,ai_draft,test
+s043_ta,என் தங்கச்சி,ta,Taml,sister,ai_draft,test
+s045_ta,அக்காவுக்கு கல்யாணம்,ta,Taml,sister|marriage,ai_draft,test
+s046_ta,அண்ணா,ta,Taml,brother,ai_draft,test
+s048_ta,அப்பா,ta,Taml,father,ai_draft,test
+s049_ta,பாட்டி வந்துட்டாங்க,ta,Taml,grandmother,ai_draft,test
+s050_ta,அக்கா,ta,Taml,sister,ai_draft,test
+s052_ta,என் அண்ணன்,ta,Taml,brother,ai_draft,test
+s053_ta,குட்டிப் பையன் ரொம்ப நேரமா அழுதுட்டு இருக்கான்,ta,Taml,baby|child|cry,ai_draft,test
+s055_ta,என் நண்பன்,ta,Taml,friend,ai_draft,test
+s056_ta,பாட்டி,ta,Taml,grandmother,ai_draft,test
+s058_ta,தலை கனமா இருக்கு,ta,Taml,headache,ai_draft,test
+s059_ta,தலை வலிக்குது,ta,Taml,headache|pain,ai_draft,test
+s060_ta,கணவர்,ta,Taml,husband,ai_draft,test
+s062_ta,காய்ச்சல் இருக்கு,ta,Taml,fever,ai_draft,test
+s063_ta,எனக்கு ஜுரம் வந்திருக்கு,ta,Taml,fever,ai_draft,test
+s065_ta,சப்பாத்தியும் காய்கறியும்,ta,Taml,roti|vegetable,ai_draft,test
+s066_ta,இருமல் நிக்கவே இல்ல,ta,Taml,cough,ai_draft,test
+s068_ta,காலை உணவு நேரம்,ta,Taml,breakfast,ai_draft,test
+s069_ta,மாம்பழம் ரொம்ப இனிப்பா இருக்கு,ta,Taml,mango|sweet,ai_draft,test
+s070_ta,வாந்தி வருது,ta,Taml,vomit,ai_draft,test
+s072_ta,காய்கறிகள்,ta,Taml,vegetable,ai_draft,test
+s073_ta,மழை பெய்யுது,ta,Taml,rain,ai_draft,test
+s075_ta,மருந்து சாப்பிடு,ta,Taml,medicine,ai_draft,test
+s076_ta,மழை கொட்டுது,ta,Taml,rain,ai_draft,test
+s078_ta,அடிபட்டுடுச்சு,ta,Taml,injury|pain,ai_draft,test
+s079_ta,யாராவது டாக்டருக்கு போன் பண்ணுங்க,ta,Taml,doctor|call,ai_draft,test
+s080_ta,வெளியே பயங்கர குளிர்,ta,Taml,cold,ai_draft,test
+s082_ta,மருந்து கொடு,ta,Taml,medicine,ai_draft,test
+s083_ta,மழை பெய்யுது பாரு,ta,Taml,rain,ai_draft,test
+s085_ta,நாளைக்கு பார்க்கலாம்,ta,Taml,tomorrow|meet,ai_draft,test
+s086_ta,சீக்கிரம் ஆம்புலன்ஸ் கூப்பிடு,ta,Taml,ambulance,ai_draft,test
+s088_ta,அப்போ நாளைக்கு சந்திக்கலாம்,ta,Taml,tomorrow|meet,ai_draft,test
+s089_ta,உடனே இங்க வா,ta,Taml,now|come,ai_draft,test
+s090_ta,உதவி செய்,ta,Taml,help,ai_draft,test
+s092_ta,இப்பவே,ta,Taml,now,ai_draft,test
+s093_ta,அப்புறம் பேசலாம்,ta,Taml,later,ai_draft,test
+s095_ta,நாளைக் காலையில மறுபடியும் சந்திக்கலாம்,ta,Taml,tomorrow|meet,ai_draft,test
+s096_ta,சாயங்காலம்,ta,Taml,evening,ai_draft,test
+s098_ta,"நிலம் ஆடுது, நிலநடுக்கம்",ta,Taml,earthquake,ai_draft,test
+s099_ta,இன்று,ta,Taml,today,ai_draft,test
+s100_ta,மணி என்ன?,ta,Taml,time,ai_draft,test
+s102_ta,வெள்ளம் வந்துடுச்சு,ta,Taml,flood,ai_draft,test
+s103_ta,மாலையில்,ta,Taml,evening,ai_draft,test
+s105_ta,இது என்ன விலை,ta,Taml,how_much|price,ai_draft,test
+s106_ta,நேற்று,ta,Taml,yesterday|tomorrow,ai_draft,test
+s108_ta,ரொம்ப அதிக விலை,ta,Taml,expensive,ai_draft,test
+s109_ta,ரொம்ப விலை அதிகம்,ta,Taml,expensive,ai_draft,test
+s110_ta,இன்றைய நாள்,ta,Taml,today|day,ai_draft,test
+s112_ta,பணம் கையில,ta,Taml,money,ai_draft,test
+s113_ta,"பாக்கெட் முழுசா காலி, ஒரு ரூபா கூட இல்ல",ta,Taml,money,ai_draft,test
+s115_ta,ரொம்ப காஸ்ட்லி,ta,Taml,expensive,ai_draft,test
+s116_ta,பில் கட்டு,ta,Taml,bill|pay,ai_draft,test
+s118_ta,எவ்வளவு விலை,ta,Taml,how_much|price,ai_draft,test
+s119_ta,சந்தைக்குப் போகணும்,ta,Taml,market,ai_draft,test
+s120_ta,மளிகைக் கடை,ta,Taml,shop|market,ai_draft,test
+s122_ta,ரொம்ப விலை அண்ணா,ta,Taml,expensive,ai_draft,test
+s123_ta,பஸ் எப்போ வரும்,ta,Taml,bus|when,ai_draft,test
+s125_ta,ரயில் ரெண்டு மணி நேரம் லேட்டா வருது,ta,Taml,train|late,ai_draft,test
+s126_ta,கொஞ்சம் குறைச்சு கொடுங்க,ta,Taml,cheap,ai_draft,test
+s128_ta,ரயில் நிலையம்,ta,Taml,station|train,ai_draft,test
+s129_ta,டிக்கெட் எங்கே கிடைக்கும்,ta,Taml,ticket,ai_draft,test
+s130_ta,பில் கொடுங்க,ta,Taml,bill,ai_draft,test
+s132_ta,டாக்ஸி,ta,Taml,taxi,ai_draft,test
+s133_ta,காப்பாத்துங்க!,ta,Taml,help,ai_draft,test
+s135_ta,யாராவது போலீசைக் கூப்பிடுங்க,ta,Taml,police,ai_draft,test
+s136_ta,சிக்னல்ல இடது பக்கம் திரும்பு,ta,Taml,left,ai_draft,test
+s138_ta,பஸ் ஸ்டாப் எங்கே,ta,Taml,bus,ai_draft,test
+s139_ta,தீ பிடிச்சுடுச்சு,ta,Taml,fire,ai_draft,test
+s140_ta,யாராவது 100க்கு போன் பண்ணுங்க,ta,Taml,police|call,ai_draft,test
+s142_ta,ஆட்டோ கூப்பிடு,ta,Taml,auto_rickshaw,ai_draft,test
+s143_ta,எனக்கு ரொம்ப பயமா இருக்கு,ta,Taml,afraid,ai_draft,test
+s145_ta,திருடன் ஓடிட்டான்,ta,Taml,thief,ai_draft,test
+s146_ta,டிக்கெட்,ta,Taml,ticket,ai_draft,test
+s148_ta,நான் பயப்படுறேன்,ta,Taml,afraid,ai_draft,test
+s149_ta,எனக்கு பயமா இருக்கு,ta,Taml,afraid,ai_draft,test
+s150_ta,நேரா போ,ta,Taml,straight,ai_draft,test
+s152_ta,நான் ரொம்ப களைப்பா இருக்கேன்,ta,Taml,tired,ai_draft,test
+s153_ta,நான் ரொம்ப சந்தோஷமா இருக்கேன்,ta,Taml,happy,ai_draft,test
+s155_ta,நன்றி,ta,Taml,thank_you,ai_draft,test
+s156_ta,ரொம்ப ரொம்ப நன்றி!!,ta,Taml,thank_you,ai_draft,test
+s158_ta,மழை,ta,Taml,rain,ai_draft,test
+s159_ta,மன்னிக்கவும்,ta,Taml,sorry,ai_draft,test
+s160_ta,என் தப்பு,ta,Taml,sorry,ai_draft,test
+s162_ta,"ரொம்ப குளிர்ந்த காத்து அடிக்குது, நடுங்குறேன்",ta,Taml,cold,ai_draft,test
+s163_ta,ஆமாம்,ta,Taml,yes,ai_draft,test
+s165_ta,மன்னிச்சுக்கோங்க,ta,Taml,sorry,ai_draft,test
+s166_ta,கோபப்படாதே,ta,Taml,angry,ai_draft,test
+s168_ta,இல்லை,ta,Taml,no,ai_draft,test
+s169_ta,மறுபடியும் சொல்லு,ta,Taml,again,ai_draft,test
+s170_ta,ரொம்ப சந்தோஷம்,ta,Taml,happy,ai_draft,test
+s172_ta,போயிட்டு வரேன்,ta,Taml,goodbye,ai_draft,test
+s173_ta,கொஞ்சம் மெதுவா பேசுங்க,ta,Taml,slow,ai_draft,test
+s175_ta,ஏன்?,ta,Taml,why,ai_draft,test
+s176_ta,ஹேய்,ta,Taml,hello,ai_draft,test
+s178_ta,நன்றிங்க,ta,Taml,thank_you,ai_draft,test
+s179_ta,பள்ளிக்கூடம் போகணும்,ta,Taml,school,ai_draft,test
+s180_ta,ஆசிரியர்,ta,Taml,teacher,ai_draft,test
+s182_ta,ஆமா,ta,Taml,yes,ai_draft,test
+s183_ta,புத்தகம் படி,ta,Taml,book|read,ai_draft,test
+s185_ta,கரண்ட் போயிடுச்சு,ta,Taml,electricity|light,ai_draft,test
+s186_ta,வேண்டாம்,ta,Taml,no,ai_draft,test
+s188_ta,லைட் அணைஞ்சு போச்சு,ta,Taml,electricity|light,ai_draft,test
+s189_ta,கொஞ்சம் ஃபேனை போடு,ta,Taml,fan,ai_draft,test
+s190_ta,யாரு,ta,Taml,who,ai_draft,test
+s192_ta,டிவி பாரு,ta,Taml,television,ai_draft,test
+s193_ta,தேர்வு எப்போ,ta,Taml,exam,ai_draft,test
+s195_ta,குளி,ta,Taml,bath,ai_draft,test
+s196_ta,சோப்பு போட்டு கை கழுவிட்டு வா,ta,Taml,wash|hand,ai_draft,test
+s198_ta,கதவை மூடு,ta,Taml,door|close,ai_draft,test
+s199_ta,தூங்குற நேரம்,ta,Taml,sleep|night,ai_draft,test
+s200_ta,ஞாயிற்றுக்கிழமை விடுமுறை,ta,Taml,sunday|holiday,ai_draft,test
+s202_ta,போனை எங்கே வெச்சேன்,ta,Taml,mobile_phone,ai_draft,test
+s203_ta,குளிக்கணும்,ta,Taml,bath,ai_draft,test
+s205_ta,இப்போ தூங்கு,ta,Taml,sleep,ai_draft,test
+s_moved_01_ta,பட்டாம்பூச்சி,ta,Taml,butterfly,ai_draft,test
+s_moved_03_ta,வண்ணத்துப்பூச்சி,ta,Taml,butterfly,ai_draft,test
+s_moved_04_ta,பூனை,ta,Taml,cat,ai_draft,test
+s_moved_06_ta,பூனை,ta,Taml,cat,ai_draft,test
+s_moved_07_ta,நாய்,ta,Taml,dog,ai_draft,test
+s_moved_08_ta,சிங்கம்,ta,Taml,lion,ai_draft,test
+s_moved_10_ta,கிரிக்கெட் மட்டை,ta,Taml,cricket_bat,ai_draft,test
+s002_te,నాకు దాహంగా ఉంది,te,Telu,thirsty|water,ai_draft,test
+s003_te,"గొంతు ఎండిపోయింది, తాగడానికి ఏదైనా ఇవ్వు",te,Telu,thirsty|water,ai_draft,test
+s005_te,నాకు చాలా ఆకలిగా ఉంది,te,Telu,hungry,ai_draft,test
+s006_te,ఆకలేస్తోంది రా,te,Telu,hungry,ai_draft,test
+s008_te,ఆకలితో చచ్చిపోతున్నా,te,Telu,hungry,ai_draft,test
+s009_te,డాక్టర్‌ని పిలవండి,te,Telu,doctor,ai_draft,test
+s010_te,భోజనం చేశావా?,te,Telu,food|eat,ai_draft,test
+s012_te,ఒక డాక్టర్‌ని పిలవగలవా,te,Telu,doctor|call,ai_draft,test
+s013_te,కడుపులో చాలా నొప్పిగా ఉంది,te,Telu,stomach|pain,ai_draft,test
+s015_te,నీళ్ళు ఇవ్వు,te,Telu,water,ai_draft,test
+s016_te,నా కడుపు నొప్పిగా ఉంది,te,Telu,stomach|pain,ai_draft,test
+s018_te,టీ పెట్టు,te,Telu,tea,ai_draft,test
+s019_te,నీ కోసం కాస్త స్ట్రాంగ్ టీ పెట్టనా?,te,Telu,tea,ai_draft,test
+s020_te,తల పగిలిపోయేంత నొప్పి,te,Telu,headache,ai_draft,test
+s022_te,గుడ్డు పొరటు,te,Telu,egg,ai_draft,test
+s023_te,కూరగాయలు కొనాలి,te,Telu,vegetable,ai_draft,test
+s025_te,మందు ఎప్పుడు వేసుకోవాలి,te,Telu,medicine|tablet,ai_draft,test
+s026_te,బంగాళాదుంప,te,Telu,potato,ai_draft,test
+s028_te,టాయిలెట్ ఎక్కడ,te,Telu,toilet,ai_draft,test
+s029_te,దగ్గర్లో ఉన్న ప్రభుత్వ ఆసుపత్రి ఏ వైపు,te,Telu,hospital,ai_draft,test
+s030_te,ఉప్పు తక్కువైంది,te,Telu,salt,ai_draft,test
+s032_te,నొప్పి మాత్రలు కావాలి,te,Telu,medicine|tablet,ai_draft,test
+s033_te,అమ్మ ఎక్కడ,te,Telu,mother,ai_draft,test
+s035_te,అమ్మ ఎక్కడ ఉంది,te,Telu,mother,ai_draft,test
+s036_te,ఆమె గర్భవతి,te,Telu,pregnant,ai_draft,test
+s038_te,మమ్మీ ఎక్కడ,te,Telu,mother,ai_draft,test
+s039_te,మా తమ్ముడు,te,Telu,brother,ai_draft,test
+s040_te,ఒంట్లో బాగాలేదు,te,Telu,sick|vomit,ai_draft,test
+s042_te,నాన్న ఇంట్లో ఉన్నారు,te,Telu,father,ai_draft,test
+s043_te,మా చెల్లెలు,te,Telu,sister,ai_draft,test
+s045_te,అక్క పెళ్లి,te,Telu,sister|marriage,ai_draft,test
+s046_te,అన్నయ్య,te,Telu,brother,ai_draft,test
+s048_te,నాన్న,te,Telu,father,ai_draft,test
+s049_te,నానమ్మ వచ్చేసింది,te,Telu,grandmother,ai_draft,test
+s050_te,అక్క,te,Telu,sister,ai_draft,test
+s052_te,మా అన్న,te,Telu,brother,ai_draft,test
+s053_te,చిన్నోడు చాలా సేపటి నుంచి ఏడుస్తున్నాడు,te,Telu,baby|child|cry,ai_draft,test
+s055_te,నా స్నేహితుడు,te,Telu,friend,ai_draft,test
+s056_te,అమ్మమ్మ,te,Telu,grandmother,ai_draft,test
+s058_te,తల బరువుగా ఉంది,te,Telu,headache,ai_draft,test
+s059_te,తల నొప్పిగా ఉంది,te,Telu,headache|pain,ai_draft,test
+s060_te,భర్త,te,Telu,husband,ai_draft,test
+s062_te,జ్వరం ఉంది,te,Telu,fever,ai_draft,test
+s063_te,నాకు జ్వరం వచ్చింది,te,Telu,fever,ai_draft,test
+s065_te,"రొట్టె, కూర",te,Telu,roti|vegetable,ai_draft,test
+s066_te,దగ్గు ఆగడం లేదు,te,Telu,cough,ai_draft,test
+s068_te,టిఫిన్ టైమ్,te,Telu,breakfast,ai_draft,test
+s069_te,మామిడిపండు చాలా తియ్యగా ఉంది,te,Telu,mango|sweet,ai_draft,test
+s070_te,వాంతులు అవుతున్నాయి,te,Telu,vomit,ai_draft,test
+s072_te,కూరగాయలు,te,Telu,vegetable,ai_draft,test
+s073_te,వర్షం పడుతోంది,te,Telu,rain,ai_draft,test
+s075_te,మందు వేసుకో,te,Telu,medicine,ai_draft,test
+s076_te,కుండపోత వర్షం,te,Telu,rain,ai_draft,test
+s078_te,దెబ్బ తగిలింది,te,Telu,injury|pain,ai_draft,test
+s079_te,ఎవరైనా డాక్టర్ గారికి ఫోన్ చేయండి,te,Telu,doctor|call,ai_draft,test
+s080_te,బయట గడ్డకట్టే చలి,te,Telu,cold,ai_draft,test
+s082_te,మందు ఇవ్వు,te,Telu,medicine,ai_draft,test
+s083_te,వాన కురుస్తోంది,te,Telu,rain,ai_draft,test
+s085_te,రేపు కలుద్దాం,te,Telu,tomorrow|meet,ai_draft,test
+s086_te,త్వరగా అంబులెన్స్ పిలవండి,te,Telu,ambulance,ai_draft,test
+s088_te,అయితే రేపు కలుద్దాం,te,Telu,tomorrow|meet,ai_draft,test
+s089_te,వెంటనే ఇక్కడికి రా,te,Telu,now|come,ai_draft,test
+s090_te,సహాయం చేయండి,te,Telu,help,ai_draft,test
+s092_te,ఇప్పుడే,te,Telu,now,ai_draft,test
+s093_te,తర్వాత మాట్లాడదాం,te,Telu,later,ai_draft,test
+s095_te,రేపు పొద్దున మళ్ళీ కలుద్దాం,te,Telu,tomorrow|meet,ai_draft,test
+s096_te,సాయంత్రం,te,Telu,evening,ai_draft,test
+s098_te,"నేల కదులుతోంది, భూకంపం",te,Telu,earthquake,ai_draft,test
+s099_te,ఈరోజు,te,Telu,today,ai_draft,test
+s100_te,టైమ్ ఎంత?,te,Telu,time,ai_draft,test
+s102_te,వరదలు వచ్చాయి,te,Telu,flood,ai_draft,test
+s103_te,సాయంత్రం పూట,te,Telu,evening,ai_draft,test
+s105_te,ఇది ఎంత,te,Telu,how_much|price,ai_draft,test
+s106_te,నిన్న,te,Telu,yesterday|tomorrow,ai_draft,test
+s108_te,చాలా ఎక్కువ ధర,te,Telu,expensive,ai_draft,test
+s109_te,చాలా ఖరీదు,te,Telu,expensive,ai_draft,test
+s110_te,ఈ రోజు,te,Telu,today|day,ai_draft,test
+s112_te,నగదు,te,Telu,money,ai_draft,test
+s113_te,"జేబు పూర్తిగా ఖాళీ, ఒక్క రూపాయి కూడా లేదు",te,Telu,money,ai_draft,test
+s115_te,చాలా ఖరీదైనది,te,Telu,expensive,ai_draft,test
+s116_te,బిల్లు కట్టు,te,Telu,bill|pay,ai_draft,test
+s118_te,ఎంత ధర,te,Telu,how_much|price,ai_draft,test
+s119_te,మార్కెట్‌కి వెళ్ళాలి,te,Telu,market,ai_draft,test
+s120_te,కిరాణా కొట్టు,te,Telu,shop|market,ai_draft,test
+s122_te,చాలా ఖరీదు అన్నా,te,Telu,expensive,ai_draft,test
+s123_te,బస్సు ఎప్పుడు వస్తుంది,te,Telu,bus|when,ai_draft,test
+s125_te,రైలు రెండు గంటలు ఆలస్యంగా నడుస్తోంది,te,Telu,train|late,ai_draft,test
+s126_te,కాస్త తక్కువకి ఇవ్వండి,te,Telu,cheap,ai_draft,test
+s128_te,రైల్వే స్టేషన్,te,Telu,station|train,ai_draft,test
+s129_te,టికెట్ ఎక్కడ దొరుకుతుంది,te,Telu,ticket,ai_draft,test
+s130_te,బిల్లు ఇవ్వండి,te,Telu,bill,ai_draft,test
+s132_te,టాక్సీ,te,Telu,taxi,ai_draft,test
+s133_te,కాపాడండి!,te,Telu,help,ai_draft,test
+s135_te,ఎవరైనా పోలీసుల్ని పిలవండి,te,Telu,police,ai_draft,test
+s136_te,సిగ్నల్ దగ్గర ఎడమవైపు తిరుగు,te,Telu,left,ai_draft,test
+s138_te,బస్ స్టాప్ ఎక్కడ,te,Telu,bus,ai_draft,test
+s139_te,మంటలు అంటుకున్నాయి,te,Telu,fire,ai_draft,test
+s140_te,ఎవరైనా 100కి ఫోన్ చేయండి,te,Telu,police|call,ai_draft,test
+s142_te,ఆటో పిలువు,te,Telu,auto_rickshaw,ai_draft,test
+s143_te,నాకు చాలా భయంగా ఉంది,te,Telu,afraid,ai_draft,test
+s145_te,దొంగ పారిపోయాడు,te,Telu,thief,ai_draft,test
+s146_te,టికెట్,te,Telu,ticket,ai_draft,test
+s148_te,నేను భయపడుతున్నా,te,Telu,afraid,ai_draft,test
+s149_te,నాకు భయమేస్తోంది,te,Telu,afraid,ai_draft,test
+s150_te,నేరుగా వెళ్ళు,te,Telu,straight,ai_draft,test
+s152_te,నేను బాగా అలిసిపోయాను,te,Telu,tired,ai_draft,test
+s153_te,నేను చాలా సంతోషంగా ఉన్నాను,te,Telu,happy,ai_draft,test
+s155_te,ధన్యవాదాలు,te,Telu,thank_you,ai_draft,test
+s156_te,చాలా చాలా థ్యాంక్స్!!,te,Telu,thank_you,ai_draft,test
+s158_te,వర్షం,te,Telu,rain,ai_draft,test
+s159_te,క్షమించండి,te,Telu,sorry,ai_draft,test
+s160_te,నా తప్పే,te,Telu,sorry,ai_draft,test
+s162_te,"చాలా చల్లటి గాలి వీస్తోంది, వణుకుతున్నా",te,Telu,cold,ai_draft,test
+s163_te,అవును,te,Telu,yes,ai_draft,test
+s165_te,మన్నించండి,te,Telu,sorry,ai_draft,test
+s166_te,కోపం తెచ్చుకోకు,te,Telu,angry,ai_draft,test
+s168_te,లేదు,te,Telu,no,ai_draft,test
+s169_te,మళ్ళీ చెప్పు,te,Telu,again,ai_draft,test
+s170_te,చాలా సంతోషం,te,Telu,happy,ai_draft,test
+s172_te,వెళ్ళొస్తా,te,Telu,goodbye,ai_draft,test
+s173_te,కొంచెం నెమ్మదిగా మాట్లాడండి,te,Telu,slow,ai_draft,test
+s175_te,ఎందుకు?,te,Telu,why,ai_draft,test
+s176_te,హాయ్,te,Telu,hello,ai_draft,test
+s178_te,కృతజ్ఞతలు,te,Telu,thank_you,ai_draft,test
+s179_te,బడికి వెళ్ళాలి,te,Telu,school,ai_draft,test
+s180_te,టీచర్,te,Telu,teacher,ai_draft,test
+s182_te,ఔను,te,Telu,yes,ai_draft,test
+s183_te,పుస్తకం చదువు,te,Telu,book|read,ai_draft,test
+s185_te,కరెంటు పోయింది,te,Telu,electricity|light,ai_draft,test
+s186_te,వద్దు,te,Telu,no,ai_draft,test
+s188_te,లైట్లు ఆరిపోయాయి,te,Telu,electricity|light,ai_draft,test
+s189_te,కాస్త ఫ్యాన్ వేయి,te,Telu,fan,ai_draft,test
+s190_te,ఎవరు,te,Telu,who,ai_draft,test
+s192_te,టీవీ చూడు,te,Telu,television,ai_draft,test
+s193_te,పరీక్ష ఎప్పుడు,te,Telu,exam,ai_draft,test
+s195_te,స్నానం చేయి,te,Telu,bath,ai_draft,test
+s196_te,సబ్బుతో చేతులు కడుక్కొని రా,te,Telu,wash|hand,ai_draft,test
+s198_te,తలుపు వేయి,te,Telu,door|close,ai_draft,test
+s199_te,పడుకునే సమయం,te,Telu,sleep|night,ai_draft,test
+s200_te,ఆదివారం సెలవు,te,Telu,sunday|holiday,ai_draft,test
+s202_te,ఫోన్ ఎక్కడ పెట్టాను,te,Telu,mobile_phone,ai_draft,test
+s203_te,స్నానం చేయాలి,te,Telu,bath,ai_draft,test
+s205_te,ఇక పడుకో,te,Telu,sleep,ai_draft,test
+s_moved_01_te,సీతాకోకచిలుక,te,Telu,butterfly,ai_draft,test
+s_moved_03_te,సీతాకోకచిలుక,te,Telu,butterfly,ai_draft,test
+s_moved_04_te,పిల్లి,te,Telu,cat,ai_draft,test
+s_moved_06_te,పిల్లి,te,Telu,cat,ai_draft,test
+s_moved_07_te,కుక్క,te,Telu,dog,ai_draft,test
+s_moved_08_te,సింహం,te,Telu,lion,ai_draft,test
+s_moved_10_te,క్రికెట్ బ్యాట్,te,Telu,cricket_bat,ai_draft,test
+s002_ur,مجھے پیاس لگی ہے,ur,Arab,thirsty|water,ai_draft,test
+s003_ur,گلا سوکھ گیا ہے، کچھ پینے کو دو,ur,Arab,thirsty|water,ai_draft,test
+s005_ur,مجھے بہت بھوک لگ رہی ہے,ur,Arab,hungry,ai_draft,test
+s006_ur,بھوک لگی ہے یار,ur,Arab,hungry,ai_draft,test
+s008_ur,بھوک سے مر رہا ہوں,ur,Arab,hungry,ai_draft,test
+s009_ur,ڈاکٹر کو بلائیے,ur,Arab,doctor,ai_draft,test
+s010_ur,کھانا کھایا؟,ur,Arab,food|eat,ai_draft,test
+s012_ur,کیا آپ ڈاکٹر کو بلا سکتے ہیں,ur,Arab,doctor|call,ai_draft,test
+s013_ur,پیٹ میں بہت درد ہو رہا ہے,ur,Arab,stomach|pain,ai_draft,test
+s015_ur,پانی دو نا,ur,Arab,water,ai_draft,test
+s016_ur,میرا پیٹ دکھ رہا ہے,ur,Arab,stomach|pain,ai_draft,test
+s018_ur,چائے بناؤ نا,ur,Arab,tea,ai_draft,test
+s019_ur,آپ کے لیے تھوڑی کڑک چائے بناؤں؟,ur,Arab,tea,ai_draft,test
+s020_ur,سر پھٹا جا رہا ہے درد سے,ur,Arab,headache,ai_draft,test
+s022_ur,انڈے کی بھرجی,ur,Arab,egg,ai_draft,test
+s023_ur,سبزی لانی ہے,ur,Arab,vegetable,ai_draft,test
+s025_ur,دوا کب لینی ہے,ur,Arab,medicine|tablet,ai_draft,test
+s026_ur,آلو,ur,Arab,potato,ai_draft,test
+s028_ur,بیت الخلا کہاں ہے,ur,Arab,toilet,ai_draft,test
+s029_ur,سب سے قریبی سرکاری اسپتال کس طرف ہے,ur,Arab,hospital,ai_draft,test
+s030_ur,نمک کم ہے,ur,Arab,salt,ai_draft,test
+s032_ur,درد کی گولیاں چاہئیں,ur,Arab,medicine|tablet,ai_draft,test
+s033_ur,ماں کہاں ہے,ur,Arab,mother,ai_draft,test
+s035_ur,امی کہاں ہیں,ur,Arab,mother,ai_draft,test
+s036_ur,وہ امید سے ہے,ur,Arab,pregnant,ai_draft,test
+s038_ur,ممی کہاں ہیں,ur,Arab,mother,ai_draft,test
+s039_ur,میرا بھائی,ur,Arab,brother,ai_draft,test
+s040_ur,طبیعت خراب لگ رہی ہے,ur,Arab,sick|vomit,ai_draft,test
+s042_ur,ابو گھر پر ہیں,ur,Arab,father,ai_draft,test
+s043_ur,میری بہن,ur,Arab,sister,ai_draft,test
+s045_ur,بہن کی شادی ہے,ur,Arab,sister|marriage,ai_draft,test
+s046_ur,بھائی جان,ur,Arab,brother,ai_draft,test
+s048_ur,ابا,ur,Arab,father,ai_draft,test
+s049_ur,دادی آ گئیں,ur,Arab,grandmother,ai_draft,test
+s050_ur,آپا,ur,Arab,sister,ai_draft,test
+s052_ur,میرا بھیا,ur,Arab,brother,ai_draft,test
+s053_ur,چھوٹا کب سے روئے جا رہا ہے,ur,Arab,baby|child|cry,ai_draft,test
+s055_ur,میرا دوست,ur,Arab,friend,ai_draft,test
+s056_ur,دادی اماں,ur,Arab,grandmother,ai_draft,test
+s058_ur,سر بھاری بھاری لگ رہا ہے,ur,Arab,headache,ai_draft,test
+s059_ur,سر میں درد ہے,ur,Arab,headache|pain,ai_draft,test
+s060_ur,شوہر,ur,Arab,husband,ai_draft,test
+s062_ur,بخار ہے,ur,Arab,fever,ai_draft,test
+s063_ur,مجھے بخار آیا ہے,ur,Arab,fever,ai_draft,test
+s065_ur,روٹی اور سبزی,ur,Arab,roti|vegetable,ai_draft,test
+s066_ur,کھانسی رک ہی نہیں رہی,ur,Arab,cough,ai_draft,test
+s068_ur,ناشتے کا وقت,ur,Arab,breakfast,ai_draft,test
+s069_ur,آم بہت میٹھا ہے,ur,Arab,mango|sweet,ai_draft,test
+s070_ur,الٹی ہو رہی ہے,ur,Arab,vomit,ai_draft,test
+s072_ur,سبزیاں,ur,Arab,vegetable,ai_draft,test
+s073_ur,بارش ہو رہی ہے,ur,Arab,rain,ai_draft,test
+s075_ur,دوا لے لو,ur,Arab,medicine,ai_draft,test
+s076_ur,موسلا دھار بارش ہو رہی ہے,ur,Arab,rain,ai_draft,test
+s078_ur,چوٹ لگ گئی,ur,Arab,injury|pain,ai_draft,test
+s079_ur,کوئی ڈاکٹر صاحب کو فون کرو,ur,Arab,doctor|call,ai_draft,test
+s080_ur,باہر کڑاکے کی سردی ہے,ur,Arab,cold,ai_draft,test
+s082_ur,دوا دو,ur,Arab,medicine,ai_draft,test
+s083_ur,بارش برس رہی ہے,ur,Arab,rain,ai_draft,test
+s085_ur,کل ملتے ہیں,ur,Arab,tomorrow|meet,ai_draft,test
+s086_ur,جلدی ایمبولینس بلاؤ,ur,Arab,ambulance,ai_draft,test
+s088_ur,تو پھر کل ملتے ہیں,ur,Arab,tomorrow|meet,ai_draft,test
+s089_ur,فوراً یہاں آ جاؤ,ur,Arab,now|come,ai_draft,test
+s090_ur,مدد کرو,ur,Arab,help,ai_draft,test
+s092_ur,ابھی کے ابھی,ur,Arab,now,ai_draft,test
+s093_ur,بعد میں بات کریں گے,ur,Arab,later,ai_draft,test
+s095_ur,کل صبح پھر ملتے ہیں,ur,Arab,tomorrow|meet,ai_draft,test
+s096_ur,شام کو,ur,Arab,evening,ai_draft,test
+s098_ur,زمین ہل رہی ہے، زلزلہ آیا ہے,ur,Arab,earthquake,ai_draft,test
+s099_ur,آج,ur,Arab,today,ai_draft,test
+s100_ur,کیا وقت ہوا ہے؟,ur,Arab,time,ai_draft,test
+s102_ur,سیلاب آ گیا,ur,Arab,flood,ai_draft,test
+s103_ur,شام کے وقت,ur,Arab,evening,ai_draft,test
+s105_ur,یہ کتنے کا ہے,ur,Arab,how_much|price,ai_draft,test
+s106_ur,گزشتہ کل,ur,Arab,yesterday|tomorrow,ai_draft,test
+s108_ur,بہت زیادہ مہنگا,ur,Arab,expensive,ai_draft,test
+s109_ur,بہت مہنگا ہے,ur,Arab,expensive,ai_draft,test
+s110_ur,آج کا دن,ur,Arab,today|day,ai_draft,test
+s112_ur,نقد,ur,Arab,money,ai_draft,test
+s113_ur,جیب بالکل خالی ہے، ایک روپیہ بھی نہیں,ur,Arab,money,ai_draft,test
+s115_ur,بڑا مہنگا ہے,ur,Arab,expensive,ai_draft,test
+s116_ur,بل ادا کر دو,ur,Arab,bill|pay,ai_draft,test
+s118_ur,کتنے کا ہے,ur,Arab,how_much|price,ai_draft,test
+s119_ur,بازار جانا ہے,ur,Arab,market,ai_draft,test
+s120_ur,کریانے کی دکان,ur,Arab,shop|market,ai_draft,test
+s122_ur,بہت مہنگا ہے بھائی,ur,Arab,expensive,ai_draft,test
+s123_ur,بس کب آئے گی,ur,Arab,bus|when,ai_draft,test
+s125_ur,ٹرین دو گھنٹے دیر سے چل رہی ہے,ur,Arab,train|late,ai_draft,test
+s126_ur,تھوڑا سستا دو,ur,Arab,cheap,ai_draft,test
+s128_ur,ریلوے اسٹیشن,ur,Arab,station|train,ai_draft,test
+s129_ur,ٹکٹ کہاں ملے گا,ur,Arab,ticket,ai_draft,test
+s130_ur,بل دے دو,ur,Arab,bill,ai_draft,test
+s132_ur,ٹیکسی,ur,Arab,taxi,ai_draft,test
+s133_ur,بچاؤ!,ur,Arab,help,ai_draft,test
+s135_ur,کوئی پولیس کو بلاؤ,ur,Arab,police,ai_draft,test
+s136_ur,سگنل سے بائیں مڑ جاؤ,ur,Arab,left,ai_draft,test
+s138_ur,بس اسٹاپ کہاں ہے,ur,Arab,bus,ai_draft,test
+s139_ur,آگ لگ گئی,ur,Arab,fire,ai_draft,test
+s140_ur,کوئی 100 نمبر پر فون کرو,ur,Arab,police|call,ai_draft,test
+s142_ur,رکشہ بلاؤ,ur,Arab,auto_rickshaw,ai_draft,test
+s143_ur,مجھے بہت گھبراہٹ ہو رہی ہے,ur,Arab,afraid,ai_draft,test
+s145_ur,چور بھاگ گیا,ur,Arab,thief,ai_draft,test
+s146_ur,ٹکٹ,ur,Arab,ticket,ai_draft,test
+s148_ur,میں ڈرا ہوا ہوں,ur,Arab,afraid,ai_draft,test
+s149_ur,مجھے ڈر لگ رہا ہے,ur,Arab,afraid,ai_draft,test
+s150_ur,سیدھے جاؤ,ur,Arab,straight,ai_draft,test
+s152_ur,میں بہت تھک گیا ہوں,ur,Arab,tired,ai_draft,test
+s153_ur,میں بہت خوش ہوں,ur,Arab,happy,ai_draft,test
+s155_ur,شکریہ,ur,Arab,thank_you,ai_draft,test
+s156_ur,بہت بہت شکریہ!!,ur,Arab,thank_you,ai_draft,test
+s158_ur,بارش,ur,Arab,rain,ai_draft,test
+s159_ur,معاف کیجیے,ur,Arab,sorry,ai_draft,test
+s160_ur,میری غلطی,ur,Arab,sorry,ai_draft,test
+s162_ur,بہت ٹھنڈی ہوا چل رہی ہے، کانپ رہا ہوں,ur,Arab,cold,ai_draft,test
+s163_ur,ہاں,ur,Arab,yes,ai_draft,test
+s165_ur,معذرت,ur,Arab,sorry,ai_draft,test
+s166_ur,غصہ مت کرو,ur,Arab,angry,ai_draft,test
+s168_ur,نہیں جی,ur,Arab,no,ai_draft,test
+s169_ur,پھر سے بولو,ur,Arab,again,ai_draft,test
+s170_ur,بہت خوش ہوں,ur,Arab,happy,ai_draft,test
+s172_ur,خدا حافظ,ur,Arab,goodbye,ai_draft,test
+s173_ur,ذرا آہستہ بولیے,ur,Arab,slow,ai_draft,test
+s175_ur,کیوں؟,ur,Arab,why,ai_draft,test
+s176_ur,ارے سنو,ur,Arab,hello,ai_draft,test
+s178_ur,مہربانی,ur,Arab,thank_you,ai_draft,test
+s179_ur,اسکول جانا ہے,ur,Arab,school,ai_draft,test
+s180_ur,استاد,ur,Arab,teacher,ai_draft,test
+s182_ur,جی ہاں,ur,Arab,yes,ai_draft,test
+s183_ur,کتاب پڑھو,ur,Arab,book|read,ai_draft,test
+s185_ur,بجلی چلی گئی,ur,Arab,electricity|light,ai_draft,test
+s186_ur,نہیں,ur,Arab,no,ai_draft,test
+s188_ur,بتیاں بجھ گئیں,ur,Arab,electricity|light,ai_draft,test
+s189_ur,ذرا پنکھا چلا دو,ur,Arab,fan,ai_draft,test
+s190_ur,کون ہے,ur,Arab,who,ai_draft,test
+s192_ur,ٹی وی دیکھو,ur,Arab,television,ai_draft,test
+s193_ur,امتحان کب ہے,ur,Arab,exam,ai_draft,test
+s195_ur,نہا لو,ur,Arab,bath,ai_draft,test
+s196_ur,صابن سے ہاتھ دھو کر آؤ,ur,Arab,wash|hand,ai_draft,test
+s198_ur,دروازہ بند کرو,ur,Arab,door|close,ai_draft,test
+s199_ur,سونے کا وقت,ur,Arab,sleep|night,ai_draft,test
+s200_ur,اتوار کو چھٹی ہے,ur,Arab,sunday|holiday,ai_draft,test
+s202_ur,فون کہاں رکھا,ur,Arab,mobile_phone,ai_draft,test
+s203_ur,نہانا ہے,ur,Arab,bath,ai_draft,test
+s205_ur,اب سو جاؤ,ur,Arab,sleep,ai_draft,test
+s_moved_01_ur,تتلی,ur,Arab,butterfly,ai_draft,test
+s_moved_03_ur,تتلی,ur,Arab,butterfly,ai_draft,test
+s_moved_04_ur,بلی,ur,Arab,cat,ai_draft,test
+s_moved_06_ur,بلی,ur,Arab,cat,ai_draft,test
+s_moved_07_ur,کتا,ur,Arab,dog,ai_draft,test
+s_moved_08_ur,شیر,ur,Arab,lion,ai_draft,test
+s_moved_10_ur,کرکٹ کا بلا,ur,Arab,cricket_bat,ai_draft,test

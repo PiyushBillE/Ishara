@@ -1,6 +1,6 @@
 # Samvaad: evaluation results
 
-Run 2026-12-17 14:35 · commit `945780d` · 5789 anchors for 626 signs · Param 2 Embedding, 1024 dims · query instruction: *Given a word or short phrase in any Indian language or English, find the dictionary entry with the same meaning.*
+Run 2026-12-17 15:07 · commit `e4e00d9` · 5789 anchors for 626 signs · Param 2 Embedding, 1024 dims · query instruction: *Given a word or short phrase in any Indian language or English, find the dictionary entry with the same meaning.*
 
 Reported numbers use the **test split** (150 sign queries, 14 no-match queries). Thresholds are chosen on the dev split (65 + 7) only.
 
@@ -17,6 +17,45 @@ Reported numbers use the **test split** (150 sign queries, 14 no-match queries).
 Dev split, for reference (used for tuning): n=65, top-1 83%, top-3 98%.
 
 ![Top-1 by language](charts/top1_by_language.png)
+
+
+## All 22 scheduled languages, plus Hinglish and English (test split)
+
+The 150 test queries above, translated into each of the other 20 scheduled languages (`evaluation/queries_languages.csv`, 3,000 queries). The translations are AI-drafted and were not reviewed by native speakers, so treat these as indicative. The same expected signs are used, and nothing from this file was added to the anchors.
+
+| Language | n | Param 2 top-1 | top-3 | MRR | Answered (not abstained) | Fuzzy lexical top-1 | Exact label top-1 |
+|---|---|---|---|---|---|---|---|
+| Hindi (Devanagari) (original) | 33 | 91% | 100% | 0.95 | 88% | 70% | 9% |
+| Hinglish (Latin) (original) | 46 | 80% | 87% | 0.85 | 85% | 74% | 17% |
+| Marathi (Devanagari) (original) | 31 | 90% | 100% | 0.95 | 90% | 71% | 23% |
+| English (original) | 40 | 82% | 98% | 0.90 | 75% | 45% | 0% |
+| Assamese | 150 | 69% | 85% | 0.78 | 73% | 1% | 0% |
+| Bengali | 150 | 75% | 89% | 0.83 | 80% | 6% | 0% |
+| Bodo | 150 | 53% | 65% | 0.61 | 55% | 31% | 5% |
+| Dogri | 150 | 70% | 87% | 0.79 | 81% | 39% | 9% |
+| Gujarati | 150 | 74% | 92% | 0.83 | 85% | 0% | 0% |
+| Kannada | 150 | 72% | 87% | 0.80 | 77% | 0% | 0% |
+| Kashmiri | 150 | 59% | 73% | 0.67 | 65% | 45% | 6% |
+| Konkani | 150 | 73% | 87% | 0.81 | 76% | 37% | 4% |
+| Maithili | 150 | 72% | 87% | 0.80 | 80% | 42% | 7% |
+| Malayalam | 150 | 70% | 82% | 0.77 | 73% | 0% | 0% |
+| Manipuri (Meitei Mayek) | 150 | 30% | 37% | 0.36 | 52% | 36% | 7% |
+| Nepali | 150 | 68% | 85% | 0.78 | 71% | 33% | 4% |
+| Odia | 150 | 73% | 86% | 0.80 | 76% | 0% | 0% |
+| Punjabi | 150 | 75% | 93% | 0.84 | 83% | 0% | 0% |
+| Sanskrit | 150 | 69% | 87% | 0.78 | 66% | 15% | 1% |
+| Santali (Ol Chiki) | 150 | 43% | 55% | 0.51 | 57% | 24% | 3% |
+| Sindhi | 150 | 52% | 63% | 0.60 | 54% | 43% | 6% |
+| Tamil | 150 | 72% | 84% | 0.80 | 62% | 0% | 0% |
+| Telugu | 150 | 68% | 90% | 0.79 | 65% | 0% | 0% |
+| Urdu | 150 | 80% | 94% | 0.87 | 83% | 19% | 1% |
+| **All 20 translated languages** | 3000 | 66% | 80% | 0.74 | 71% | 18% | 3% |
+
+Across the 20 translated languages Param 2 top-1 ranges from 30% to 80% (median 70%); the fuzzy keyword baseline averages 18%, because spelling cannot cross scripts and languages. * = original test queries.
+
+![Top-1 in every language](charts/top1_all_languages.png)
+
+Every translated query with what each system returned: `evaluation/outputs_languages.csv`.
 
 ## Ablation (test split, the 4 test-set languages)
 

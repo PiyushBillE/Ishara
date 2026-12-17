@@ -18,8 +18,14 @@ from ishara.script_detect import detect_script  # noqa: E402
 from leakage import leakage_report, summary_line  # noqa: E402
 
 QUERY_COLUMNS = ["query_id", "query", "lang", "script", "expected_sign_ids", "author", "split"]
-LANG_SCRIPT = {"en": "Latn", "hi": "Deva", "hi-Latn": "Latn", "mr": "Deva", "ta": "Taml", "bn": "Beng"}
-FILES = {"signs": "queries_signs.csv", "none": "queries_none.csv", "phrases": "queries_phrases.csv"}
+LANG_SCRIPT = {"en": "Latn", "hi": "Deva", "hi-Latn": "Latn", "mr": "Deva", "ta": "Taml", "bn": "Beng",
+               # the other scheduled languages (queries_languages.csv: the test split translated)
+               "as": "Beng", "brx": "Deva", "doi": "Deva", "gu": "Gujr", "kn": "Knda", "ks": "Arab", "kok": "Deva",
+               "mai": "Deva", "ml": "Mlym", "mni": "Mtei", "ne": "Deva", "or": "Orya", "pa": "Guru", "sa": "Deva",
+               "sat": "Olck", "sd": "Arab", "te": "Telu", "ur": "Arab"}
+FILES = {"signs": "queries_signs.csv", "none": "queries_none.csv", "phrases": "queries_phrases.csv",
+         "languages": "queries_languages.csv"}
+OPTIONAL = {"phrases", "languages"}
 
 
 def read_queries(name: str) -> pd.DataFrame | None:
@@ -80,7 +86,7 @@ def check(name: str, q: pd.DataFrame, known_signs: set, known_phrases: set, errs
     norm_dup = q[q["query"].str.lower().duplicated(keep=False) & (q["query"] != "")]
     if len(norm_dup):
         warns.append(f"{where}: same query text appears more than once: {ids(norm_dup)}")
-    if len(q):
+    if len(q) and name != "languages":  # the translated set is test-only by design
         dev = (q.split == "dev").mean()
         if not 0.2 <= dev <= 0.4:
             warns.append(f"{where}: dev share is {dev:.0%} (aim for ~30%)")
@@ -103,7 +109,7 @@ def run_check() -> int:
     for name in FILES:
         q = read_queries(name)
         if q is None:
-            (warns if name == "phrases" else errs).append(f"{FILES[name]} not found")
+            (warns if name in OPTIONAL else errs).append(f"{FILES[name]} not found")
             continue
         check(name, q, set(signs.sign_id), known_phrases, errs, warns)
         if "query_id" in q and "query" in q:
@@ -131,7 +137,10 @@ def run_check() -> int:
 # ---------------------------------------------------------------- full evaluation (T10)
 VERIFIED = ["hi", "hi-Latn", "mr", "en"]
 LANG_LABEL = {"hi": "Hindi (Devanagari)", "hi-Latn": "Hinglish (Latin)", "mr": "Marathi (Devanagari)",
-              "en": "English", "ta": "Tamil", "bn": "Bengali"}
+              "en": "English", "ta": "Tamil", "bn": "Bengali", "as": "Assamese", "brx": "Bodo", "doi": "Dogri",
+              "gu": "Gujarati", "kn": "Kannada", "ks": "Kashmiri", "kok": "Konkani", "mai": "Maithili",
+              "ml": "Malayalam", "mni": "Manipuri (Meitei Mayek)", "ne": "Nepali", "or": "Odia", "pa": "Punjabi",
+              "sa": "Sanskrit", "sat": "Santali (Ol Chiki)", "sd": "Sindhi", "te": "Telugu", "ur": "Urdu"}
 
 
 def embed_queries(texts: list[str]):
@@ -347,6 +356,94 @@ def write_outputs(qs, none, ix, sem, fuz, exa, rank_p2, sem_none) -> None:
         pd.DataFrame(nrows).to_csv(config.EVAL_DIR / "outputs_none.csv", index=False, encoding="utf-8")
 
 
+def chart_languages(rows: list[tuple[str, float, float]], path: Path):
+    """Horizontal bars, one row per language: Param 2 vs the fuzzy keyword baseline (top-1)."""
+    import matplotlib
+    matplotlib.use("Agg")
+    import matplotlib.pyplot as plt
+    import numpy as np
+    y = np.arange(len(rows))
+    fig, ax = plt.subplots(figsize=(7.5, 0.3 * len(rows) + 1.2))
+    for k, (name, color) in enumerate([("Param 2", "#2a6fdb"), ("Fuzzy lexical", "#9aa5b1")]):
+        bars = ax.barh(y + (k - 0.5) * 0.4, [r[1 + k] * 100 for r in rows], 0.4, label=name, color=color)
+        ax.bar_label(bars, fmt="%.0f", fontsize=7, padding=2)
+    ax.set_yticks(y, [r[0] for r in rows], fontsize=8)
+    ax.invert_yaxis()
+    ax.set_xlim(0, 108)
+    ax.set_xlabel("Top-1 accuracy (%), 150 test queries per language")
+    ax.spines[["top", "right"]].set_visible(False)
+    ax.legend(frameon=False, fontsize=8, ncol=2, loc="lower left", bbox_to_anchor=(0, 1.0))
+    fig.tight_layout()
+    path.parent.mkdir(exist_ok=True)
+    fig.savefig(path, dpi=150)
+    plt.close(fig)
+
+
+def languages_section(ix, sid_pos, qs, systems, top, test) -> list[str]:
+    """The same 150 test queries in the 20 other scheduled languages (queries_languages.csv)."""
+    import numpy as np
+    from baseline import exact_gloss_scores, fuzzy_scores
+    lq = read_queries("languages")
+    if lq is None:
+        return []
+    lq = lq.apply(lambda c: c.str.strip())
+    exp = [[sid_pos[x] for x in s.split("|") if x] for s in lq.expected_sign_ids]
+    sem = sem_scores(embed_queries(lq["query"].tolist()), ix)
+    fuz = fuzzy_scores(lq["query"].tolist(), ix)
+    exa = exact_gloss_scores(lq["query"].tolist(), ix)
+    rp, rf, re_ = ranks(sem, exp), ranks(fuz, exp), ranks(exa, exp, zero_is_miss=True)
+    ltop = sem.max(1)
+    lo_t = config.LOW_THRESHOLD
+    P, F, E = "Param 2 (all anchors)", "Fuzzy lexical (same anchors)", "Exact label lookup"
+
+    L = ["\n## All 22 scheduled languages, plus Hinglish and English (test split)\n",
+         "The 150 test queries above, translated into each of the other 20 scheduled languages "
+         "(`evaluation/queries_languages.csv`, 3,000 queries). The translations are AI-drafted and were not reviewed "
+         "by native speakers, so treat these as indicative. The same expected signs are used, and nothing from this "
+         "file was added to the anchors.\n",
+         "| Language | n | Param 2 top-1 | top-3 | MRR | Answered (not abstained) | Fuzzy lexical top-1 | Exact label top-1 |",
+         "|---|---|---|---|---|---|---|---|"]
+    rows, chart_rows = [], []
+    for lg in VERIFIED:
+        m = test & (qs.lang == lg).values
+        rows.append((LANG_LABEL[lg] + " (original)", metrics(systems[P][m]), metrics(systems[F][m]),
+                     metrics(systems[E][m]), float((top[m] >= lo_t).mean())))
+    for lg in sorted(lq.lang.unique(), key=lambda c: LANG_LABEL[c]):
+        m = (lq.lang == lg).values
+        rows.append((LANG_LABEL[lg], metrics(rp[m]), metrics(rf[m]), metrics(re_[m]), float((ltop[m] >= lo_t).mean())))
+    for name, p, f, e, ans in rows:
+        L.append(f"| {name} | {p['n']} | {pct(p['top1'])} | {pct(p['top3'])} | {mrr_s(p)} | {ans:.0%} | "
+                 f"{pct(f['top1'])} | {pct(e['top1'])} |")
+        chart_rows.append((name.replace(" (original)", "*"), p["top1"], f["top1"]))
+    a, af, ae = metrics(rp), metrics(rf), metrics(re_)
+    L.append(f"| **All 20 translated languages** | {a['n']} | {pct(a['top1'])} | {pct(a['top3'])} | {mrr_s(a)} | "
+             f"{(ltop >= lo_t).mean():.0%} | {pct(af['top1'])} | {pct(ae['top1'])} |")
+    per = [metrics(rp[(lq.lang == lg).values])["top1"] for lg in lq.lang.unique()]
+    L.append(f"\nAcross the 20 translated languages Param 2 top-1 ranges from {min(per):.0%} to {max(per):.0%} "
+             f"(median {np.median(per):.0%}); the fuzzy keyword baseline averages {af['top1']:.0%}, because "
+             f"spelling cannot cross scripts and languages. * = original test queries.\n")
+    chart_languages(chart_rows, config.EVAL_DIR / "charts" / "top1_all_languages.png")
+    L.append("![Top-1 in every language](charts/top1_all_languages.png)\n")
+
+    signs = ix["signs"]
+    out = []
+    for j in range(len(lq)):
+        e = set(lq.expected_sign_ids.iat[j].split("|"))
+        order = np.argsort(-sem[j], kind="stable")[:3]
+        fk = int(np.argmax(fuz[j]))
+        out.append({"query_id": lq.query_id.iat[j], "lang": lq.lang.iat[j], "query": lq["query"].iat[j],
+                    "expected": lq.expected_sign_ids.iat[j], "param2_top1": signs[order[0]],
+                    "param2_top3": "|".join(signs[k] for k in order), "param2_score": f"{sem[j, order[0]]:.3f}",
+                    "param2_right_top1": signs[order[0]] in e,
+                    "param2_rank_of_expected": "" if np.isinf(rp[j]) else int(rp[j]),
+                    "fuzzy_top1": signs[fk], "fuzzy_right_top1": signs[fk] in e})
+    pd.DataFrame(out).to_csv(config.EVAL_DIR / "outputs_languages.csv", index=False, encoding="utf-8")
+    L.append("Every translated query with what each system returned: `evaluation/outputs_languages.csv`.")
+    print(f"20 translated languages (n={a['n']}): Param 2 top-1 {pct(a['top1'])} top-3 {pct(a['top3'])} | "
+          f"fuzzy {pct(af['top1'])} | per-language top-1 {min(per):.0%}-{max(per):.0%}")
+    return L
+
+
 def run_eval() -> int:
     import subprocess
     import time
@@ -423,7 +520,9 @@ def run_eval() -> int:
     chart(chart_rows, config.EVAL_DIR / "charts" / "top1_by_language.png")
     L.append("![Top-1 by language](charts/top1_by_language.png)\n")
 
-    L.append("## Ablation (test split, the 4 test-set languages)\n")
+    L.extend(languages_section(ix, sid_pos, qs, systems, top, test))
+
+    L.append("\n## Ablation (test split, the 4 test-set languages)\n")
     L.append("| System | top-1 | top-3 | MRR |")
     L.append("|---|---|---|---|")
     mv = test & qs.lang.isin(VERIFIED).values
