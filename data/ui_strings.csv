@@ -95,7 +95,7 @@ browse signs that are close in meaning.
 
 **Limits.** This is a word-level aid, not a translator: ISL has its own grammar. Regional sign variants
 exist. Hindi labels, meanings and the Hindi interface text were drafted with an AI coding assistant.
-Type in any Indian language: Param 2 matches meaning across languages. Hindi, Hinglish, Marathi and English are tested. A spot check of 9 more (Tamil, Bengali, Telugu, Gujarati, Kannada, Malayalam, Punjabi, Odia, Urdu) found the right sign for 32 of 36 common words and 6 of 6 short sentences, but no native speaker has verified them yet.","**इशारा सेतु** सुनने वाले लोगों को अपनी भाषा में लिखे किसी रोज़मर्रा के शब्द का भारतीय सांकेतिक भाषा (ISL) संकेत
+Type in any Indian language: Param 2 matches meaning across languages. Hindi, Hinglish, Marathi and English are tested. A spot check of all 22 scheduled languages of India found the right sign for 80% of common words and 89% of short sentences. Bodo, Kashmiri, Manipuri, Santali and Sindhi are weak, and no native speaker has verified any of them yet.","**इशारा सेतु** सुनने वाले लोगों को अपनी भाषा में लिखे किसी रोज़मर्रा के शब्द का भारतीय सांकेतिक भाषा (ISL) संकेत
 खोजने में मदद करता है। इसमें 22 विषयों के **{n_signs} रोज़मर्रा के संकेत** हैं: परिवार, खाना, सेहत, समय, संख्याएँ,
 यातायात, आपातकाल और भी बहुत कुछ।
 
@@ -122,7 +122,7 @@ ISL व्याकरण नहीं।
 
 **सीमाएँ।** यह शब्द-स्तर की मदद है, अनुवादक नहीं: ISL का अपना व्याकरण है। इलाक़े के हिसाब से संकेत अलग हो सकते हैं।
 हिंदी नाम, अर्थ और हिंदी इंटरफ़ेस के पाठ एक AI कोडिंग सहायक की मदद से लिखे गए हैं।
-किसी भी भारतीय भाषा में लिखें: Param 2 अलग-अलग भाषाओं में अर्थ मिलाता है। हिंदी, हिंग्लिश, मराठी और अंग्रेज़ी जाँची गई हैं। 9 और भाषाओं (तमिल, बांग्ला, तेलुगु, गुजराती, कन्नड़, मलयालम, पंजाबी, ओड़िया, उर्दू) की एक छोटी जाँच में 36 में से 32 आम शब्दों और 6 में से 6 छोटे वाक्यों का सही संकेत मिला, पर किसी मूल वक्ता ने अभी इन्हें जाँचा नहीं है।",ai_draft
+किसी भी भारतीय भाषा में लिखें: Param 2 अलग-अलग भाषाओं में अर्थ मिलाता है। हिंदी, हिंग्लिश, मराठी और अंग्रेज़ी जाँची गई हैं। भारत की सभी 22 अनुसूचित भाषाओं की एक छोटी जाँच में 80% आम शब्दों और 89% छोटे वाक्यों का सही संकेत मिला। बोडो, कश्मीरी, मणिपुरी, संथाली और सिंधी में नतीजे कमज़ोर हैं, और किसी मूल वक्ता ने अभी इनमें से किसी को जाँचा नहीं है।",ai_draft
 try_example,Or try an example:,या कोई उदाहरण आज़माएँ:,ai_draft
 tab_search,Search,खोजें,ai_draft
 search_intro,"Type a word or a whole sentence in any Indian language or English. See the Indian Sign Language sign, or the signs for an everyday sentence. Tested in Hindi, Hinglish, Marathi and English; other languages usually work but are not yet verified.","किसी भी भारतीय भाषा या अंग्रेज़ी में कोई शब्द या पूरा वाक्य लिखें। उसका भारतीय सांकेतिक भाषा (ISL) संकेत देखें, या रोज़मर्रा के वाक्य के संकेत। हिंदी, हिंग्लिश, मराठी और अंग्रेज़ी में जाँचा गया है; दूसरी भाषाएँ आम तौर पर काम करती हैं, पर अभी जाँची नहीं गई हैं।",ai_draft

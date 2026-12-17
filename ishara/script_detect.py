@@ -6,12 +6,12 @@ Hindi vs Marathi cannot be told apart by script (both Devanagari): callers must 
 RANGES = [
     ("Deva", 0x0900, 0x097F), ("Beng", 0x0980, 0x09FF), ("Guru", 0x0A00, 0x0A7F), ("Gujr", 0x0A80, 0x0AFF),
     ("Orya", 0x0B00, 0x0B7F), ("Taml", 0x0B80, 0x0BFF), ("Telu", 0x0C00, 0x0C7F), ("Knda", 0x0C80, 0x0CFF),
-    ("Mlym", 0x0D00, 0x0D7F), ("Arab", 0x0600, 0x06FF), ("Olck", 0x1C50, 0x1C7F),
+    ("Mlym", 0x0D00, 0x0D7F), ("Arab", 0x0600, 0x06FF), ("Olck", 0x1C50, 0x1C7F), ("Mtei", 0xABC0, 0xABFF),
     ("Latn", 0x0041, 0x005A), ("Latn", 0x0061, 0x007A), ("Latn", 0x00C0, 0x024F),
 ]
 NAMES = {"Deva": "Devanagari", "Beng": "Bengali", "Guru": "Gurmukhi", "Gujr": "Gujarati", "Orya": "Odia",
          "Taml": "Tamil", "Telu": "Telugu", "Knda": "Kannada", "Mlym": "Malayalam", "Arab": "Perso-Arabic",
-         "Olck": "Ol Chiki", "Latn": "Latin", "Zyyy": "unknown"}
+         "Olck": "Ol Chiki", "Mtei": "Meitei Mayek", "Latn": "Latin", "Zyyy": "unknown"}
 
 
 def char_script(ch: str) -> str | None:

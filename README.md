@@ -90,11 +90,23 @@ You can type in any of these. Search works on meaning, so you don't need the exa
 | Level | Languages |
 |---|---|
 | **Tested** (full test set, about 85% right on the first answer) | Hindi, Hinglish (Hindi typed in English letters), Marathi, English |
-| **Spot-checked** (32 of 36 common words and 6 of 6 short sentences right; not verified by native speakers) | Tamil, Bengali, Telugu, Gujarati, Kannada, Malayalam, Punjabi, Odia, Urdu |
-| **Accepted but untested** | Other Indian languages written in Devanagari (e.g. Nepali, Konkani, Sanskrit), Bengali–Assamese, or Ol Chiki (Santali) script, and any of the languages above typed in English letters |
+| **Works well in a spot check** (5–6 of 6 words and 2 of 2 sentences right) | Assamese, Bengali, Dogri, Gujarati, Kannada, Konkani, Maithili, Malayalam, Nepali, Odia, Punjabi, Sanskrit, Tamil, Telugu, Urdu |
+| **Weak in a spot check** (often declines; use Hindi or English instead) | Bodo, Kashmiri, Manipuri, Santali, Sindhi |
+
+**22-language spot check** ([`eval/language_probe.md`](eval/language_probe.md), `python scripts/language_probe.py`): all 22 scheduled
+languages of India, each with 6 everyday words (water, mother, doctor, rain, house, thank you) and 2 sentences ("I am hungry",
+"Where is the hospital?"), typed in the language's usual script into the real search box.
+- **Words:** 106 of 132 right (80%); the app declined 17 and was wrong on 9. **Sentences:** 39 of 44 right (89%), 4 declined, 1 wrong.
+- When it fails, it mostly **declines** rather than showing a wrong sign. Common misses: the informal word for mother
+  (*amma*, *aama*) in Tamil, Telugu, Kannada and Nepali is declined, and a few sound-alikes slip through (Bodo नो "house" → NO,
+  Punjabi ਮੀਂਹ "rain" → FROG).
+- **Manipuri** does poorly in Meitei Mayek script (1 of 6 words) and somewhat better in Bengali script (3 of 6).
+- The probe words and sentences are AI-drafted and **not checked by native speakers**, so some misses may be translation
+  errors, especially for Bodo, Kashmiri, Manipuri, Santali and Sindhi. Nothing in the app was tuned on them.
 
 The app recognises the script of what you type by Unicode ranges only (no language-detection model): Devanagari, Bengali,
-Gurmukhi, Gujarati, Odia, Tamil, Telugu, Kannada, Malayalam, Arabic (Urdu), Ol Chiki and Latin. Answers are shown with
+Gurmukhi, Gujarati, Odia, Tamil, Telugu, Kannada, Malayalam, Perso-Arabic (Urdu, Kashmiri, Sindhi), Ol Chiki (Santali),
+Meitei Mayek (Manipuri) and Latin. Answers are shown with
 English and Hindi labels; the interface itself is in English or Hindi.
 
 ## How it works
@@ -277,7 +289,7 @@ latency (median 3.4 s per live query); error analysis.
 - **AI-drafted text, not yet reviewed by native speakers.** The labels, meanings, anchors and Hindi interface text are
   AI-drafted. We are a two-person team, and reviewing 626 signs and 3,764 anchor texts with native speakers of each language
   needs far more time than the hackathon allowed. Mistakes are possible; native-speaker review is the first item on our list after the event.
-- **Only 4 languages verified:** Hindi, Hinglish, Marathi and English. Param 2 matches meaning across languages, so others usually work too, but they are unverified: a spot check (AI-drafted, not checked by native speakers) of water, mother, doctor and rain in Tamil, Bengali, Telugu, Gujarati, Kannada, Malayalam, Punjabi, Odia and Urdu found the right sign for 32 of 36. Three times it declined ("mother" in Tamil, Telugu, Kannada) and once it was wrong (Punjabi ਮੀਂਹ → FROG). 6 of 6 short sentences in 6 of these languages were right. Other languages typed in English letters (e.g. Tamil in Roman script) are untested.
+- **Only 4 languages verified:** Hindi, Hinglish, Marathi and English. A spot check of all 22 scheduled languages (AI-drafted, not checked by native speakers) found the right sign for 80% of common words and 89% of short sentences; Bodo, Kashmiri, Manipuri, Santali and Sindhi are weak. See *Languages you can type in*.
 - **Speed:** each new search needs the Param 2 API (median ~3.4 s per query in our logs). Repeated searches are served from the cache.
 - **Purpose:** this tool helps hearing people take a first step. It doesn't replace learning ISL, Deaf teachers or
   interpreters. Deaf ISL users are the experts on their language.
