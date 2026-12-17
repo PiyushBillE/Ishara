@@ -5,7 +5,7 @@ Tested in Hindi, Hinglish, Marathi, English and the 20 other scheduled languages
 
 Live app: **https://ishara-i95y57x5phbrnjflvnltsv.streamlit.app/**
 
-<img src="docs/screenshot.jpg" alt="Samvaad: typing kal shows the ISL signs for yesterday and tomorrow" width="520">
+<img src="extra/screenshot.jpg" alt="Samvaad: typing kal shows the ISL signs for yesterday and tomorrow" width="520">
 
 *One search box: typing* `kal` *shows YESTERDAY (and TOMORROW below it), with the ISLRTC video, a confidence level and why it matched.* Try it: [`?q=kal`](https://ishara-i95y57x5phbrnjflvnltsv.streamlit.app/?q=kal)
 
@@ -35,7 +35,7 @@ There is **one search box**. Type a word or a whole sentence, and the app picks 
 - **any other sentence** → the key signs for its words, in your order.
 
 A **Show as** switch (Best match · Signs · Phrase · Key signs) lets you pick another view. The choice is made by fixed
-rules in `ishara/router.py`, not by a model.
+rules in `src/ishara/router.py`, not by a model.
 
 | Type this | You get |
 |---|---|
@@ -96,7 +96,7 @@ The table shows how each group was measured.
 | **Spot check** (5–6 of 6 words and 2 of 2 sentences right) | Assamese, Bengali, Dogri, Gujarati, Kannada, Konkani, Maithili, Malayalam, Nepali, Odia, Punjabi, Sanskrit, Tamil, Telugu, Urdu |
 | **Strengthened with added sign names** (about 80 everyday signs named in each; held-out sentences 13/36 → 29/36, no wrong answers; Bodo is still the weakest) | Bodo, Kashmiri, Manipuri (Meitei Mayek and Bengali script), Santali, Sindhi |
 
-**22-language spot check** ([`eval/language_probe.md`](eval/language_probe.md), `python scripts/language_probe.py`): all 22 scheduled
+**22-language spot check** ([`evaluation/language_probe.md`](evaluation/language_probe.md), `python src/scripts/language_probe.py`): all 22 scheduled
 languages of India, each with 6 everyday words (water, mother, doctor, rain, house, thank you) and 2 sentences ("I am hungry",
 "Where is the hospital?"), typed in the language's usual script into the real search box.
 - **Before the added names (clean run):** words 106 of 132 right (80%); the app declined 17 and was wrong on 9. **Sentences:** 39 of 44 right (89%), 4 declined, 1 wrong.
@@ -154,46 +154,46 @@ English and Hindi labels; the interface itself is in English or Hindi.
   separate index (`cache/phrase_vectors.npz`), scored the same way, with its own threshold. Below it the app says
   *"No matching everyday phrase"*.
 - **Works when the API doesn't.** Every query vector is cached, keyed by the text, the instruction and the size.
-  - `scripts/prewarm_cache.py` saves 155 showcase queries (`data/demo_queries.csv`) in advance.
+  - `src/scripts/prewarm_cache.py` saves 155 showcase queries (`data/demo_queries.csv`) in advance.
   - If the Param 2 service stops answering, the app says so. It then offers those saved queries in a searchable picker, and their
     results are computed exactly as in live mode, from the saved vectors.
   - **Spelling fallback.** If a new search can't reach Param 2, the app still answers plain words whose spelling is almost exactly a
-    sign label (*pani*, *पाणी*, *doctr* → DOCTOR), clearly marked "Spelling match (no meaning search)" (`ishara/fallback.py`,
+    sign label (*pani*, *पाणी*, *doctr* → DOCTOR), clearly marked "Spelling match (no meaning search)" (`src/ishara/fallback.py`,
     RapidFuzz string similarity, no model). It declines anything else. On the test set it answers 13% of sign queries, all of
     them correctly, and shows nothing for any of the 14 no-match queries.
   - A dropped connection (for example a DNS blip) gets one extra try; a slow reply does not, so users never wait longer.
   - After a failed search, unsaved queries fail fast for 30 seconds instead of making users wait. A slow key-signs batch does not trigger this. `?debug=1` shows the last API error (never the key).
 - **Grouping without labels.** The Explore tab clusters the sign vectors (the mean of each sign's anchor vectors) with
-  k-means++ plus spherical k-means in numpy (`ishara/clusters.py`, fixed seed, best of 10 restarts).
-- **One box, fixed routing.** `ishara/router.py` decides what to show: a High-confidence everyday-phrase match wins; otherwise one or two content words (filler words like *hai*, *ko*, *the* don't count) show single signs; longer text shows a Medium phrase match, else key signs. Sign and phrase search embed the same text with the same instruction, so they share one cached vector: a search costs one Param 2 call, plus one to three batched calls only when it falls through to key signs.
+  k-means++ plus spherical k-means in numpy (`src/ishara/clusters.py`, fixed seed, best of 10 restarts).
+- **One box, fixed routing.** `src/ishara/router.py` decides what to show: a High-confidence everyday-phrase match wins; otherwise one or two content words (filler words like *hai*, *ko*, *the* don't count) show single signs; longer text shows a Medium phrase match, else key signs. Sign and phrase search embed the same text with the same instruction, so they share one cached vector: a search costs one Param 2 call, plus one to three batched calls only when it falls through to key signs.
 - **Nothing is generated.** Every word on screen comes from a data file or a fixed UI string.
 
 ## Every model call
 
-All model access goes through one function, `ishara/embed.py:embed`. It checks a local cache first and logs every API call
+All model access goes through one function, `src/ishara/embed.py:embed`. It checks a local cache first and logs every API call
 to `logs/model_calls.jsonl`: call site, kind, number of texts, dimensions, latency and status. It never logs the text or the key.
 
 | # | Where (file:function) | When | Input | Output | Approx. calls |
 |---|---|---|---|---|---|
-| 1 | `ishara/embed.py:embed` via `ishara/index.py:build` and `ishara/phrases.py:build` (`scripts/build_index.py`) | Build time, when anchors change | Sign anchor texts (5,789) and phrase anchor texts (483), batches of 32, no instruction | Vectors → `cache/vectors.npz`, `cache/phrase_vectors.npz` | ~104 batches for a full rebuild; only new texts afterwards |
-| 2 | `ishara/embed.py:embed` via `ishara/search.py:search` (called by `ishara/router.py:route` from `app.py`) | Each search, skipped on a cache hit | The user's normalised query, with the query instruction | 1 vector | ≤ 1 per query |
-| 2b | `ishara/embed.py:embed` via `ishara/phrases.py:search_phrases` (called by `ishara/router.py:route` from `app.py`) | Each search with more than one word, skipped on a cache hit | The same text as row 2, so the same cached vector | – | 0 extra |
-| 2c | `ishara/embed.py:embed` via `ishara/keyideas.py:key_ideas` (called by `ishara/router.py:route` from `app.py`) | Only when routing falls through to key signs (or *Show as: Key signs*), skipped on a cache hit | All 1–3-word spans inside each clause (≤ 30 words), with the query instruction, in batches of 32 | 1 vector per span | ≤ 3 per query (1 for a short sentence) |
-| 3 | `ishara/embed.py:embed` via `eval/run_eval.py:embed_queries` | Evaluation time | Test, no-match and phrase queries (297), batches of 4 | Vectors (cached) | ~75 batches per first run, 0 on re-runs |
-| 3b | `ishara/embed.py:embed` via `scripts/prewarm_cache.py` (through `search` and `search_phrases`) | Before the demo | The 155 saved showcase queries (words, phrases, key-sign sentences), run through the search box's routing too | Vectors (cached) | ≤ ~170 on the first run, 0 afterwards |
-| 4 | `ishara/embed.py:embed` via `scripts/probe_param2.py` | Once, before building (go/no-go probe) | 35 probe queries and 40 short documents (30 labels, 10 sentences) × 3 instructions × 2 sizes | Vectors (cached) | 15 (logged) |
+| 1 | `src/ishara/embed.py:embed` via `src/ishara/index.py:build` and `src/ishara/phrases.py:build` (`src/scripts/build_index.py`) | Build time, when anchors change | Sign anchor texts (5,789) and phrase anchor texts (483), batches of 32, no instruction | Vectors → `cache/vectors.npz`, `cache/phrase_vectors.npz` | ~104 batches for a full rebuild; only new texts afterwards |
+| 2 | `src/ishara/embed.py:embed` via `src/ishara/search.py:search` (called by `src/ishara/router.py:route` from `app.py`) | Each search, skipped on a cache hit | The user's normalised query, with the query instruction | 1 vector | ≤ 1 per query |
+| 2b | `src/ishara/embed.py:embed` via `src/ishara/phrases.py:search_phrases` (called by `src/ishara/router.py:route` from `app.py`) | Each search with more than one word, skipped on a cache hit | The same text as row 2, so the same cached vector | – | 0 extra |
+| 2c | `src/ishara/embed.py:embed` via `src/ishara/keyideas.py:key_ideas` (called by `src/ishara/router.py:route` from `app.py`) | Only when routing falls through to key signs (or *Show as: Key signs*), skipped on a cache hit | All 1–3-word spans inside each clause (≤ 30 words), with the query instruction, in batches of 32 | 1 vector per span | ≤ 3 per query (1 for a short sentence) |
+| 3 | `src/ishara/embed.py:embed` via `src/evaluation/run_eval.py:embed_queries` | Evaluation time | Test, no-match and phrase queries (297), batches of 4 | Vectors (cached) | ~75 batches per first run, 0 on re-runs |
+| 3b | `src/ishara/embed.py:embed` via `src/scripts/prewarm_cache.py` (through `search` and `search_phrases`) | Before the demo | The 155 saved showcase queries (words, phrases, key-sign sentences), run through the search box's routing too | Vectors (cached) | ≤ ~170 on the first run, 0 afterwards |
+| 4 | `src/ishara/embed.py:embed` via `src/scripts/probe_param2.py` | Once, before building (go/no-go probe) | 35 probe queries and 40 short documents (30 labels, 10 sentences) × 3 instructions × 2 sizes | Vectors (cached) | 15 (logged) |
 
 Endpoint: Param 2 Embedding `/v1/embeddings` only. The `/v1/rerank` and `/v1/score` endpoints are never called.
 
 **No other AI model, LLM, translation, speech, OCR, language-ID or re-ranking component is used.**
-- Script detection uses Unicode-range rules (`ishara/script_detect.py`).
-- Text normalisation uses string rules (`ishara/normalize.py`).
+- Script detection uses Unicode-range rules (`src/ishara/script_detect.py`).
+- Text normalisation uses string rules (`src/ishara/normalize.py`).
 - The lexical baseline and the offline spelling fallback use rapidfuzz string similarity (no model).
 - Dependencies: streamlit, numpy, pandas, requests, python-dotenv, rapidfuzz and matplotlib (`requirements.txt`).
 
 ### Compliance audit
 
-`scripts/audit_model_calls.py` checks the rules automatically:
+`src/scripts/audit_model_calls.py` checks the rules automatically:
 - banned packages, in imports (parsed from the code), in `requirements.txt` and in the environment;
 - a single model gateway;
 - no `/rerank` or `/score` calls;
@@ -206,22 +206,22 @@ It never prints secrets. We tested it on purpose-planted violations: all 7 were 
 The call log also counts one-off development checks; all of them went through `embed()`.
 
 <!-- audit:start -->
-Audit of commit `39ed94f`: all checks passed. Output of `python scripts/audit_model_calls.py`:
+Audit of commit `945780d`: all checks passed. Output of `python src/scripts/audit_model_calls.py`:
 
 | Result | Check | Detail |
 |---|---|---|
-| PASS | No banned package imported | 26 Python files scanned (AST imports) |
+| PASS | No banned package imported | 31 Python files scanned (AST imports) |
 | PASS | requirements.txt only has allowed packages | matplotlib, numpy, pandas, python-dotenv, rapidfuzz, requests, streamlit |
 | PASS | No banned package installed in this environment | 43 packages checked |
-| PASS | Only embed.py (and the Drive lister) use an HTTP library | ishara/embed.py → Param 2 /v1/embeddings; scripts/list_drive_files.py → Google Drive metadata (files.list), not a model |
-| PASS | Model URL used only in embed.py (defined in config.py) | EMBED_URL read only by ishara/embed.py |
+| PASS | Only embed.py (and the Drive lister) use an HTTP library | src/ishara/embed.py → Param 2 /v1/embeddings; src/scripts/list_drive_files.py → Google Drive metadata (files.list), not a model |
+| PASS | Model URL used only in embed.py (defined in config.py) | EMBED_URL read only by src/ishara/embed.py |
 | PASS | /v1/rerank and /v1/score never called | not referenced in code |
-| INFO | embed() call sites (8) | eval/run_eval.py:embed_queries (call_site=eval); ishara/index.py:build (call_site=build_index); ishara/keyideas.py:key_ideas (call_site=(passed in)); ishara/phrases.py:build (call_site=build_phrase_index); ishara/phrases.py:search_phrases (call_site=(passed in)); ishara/search.py:search (call_site=(passed in)); scripts/probe_param2.py:main (call_site=probe_param2); scripts/probe_param2.py:run (call_site=probe_param2) |
+| INFO | embed() call sites (8) | src/evaluation/run_eval.py:embed_queries (call_site=eval); src/ishara/index.py:build (call_site=build_index); src/ishara/keyideas.py:key_ideas (call_site=(passed in)); src/ishara/phrases.py:build (call_site=build_phrase_index); src/ishara/phrases.py:search_phrases (call_site=(passed in)); src/ishara/search.py:search (call_site=(passed in)); src/scripts/probe_param2.py:main (call_site=probe_param2); src/scripts/probe_param2.py:run (call_site=probe_param2) |
 | PASS | FAKE_EMBED and OFFLINE off (env and .env) | both off |
 | PASS | .env is git-ignored and not tracked | ok |
-| PASS | No API key in git history or tracked files | 2 keys from .env searched (full value and prefix) across 57 commits and 123 tracked files |
-| PASS | Only eval/run_eval.py names the eval query files | checked string constants (docstrings excluded) |
-| INFO | Model call log: 666 API calls, 608 OK | build_index 195, prewarm 150, eval 82, search 59, calibration 42, lang_probe 35, phrase_smoke 30, probe_param2 15, expand_check 10, t2_check 8, app 7, diag 5, app_keyideas 4, t_long_keyideas 4, keyideas 3, fix_check 3, timeout_test 2, phrases 2, prewarm_keyideas 2, diag_keyideas 2, t_long 2, app_phrases 1, build_phrase_index 1, t23_health 1, lang_probe_keyideas 1 |
+| PASS | No API key in git history or tracked files | 2 keys from .env searched (full value and prefix) across 63 commits and 143 tracked files |
+| PASS | Only src/evaluation/run_eval.py names the test query files | checked string constants (docstrings excluded) |
+| INFO | Model call log: 851 API calls, 789 OK | build_index 206, lang_probe 192, prewarm 150, eval 82, search 59, calibration 42, phrase_smoke 30, lang_probe_keyideas 18, probe_param2 15, expand_check 10, t2_check 8, app 7, diag 5, app_keyideas 4, t_long_keyideas 4, keyideas 3, fix_check 3, timeout_test 2, phrases 2, prewarm_keyideas 2, diag_keyideas 2, t_long 2, app_phrases 1, build_phrase_index 1, t23_health 1 |
 <!-- audit:end -->
 
 ## Data and credits
@@ -231,8 +231,8 @@ Audit of commit `39ed94f`: all checks passed. Output of `python scripts/audit_mo
   - We listed the folder's metadata only: 15,463 video files.
 - **Signs (626 in 22 topics):** family, food, health, time, numbers, transport, emergency, money, school, places,
   home, feelings, weather, actions, questions and replies, animals, nature, colours, clothes, body, describing words and jobs.
-  - We picked them from an everyday-word list and matched them to ISLRTC file names by rule (`scripts/select_signs.py`).
-  - The first 324 were chosen at the start; 300 more were added on 17 Dec (`scripts/add_signs.py`, from `data/raw/new_signs_*.txt`)
+  - We picked them from an everyday-word list and matched them to ISLRTC file names by rule (`src/scripts/select_signs.py`).
+  - The first 324 were chosen at the start; 300 more were added on 17 Dec (`src/scripts/add_signs.py`, from `data/raw/new_signs_*.txt`)
     using only words with an exact ISLRTC file name, leaving out ambiguous names (*fly*, *ring*, *date*) and academic-only videos.
     Two more followed: *buy* (ISLRTC's *purchase* video) and *cricket bat*.
   - Some common words have no ISLRTC video under any name we could find: *need, bed, leg, dirty, bring, dal, rupee, church*.
@@ -245,9 +245,9 @@ Audit of commit `39ed94f`: all checks passed. Output of `python scripts/audit_mo
 
 ## Evaluation
 
-Full results are in [`eval/results.md`](eval/results.md); reproduce them with `python eval/run_eval.py`.
+Full results are in [`evaluation/results.md`](evaluation/results.md); reproduce them with `python src/evaluation/run_eval.py`.
 
-**What the product returned for every query:** [`eval/outputs_signs.csv`](eval/outputs_signs.csv) lists all 215 sign queries with the expected sign, Param 2's top 3, its score, the confidence the app shows, whether it was right, and what the two keyword baselines (fuzzy match and exact label lookup) returned. [`eval/outputs_none.csv`](eval/outputs_none.csv) does the same for the 21 queries that have no sign in the dictionary (right = the app said *No confident match*). The test queries themselves are in `eval/queries_signs.csv`, `eval/queries_none.csv` and `eval/queries_phrases.csv`.
+**What the product returned for every query:** [`evaluation/outputs_signs.csv`](evaluation/outputs_signs.csv) lists all 215 sign queries with the expected sign, Param 2's top 3, its score, the confidence the app shows, whether it was right, and what the two keyword baselines (fuzzy match and exact label lookup) returned. [`evaluation/outputs_none.csv`](evaluation/outputs_none.csv) does the same for the 21 queries that have no sign in the dictionary (right = the app said *No confident match*). The test queries themselves are in `evaluation/queries_signs.csv`, `evaluation/queries_none.csv` and `evaluation/queries_phrases.csv`.
 > **Note:** the test queries were AI-drafted, like the anchors, and then
 > **reviewed by a team member (Harshal Sukhdare)**; they were not written by native speakers or real users. We rewrote every
 > query that copied an anchor sentence (the leakage check now finds 0 copies in 297 queries).
@@ -265,7 +265,7 @@ Full results are in [`eval/results.md`](eval/results.md); reproduce them with `p
 | English | 40 | **82%** | 98% | 0.90 | 45% | 0% |
 | **All** | **150** | **85%** | **95%** | **0.91** | 65% | 12% |
 
-![Top-1 by language](eval/charts/top1_by_language.png)
+![Top-1 by language](evaluation/charts/top1_by_language.png)
 
 - **Against the baselines:** Param 2 is **+20 points top-1** over fuzzy string matching on the *same* anchor texts,
   and +73 over exact label lookup, which is how ISL dictionaries are searched today. The biggest gain is English (+37),
@@ -335,6 +335,18 @@ What we would add with no hackathon constraints (time, the Param-2-only model ru
 - **Learn mode.** A sign of the day, flashcards and short quizzes built from the same dictionary.
 - **"Wrong sign?" button.** Let users flag bad matches so reviewers can fix the anchors (without touching the test set).
 
+## Repo layout
+
+| Folder | What's in it |
+|---|---|
+| [`src/`](src) | All code. [`src/app.py`](src/app.py) is the Streamlit app (front end); [`src/ishara/`](src/ishara) is the search engine, with [`src/ishara/embed.py`](src/ishara/embed.py) the only file that calls Param 2; [`src/scripts/`](src/scripts) builds the data and index, audits model calls and runs the smoke test; [`src/evaluation/`](src/evaluation) runs the evaluation and the keyword baselines. The top-level `app.py` only starts `src/app.py`, because Streamlit Cloud runs `app.py`. |
+| [`evaluation/`](evaluation) | Test queries (`queries_*.csv`), what the product returned for each (`outputs_*.csv`), results ([`results.md`](evaluation/results.md), chart) and the 22-language spot check. |
+| [`data/`](data) | The 626 signs, their multilingual anchor texts, the 120 everyday phrases and all interface text (English and Hindi). |
+| [`cache/`](cache) | Param 2 vectors for every anchor, and the embedding cache, so the app and the evaluation run without re-embedding. |
+| [`extra/`](extra) | Screenshot. |
+| [`assets/`](assets) | App icon. |
+| `.env.example`, `requirements.txt`, `.gitignore` | Variable names only (the real `.env` is git-ignored), Python packages, ignore rules. |
+
 ## Run locally
 
 ```powershell
@@ -345,14 +357,14 @@ streamlit run app.py
 ```
 
 Other commands:
-- `python scripts/validate_data.py`: check all data files.
-- `python scripts/build_index.py`: re-embed the anchors after they change.
-- `python -m ishara.search "pani"`: search from the command line.
-- `python eval/run_eval.py`: run the evaluation.
-- `python scripts/prewarm_cache.py`: save the showcase queries in the cache.
+- `python src/scripts/validate_data.py`: check all data files.
+- `python src/scripts/build_index.py`: re-embed the anchors after they change.
+- `cd src; python -m ishara.search "pani"`: search from the command line.
+- `python src/evaluation/run_eval.py`: run the evaluation.
+- `python src/scripts/prewarm_cache.py`: save the showcase queries in the cache.
 - Offline mode, served from the cache only: `$env:OFFLINE=1; streamlit run app.py`.
-- `python scripts/language_probe.py`: the 22-language spot check.
-- `$env:OFFLINE=1; python scripts/smoke_test.py`: offline smoke test (saved queries, spelling fallback, script detection,
+- `python src/scripts/language_probe.py`: the 22-language spot check.
+- `$env:OFFLINE=1; python src/scripts/smoke_test.py`: offline smoke test (saved queries, spelling fallback, script detection,
   the app in English and Hindi). GitHub Actions runs it after every push, with the data validator and the rules audit
   (`.github/workflows/checks.yml`). It needs no API key.
 

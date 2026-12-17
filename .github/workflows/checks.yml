@@ -18,11 +18,11 @@ jobs:
           cache: pip
       - run: pip install -r requirements.txt
       - name: Validate data
-        run: python scripts/validate_data.py
+        run: python src/scripts/validate_data.py
       - name: Rules audit (only Param 2, no banned packages, no secrets)
-        run: python scripts/audit_model_calls.py
+        run: python src/scripts/audit_model_calls.py
       - name: Offline smoke test
-        run: python scripts/smoke_test.py
+        run: python src/scripts/smoke_test.py
         env:
           OFFLINE: "1"
           PYTHONIOENCODING: utf-8

@@ -2,15 +2,15 @@
 
 Checks:
  1. No banned package is imported by any .py file, listed in requirements.txt, or installed in this environment.
- 2. Only ishara/embed.py talks to the model: no other file uses an HTTP library (except the Drive metadata lister),
+ 2. Only src/ishara/embed.py talks to the model: no other file uses an HTTP library (except the Drive metadata lister),
     and no other file builds model URLs. /v1/rerank and /v1/score are never used.
  3. Every call to embed() in the code, listed by file:function (the README's model-call table).
  4. FAKE_EMBED and OFFLINE are off in this environment and not set in .env.
  5. No API key in the git history or in tracked files; .env is git-ignored and untracked.
- 6. Rule 6: no file other than eval/run_eval.py names the eval query files in code.
+ 6. Rule 6: no file other than src/evaluation/run_eval.py names the test query files in code.
  7. Model call log summary (logs/model_calls.jsonl): calls per call site and status.
 
-Usage: python scripts/audit_model_calls.py [--readme]   (--readme writes the result into README.md)
+Usage: python src/scripts/audit_model_calls.py [--readme]   (--readme writes the result into README.md)
 Exit code 1 if any check FAILS.
 """
 import ast
@@ -23,8 +23,8 @@ from collections import Counter
 from importlib import metadata
 from pathlib import Path
 
-ROOT = Path(__file__).resolve().parent.parent
-sys.path.insert(0, str(ROOT))
+ROOT = Path(__file__).resolve().parents[2]
+sys.path.insert(0, str(ROOT / "src"))
 
 BANNED = {"transformers", "sentence_transformers", "torch", "tensorflow", "openai", "anthropic", "google.generativeai",
           "google_generativeai", "langdetect", "langid", "fasttext", "polyglot", "spacy", "stanza", "googletrans",
@@ -39,9 +39,9 @@ BANNED_DISTS = {"transformers", "sentence-transformers", "torch", "tensorflow", 
                 "indic-transliteration"}
 ALLOWED_REQS = {"streamlit", "numpy", "pandas", "requests", "python-dotenv", "rapidfuzz", "matplotlib"}
 HTTP_LIBS = {"requests", "urllib", "urllib3", "http", "httpx", "aiohttp", "socket"}
-GATEWAY = "ishara/embed.py"
-HTTP_ALLOWED = {GATEWAY: "Param 2 /v1/embeddings", "scripts/list_drive_files.py": "Google Drive metadata (files.list), not a model"}
-SELF = "scripts/audit_model_calls.py"
+GATEWAY = "src/ishara/embed.py"
+HTTP_ALLOWED = {GATEWAY: "Param 2 /v1/embeddings", "src/scripts/list_drive_files.py": "Google Drive metadata (files.list), not a model"}
+SELF = "src/scripts/audit_model_calls.py"
 
 
 def py_files() -> list[Path]:
@@ -129,12 +129,12 @@ def main() -> int:
                   and any(m.split(".")[0] in HTTP_LIBS for m in imports(t)))
     results.append(("FAIL" if http else "PASS", "Only embed.py (and the Drive lister) use an HTTP library",
                     f"also: {http}" if http else "; ".join(f"{k} → {v}" for k, v in HTTP_ALLOWED.items())))
-    url_users = sorted(f for f, t in files.items() if f not in (GATEWAY, "ishara/config.py", SELF)
+    url_users = sorted(f for f, t in files.items() if f not in (GATEWAY, "src/ishara/config.py", SELF)
                        and any("/v1/" in s or "bharatgen.com" in s for s in code_strings(t)))
     url_users += sorted(f for f, t in files.items() if f not in (GATEWAY, SELF)
                         and any(isinstance(n, ast.Attribute) and n.attr == "EMBED_URL" for n in ast.walk(t)))
     results.append(("FAIL" if url_users else "PASS", "Model URL used only in embed.py (defined in config.py)",
-                    f"also: {url_users}" if url_users else "EMBED_URL read only by ishara/embed.py"))
+                    f"also: {url_users}" if url_users else "EMBED_URL read only by src/ishara/embed.py"))
     rr = sorted(f for f, t in files.items() if f != SELF and any(re.search(r"/v1/(rerank|score)", s) for s in code_strings(t)))
     results.append(("FAIL" if rr else "PASS", "/v1/rerank and /v1/score never called", f"found in {rr}" if rr else "not referenced in code"))
 
@@ -176,9 +176,9 @@ def main() -> int:
                      f"{len(tracked)} tracked files" if secrets else "no keys in .env to search for")))
 
     # 6. rule 6
-    q_users = sorted(f for f, t in files.items() if f not in ("eval/run_eval.py", SELF)
+    q_users = sorted(f for f, t in files.items() if f not in ("src/evaluation/run_eval.py", SELF)
                      and any(re.search(r"queries_(signs|none|phrases|\*)", s) for s in code_strings(t)))
-    results.append(("FAIL" if q_users else "PASS", "Only eval/run_eval.py names the eval query files",
+    results.append(("FAIL" if q_users else "PASS", "Only src/evaluation/run_eval.py names the test query files",
                     f"also: {q_users}" if q_users else "checked string constants (docstrings excluded)"))
 
     # 7. call log
@@ -202,7 +202,7 @@ def main() -> int:
     if "--readme" in sys.argv:
         readme = ROOT / "README.md"
         t = readme.read_text(encoding="utf-8")
-        block = f"<!-- audit:start -->\n{summary} Output of `python scripts/audit_model_calls.py`:\n\n{table}\n<!-- audit:end -->"
+        block = f"<!-- audit:start -->\n{summary} Output of `python src/scripts/audit_model_calls.py`:\n\n{table}\n<!-- audit:end -->"
         if "<!-- audit:start -->" in t:
             t = re.sub(r"<!-- audit:start -->.*?<!-- audit:end -->", lambda _: block, t, flags=re.S)
             readme.write_text(t, encoding="utf-8")

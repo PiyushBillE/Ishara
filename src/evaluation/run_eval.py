@@ -1,8 +1,8 @@
-"""Evaluation runner. The ONLY code allowed to read eval/queries_*.csv (test-set rule: the queries stay unseen by the rest of the code).
+"""Evaluation runner. The ONLY code allowed to read evaluation/queries_*.csv (test-set rule: the queries stay unseen by the rest of the code).
 
-  python eval/run_eval.py --check   validate the human-written query files; prints counts and query_ids only,
+  python src/evaluation/run_eval.py --check   validate the human-written query files; prints counts and query_ids only,
                                     never query text
-  python eval/run_eval.py           full evaluation -> eval/results.md + eval/charts/ (reports the TEST split;
+  python src/evaluation/run_eval.py           full evaluation -> evaluation/results.md + evaluation/charts/ (reports the TEST split;
                                     thresholds are suggested from the DEV split only)
 """
 import sys
@@ -10,9 +10,9 @@ from pathlib import Path
 
 import pandas as pd
 
-ROOT = Path(__file__).resolve().parent.parent
-sys.path.insert(0, str(ROOT))
-sys.path.insert(0, str(ROOT / "eval"))
+ROOT = Path(__file__).resolve().parents[2]
+sys.path.insert(0, str(ROOT / "src"))
+sys.path.insert(0, str(Path(__file__).resolve().parent))
 from ishara import config  # noqa: E402
 from ishara.script_detect import detect_script  # noqa: E402
 from leakage import leakage_report, summary_line  # noqa: E402
@@ -460,7 +460,7 @@ def run_eval() -> int:
     sug = suggest_thresholds(top[dev & qs.lang.isin(VERIFIED).values], correct[dev & qs.lang.isin(VERIFIED).values], top_none[ndev])
     fmt = lambda v: "n/a (not enough dev data)" if v is None else f"{v:.3f}"
     L.append(f"- Suggested from the dev split: High ≥ {fmt(sug['high'])}, abstain below {fmt(sug['low'])}. "
-             f"(Copy into `ishara/config.py` and re-run if they differ.)")
+             f"(Copy into `src/ishara/config.py` and re-run if they differ.)")
 
     L.append("\n## Other\n")
     L.append(f"- Latency: {model_latency()}.")
@@ -491,8 +491,8 @@ def run_eval() -> int:
         L.append("None.")
 
     write_outputs(qs, none, ix, sem, fuz, exa, systems[P], sem_scores(nv, ix) if len(nv) else None)
-    L.append("\nEvery query with what each system returned: `eval/outputs_signs.csv` (sign queries) and "
-             "`eval/outputs_none.csv` (no-match queries).")
+    L.append("\nEvery query with what each system returned: `evaluation/outputs_signs.csv` (sign queries) and "
+             "`evaluation/outputs_none.csv` (no-match queries).")
 
     out = config.EVAL_DIR / "results.md"
     out.write_text("\n".join(L) + "\n", encoding="utf-8")

@@ -1,7 +1,7 @@
 """Embed all sign anchors -> cache/vectors.npz and phrase anchors -> cache/phrase_vectors.npz
 (cache-first: only new texts call the API).
 
-Usage: python scripts/build_index.py
+Usage: python src/scripts/build_index.py
 """
 import sys
 import time

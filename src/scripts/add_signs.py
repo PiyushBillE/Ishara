@@ -3,15 +3,15 @@
 Each line: word|category|gloss_hi|meaning_en|mr gloss|hinglish gloss|hi example|hinglish example|mr example|en example[|match]
 (optional match: ISLRTC file-name glosses to try, e.g. "buy|purchase"; a word already listed without a video is replaced)
 (the same 6 anchors per sign as the first 324). Signs already in target_words.csv are skipped, so it can be re-run.
-Then run scripts/select_signs.py (matches the ISLRTC video), scripts/validate_data.py and scripts/build_index.py.
+Then run src/scripts/select_signs.py (matches the ISLRTC video), src/scripts/validate_data.py and src/scripts/build_index.py.
 """
 import sys
 from pathlib import Path
 
 import pandas as pd
 
-ROOT = Path(__file__).resolve().parent.parent
-sys.path.insert(0, str(ROOT))
+ROOT = Path(__file__).resolve().parents[2]
+sys.path.insert(0, str(ROOT / "src"))
 from ishara import config  # noqa: E402
 
 TARGETS = config.RAW_DIR / "target_words.csv"

@@ -15,8 +15,8 @@ import pandas as pd
 import requests
 from dotenv import load_dotenv
 
-ROOT = Path(__file__).resolve().parent.parent
-sys.path.insert(0, str(ROOT))
+ROOT = Path(__file__).resolve().parents[2]
+sys.path.insert(0, str(ROOT / "src"))
 from ishara import config  # noqa: E402
 
 ROOT_FOLDER = "1U-Pr4r1-cupgNOOq9NH_uTsQnPSVEKco"

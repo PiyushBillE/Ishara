@@ -2,10 +2,10 @@
 
 Checks: signs.csv, anchors/*.csv, phrases.csv + phrase_anchors/*.csv (if present), and whether
 cache/vectors.npz matches the current anchors (stale index).
-The test-set leakage check lives in eval/leakage.py and is run only by eval/run_eval.py
-(test-set rule: nothing else reads eval/queries_*.csv).
+The test-set leakage check lives in src/evaluation/leakage.py and is run only by src/evaluation/run_eval.py
+(test-set rule: nothing else reads evaluation/queries_*.csv).
 
-Usage: python scripts/validate_data.py
+Usage: python src/scripts/validate_data.py
 """
 import sys
 from pathlib import Path
@@ -13,8 +13,8 @@ from pathlib import Path
 import numpy as np
 import pandas as pd
 
-ROOT = Path(__file__).resolve().parent.parent
-sys.path.insert(0, str(ROOT))
+ROOT = Path(__file__).resolve().parents[2]
+sys.path.insert(0, str(ROOT / "src"))
 from ishara import config  # noqa: E402
 from ishara.normalize import normalize  # noqa: E402
 from ishara.script_detect import detect_script  # noqa: E402
@@ -222,7 +222,7 @@ def check_ui_strings(r: Report):
 
 def check_index(r: Report):
     if not config.VECTORS_NPZ.exists():
-        r.warn("cache/vectors.npz missing: run scripts/build_index.py")
+        r.warn("cache/vectors.npz missing: run src/scripts/build_index.py")
         return
     from ishara.index import load_anchors
     z = np.load(config.VECTORS_NPZ, allow_pickle=False)
@@ -230,7 +230,7 @@ def check_index(r: Report):
     now = set(zip(*load_anchors()[["sign_id", "text"]].T.values))
     if built != now:
         r.warn(f"index is stale: {len(now - built)} new and {len(built - now)} removed anchor texts. "
-               f"Run scripts/build_index.py")
+               f"Run src/scripts/build_index.py")
     if int(z["dims"]) != config.EMBED_DIM:
         r.err(f"index dims {int(z['dims'])} != config.EMBED_DIM {config.EMBED_DIM}")
 

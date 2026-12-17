@@ -16,8 +16,8 @@ from pathlib import Path
 import pandas as pd
 from rapidfuzz import process
 
-ROOT = Path(__file__).resolve().parent.parent
-sys.path.insert(0, str(ROOT))
+ROOT = Path(__file__).resolve().parents[2]
+sys.path.insert(0, str(ROOT / "src"))
 from ishara import config  # noqa: E402
 
 DRIVE = config.RAW_DIR / "drive_files.csv"

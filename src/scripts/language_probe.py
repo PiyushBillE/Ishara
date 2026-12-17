@@ -1,9 +1,9 @@
 """Spot check of the 22 scheduled Indian languages through the real search box (route, mode "auto").
 
 Reads data/probe/languages_22.csv (6 words + 2 sentences per language, AI-drafted, NOT checked by native speakers),
-writes eval/language_probe.md. A word counts as right if the top sign is the expected one and the app does not decline.
+writes evaluation/language_probe.md. A word counts as right if the top sign is the expected one and the app does not decline.
 A sentence counts as right if the shown answer (phrase, key signs or signs) contains the expected idea.
-Not part of eval/run_eval.py: these are not the test set, and nothing is tuned on them.
+Not part of src/evaluation/run_eval.py: these are not the test set, and nothing is tuned on them.
 """
 import sys
 from pathlib import Path
@@ -11,6 +11,7 @@ from pathlib import Path
 import pandas as pd
 
 sys.path.insert(0, str(Path(__file__).resolve().parents[1]))
+from ishara import config  # noqa: E402
 from ishara.router import route  # noqa: E402
 from ishara.script_detect import detect_script  # noqa: E402
 
@@ -60,13 +61,13 @@ def main() -> None:
           f"**Sentences:** {s[0]}/{sum(s)} right, {s[1]} declined, {s[2]} wrong.", "",
           "| " + " | ".join(cols) + " |", "|" + "---|" * len(cols)]
     md += ["| " + " | ".join(map(str, r)) + " |" for r in t.values.tolist()]
-    Path("eval/language_probe.md").write_text("\n".join(md) + "\n", encoding="utf-8")
-    print(f"words {w}  sentences {s}  (right, declined, wrong) -> eval/language_probe.md")
+    (config.EVAL_DIR / "language_probe.md").write_text("\n".join(md) + "\n", encoding="utf-8")
+    print(f"words {w}  sentences {s}  (right, declined, wrong) -> evaluation/language_probe.md")
 
 
 def heldout() -> None:
     """Held-out sentences for the weak languages (data/probe/weak_heldout.csv), written BEFORE their name anchors
-    were added and never used to write them. Appends a table to eval/language_probe.md."""
+    were added and never used to write them. Appends a table to evaluation/language_probe.md."""
     d = pd.read_csv("data/probe/weak_heldout.csv", dtype=str, keep_default_na=False)
     res = []
     for x in d.itertuples(index=False):
@@ -82,7 +83,7 @@ def heldout() -> None:
     for lang, g in t.groupby("lang", sort=False):
         md.append(f"| {lang} | {int(g.ok.sum())}/{len(g)} | " + "<br>".join(g.cell) + " |")
         print(f"{lang:26} {int(g.ok.sum())}/{len(g)}")
-    with open("eval/language_probe.md", "a", encoding="utf-8") as f:
+    with open(config.EVAL_DIR / "language_probe.md", "a", encoding="utf-8") as f:
         f.write("\n".join(md) + "\n")
     print(f"held-out: {int(t.ok.sum())}/{len(t)} right")
 

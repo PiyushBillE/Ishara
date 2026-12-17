@@ -2,7 +2,7 @@
 
 Go/no-go check before building; NOT part of the reported evaluation.
 Compares 3 query instructions (documents never get one) and 1024 vs 2048 dims.
-Usage: python scripts/probe_param2.py [--detail]
+Usage: python src/scripts/probe_param2.py [--detail]
 """
 import sys
 import time

@@ -2,7 +2,7 @@
 import os
 from pathlib import Path
 
-ROOT = Path(__file__).resolve().parent.parent
+ROOT = Path(__file__).resolve().parents[2]  # repo root (this file is src/ishara/config.py)
 DATA_DIR = ROOT / "data"
 ANCHORS_DIR = DATA_DIR / "anchors"
 PHRASE_ANCHORS_DIR = DATA_DIR / "phrase_anchors"
@@ -15,7 +15,7 @@ PHRASE_VECTORS_NPZ = CACHE_DIR / "phrase_vectors.npz"
 EMB_CACHE_DB = CACHE_DIR / "emb_cache.sqlite"
 LOGS_DIR = ROOT / "logs"
 MODEL_CALLS_LOG = LOGS_DIR / "model_calls.jsonl"
-EVAL_DIR = ROOT / "eval"
+EVAL_DIR = ROOT / "evaluation"
 
 # Param 2 Embedding (endpoint from the 6 pm email, 16 Dec)
 EMBED_URL = os.getenv("PARAM2_URL", "https://api-3cf4b59f.bharatgen.com/v1/embeddings")

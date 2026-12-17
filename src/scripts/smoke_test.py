@@ -5,14 +5,14 @@ Checks, using only the committed cache and index:
   2. the spelling fallback answers plain words and declines sentences;
   3. script detection by Unicode ranges;
   4. the app starts and searches in English and Hindi (Streamlit AppTest).
-Run: OFFLINE=1 python scripts/smoke_test.py   (PowerShell: $env:OFFLINE=1; python scripts/smoke_test.py)
+Run: OFFLINE=1 python src/scripts/smoke_test.py   (PowerShell: $env:OFFLINE=1; python src/scripts/smoke_test.py)
 """
 import os
 import sys
 from pathlib import Path
 
-ROOT = Path(__file__).resolve().parents[1]
-sys.path.insert(0, str(ROOT))
+ROOT = Path(__file__).resolve().parents[2]
+sys.path.insert(0, str(ROOT / "src"))
 os.chdir(ROOT)
 if os.getenv("OFFLINE") != "1":
     sys.exit("Set OFFLINE=1: the smoke test must never call the API.")
@@ -66,7 +66,7 @@ def main() -> None:
     # 4. the app itself
     from streamlit.testing.v1 import AppTest
     for lang in ["English", "हिन्दी"]:
-        at = AppTest.from_file(str(ROOT / "app.py"), default_timeout=240)
+        at = AppTest.from_file(str(ROOT / "src" / "app.py"), default_timeout=240)
         at.session_state["ui_lang"] = lang
         at.run()
         check(not at.exception, f"app start ({lang}) raised")
